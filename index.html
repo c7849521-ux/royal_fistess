@@ -239,6 +239,18 @@
       border: 1px solid rgba(214, 159, 103, 0.3); color: #D69F67;
       display: grid; place-items: center; flex-shrink: 0;
     }
+    .entry-user-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 3px 10px 3px 4px; border-radius: 99px;
+      border: 1px solid rgba(214, 159, 103, 0.32);
+      background: rgba(255, 255, 255, 0.06); color: #FAF7F2;
+      font-size: 12px; font-weight: 500; white-space: nowrap; flex-shrink: 0;
+    }
+    .entry-user-avatar {
+      width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
+      background: #9A6332; color: #FFFFFF; font-size: 11px; font-weight: 700;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
 
     .entry-hero {
       position: relative; min-height: clamp(480px, 74dvh, 690px);
@@ -870,7 +882,12 @@
           <button class="entry-link" type="button" onclick="window.enterPreviewAndGo('services')">Services</button>
           <a class="entry-link" href="#entry-about-slot">About Us</a>
           <button class="entry-link" type="button" onclick="window.enterPreviewAndGo('contact')">Contact</button>
-          <button class="entry-link" type="button" onclick="window.openAuthModal()">Log In</button>
+          <button id="entry-login-btn" class="entry-link" type="button" onclick="window.openAuthModal()">Log In</button>
+          <span id="entry-user-pill" class="entry-user-pill hidden">
+            <span id="entry-user-avatar" class="entry-user-avatar">A</span>
+            <span id="entry-user-name" style="max-width:90px;overflow:hidden;text-overflow:ellipsis;">Author</span>
+          </span>
+          <button id="entry-signout-btn" class="entry-link hidden" type="button" onclick="window.handleGlobalSignOut()">Sign Out</button>
           <button class="entry-theme-btn" data-theme-toggle type="button" title="Toggle Theme" aria-label="Toggle Theme"></button>
           <button class="entry-cta-btn" type="button" onclick="window.enterPreviewAndGo('catalog')">Enter Portal</button>
         </nav>
@@ -885,9 +902,12 @@
         <p class="hero-tagline">Aesthetic Printables &middot; Designed Stickers &middot; Curated Gift Hampers</p>
         <div class="hero-actions">
           <button class="hero-btn-primary" type="button" onclick="window.enterPreviewAndGo('catalog')">Enter Books Treasury</button>
-          <button class="hero-btn-outline" type="button" onclick="window.openAuthModal()">
+          <button id="hero-google-btn" class="hero-btn-outline" type="button" onclick="window.openAuthModal()">
             <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.01 24.01 0 0 0 0 21.56l7.98-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
             <span>Sign In With Google</span>
+          </button>
+          <button id="hero-continue-btn" class="hero-btn-outline hidden" type="button" onclick="window.enterPreviewAndGo('dashboard')">
+            <span id="hero-continue-label">Author Dashboard</span>
           </button>
         </div>
       </div>
@@ -905,7 +925,7 @@
 
     <div class="topbar-wrap">
       <header class="topbar">
-        <div class="brand-mini" onclick="window.switchPage('catalog')">
+        <div class="brand-mini" onclick="window.returnToEntry()" title="Back to Home Entry">
           <div class="brand-crest">RS</div>
           <div>
             <div class="brand-name">Royal Sisters</div>
@@ -1821,8 +1841,36 @@
       window.closeAuthModal = () => document.getElementById("auth-modal").classList.add("hidden");
       document.getElementById("auth-modal").addEventListener("click", window.closeAuthModal);
 
+      function syncEntryAuthUI() {
+        const loggedIn = !!(currentUser && currentUser.isGoogle);
+        document.getElementById("entry-login-btn").classList.toggle("hidden", loggedIn);
+        document.getElementById("entry-user-pill").classList.toggle("hidden", !loggedIn);
+        document.getElementById("entry-signout-btn").classList.toggle("hidden", !loggedIn);
+        document.getElementById("hero-google-btn").classList.toggle("hidden", loggedIn);
+        document.getElementById("hero-continue-btn").classList.toggle("hidden", !loggedIn);
+        if (loggedIn) {
+          const first = (currentUser.name || "Author").split(" ")[0];
+          document.getElementById("entry-user-name").textContent = first;
+          document.getElementById("entry-user-avatar").innerHTML = currentUser.photo
+            ? `<img src="${currentUser.photo}" class="entry-user-avatar" alt="${first}"/>`
+            : first.charAt(0).toUpperCase();
+          document.getElementById("hero-continue-label").textContent = "Continue as " + first;
+        }
+      }
+
+      window.returnToEntry = () => {
+        document.getElementById("app-view").classList.add("hidden");
+        document.getElementById("login-view").classList.remove("hidden");
+        syncEntryAuthUI();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
       window.enterPreviewAndGo = (page) => {
-        if (!currentUser) enterPortal("Z A", "", "za.author@gmail.com");
+        if (currentUser && currentUser.isGoogle) {
+          enterPortal(currentUser.name, currentUser.photo, currentUser.email, true);
+        } else {
+          enterPortal("Z A", "", "za.author@gmail.com", false);
+        }
         window.switchPage(page || "catalog");
       };
 
@@ -2430,8 +2478,9 @@
       };
 
       /* ================= AUTH & FIREBASE SAFE LOAD ================= */
-      function enterPortal(name, photo, email) {
-        currentUser = { name, photo, email };
+      function enterPortal(name, photo, email, isGoogle) {
+        currentUser = { name, photo, email, isGoogle: !!isGoogle };
+        syncEntryAuthUI();
         document.getElementById("user-name").textContent = name;
         const box = document.getElementById("user-avatar-box");
         box.innerHTML = photo ? `<img src="${photo}" class="avatar" alt="${name}"/>` : (name || "A").charAt(0).toUpperCase();
@@ -2441,12 +2490,15 @@
         renderCatalog(); renderReviewSpotlight(); renderAuthorDashboard(); renderAdminTables();
       }
 
-      document.getElementById("logout-btn").onclick = () => {
+      window.handleGlobalSignOut = () => {
         currentUser = null; adminUnlocked = false;
         if (window._fbSignOut) window._fbSignOut();
+        syncEntryAuthUI();
         document.getElementById("app-view").classList.add("hidden");
         document.getElementById("login-view").classList.remove("hidden");
+        showToast("Signed out");
       };
+      document.getElementById("logout-btn").onclick = window.handleGlobalSignOut;
 
       window.triggerGoogleSignIn = () => {
         if (window._fbGoogle) window._fbGoogle();
@@ -2479,10 +2531,25 @@
             if (snap.exists() && snap.val().books) { state = { ...state, ...snap.val() }; renderCatalog(); renderReviewSpotlight(); renderAuthorDashboard(); renderAdminTables(); }
           }).catch(() => {});
 
-          onAuthStateChanged(auth, u => { if (u) { window.closeAuthModal(); enterPortal(u.displayName || u.email, u.photoURL, u.email); } });
+          /* NEVER auto-skip the Boutique Entry Screen on page load */
+          onAuthStateChanged(auth, u => {
+            if (u) {
+              currentUser = { name: u.displayName || u.email, photo: u.photoURL || "", email: u.email || "", isGoogle: true };
+            } else if (currentUser && currentUser.isGoogle) {
+              currentUser = null;
+            }
+            syncEntryAuthUI();
+          });
+
           window._fbGoogle = async () => {
             document.getElementById("auth-error").textContent = "";
-            try { await signInWithPopup(auth, provider); }
+            try {
+              const res = await signInWithPopup(auth, provider);
+              if (res && res.user) {
+                window.closeAuthModal();
+                enterPortal(res.user.displayName || res.user.email, res.user.photoURL || "", res.user.email || "", true);
+              }
+            }
             catch (err) {
               window.openAuthModal();
               document.getElementById("auth-error").textContent = err.code === "auth/unauthorized-domain"
