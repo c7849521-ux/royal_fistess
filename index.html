@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -12,64 +11,66 @@
     /* ================= DESIGN TOKENS: LIGHT & DARK GLASSMORPHISM ================= */
     :root,
     html[data-theme="light"] {
-      --bg: #F8F4EE;
-      --bg-deep: #EFE8DD;
-      --glass: rgba(255, 255, 255, 0.68);
-      --glass-strong: rgba(255, 255, 255, 0.84);
-      --glass-soft: rgba(255, 252, 247, 0.52);
+      --bg: #FAF7F2;
+      --bg-deep: #F0E9DE;
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.86);
+      --glass-soft: rgba(255, 252, 247, 0.56);
       --glass-border: rgba(154, 99, 50, 0.16);
-      --glass-specular: rgba(255, 255, 255, 0.88);
-      --glass-shadow: 0 18px 46px rgba(34, 24, 16, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      --glass-shadow-hover: 0 24px 56px rgba(34, 24, 16, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      --ink: #1A1614;
+      --glass-specular: rgba(255, 255, 255, 0.92);
+      --glass-shadow: 0 18px 46px rgba(28, 25, 23, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      --glass-shadow-hover: 0 24px 56px rgba(28, 25, 23, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      --ink: #1C1917;
       --muted: #6C625A;
       --bronze: #9A6332;
-      --bronze-glow: rgba(154, 99, 50, 0.24);
-      --burgundy: #7A2828;
+      --bronze-glow: rgba(154, 99, 50, 0.25);
+      --burgundy: #752B2B;
       --line: rgba(154, 99, 50, 0.15);
-      --input-bg: rgba(255, 255, 255, 0.78);
+      --input-bg: rgba(255, 255, 255, 0.82);
       --chip-bg: rgba(154, 99, 50, 0.09);
       --btn-primary-bg: linear-gradient(135deg, #241D19 0%, #3A2C23 100%);
       --btn-primary-text: #FFFDF9;
-      --orb-1: rgba(235, 198, 152, 0.52);
-      --orb-2: rgba(232, 185, 188, 0.42);
-      --orb-3: rgba(255, 246, 230, 0.72);
+      --orb-1: rgba(235, 198, 152, 0.50);
+      --orb-2: rgba(232, 185, 188, 0.40);
+      --orb-3: rgba(255, 246, 230, 0.70);
       --logo-monogram: #9A6332;
-      --logo-script: #7A2828;
-      --logo-ink: #1A1614;
+      --logo-script: #752B2B;
+      --logo-ink: #1C1917;
       --logo-muted: #6C625A;
-      --stage-bg: radial-gradient(circle at 50% 45%, rgba(255, 253, 249, 0.9) 0%, rgba(239, 230, 217, 0.7) 100%);
+      --stage-bg: radial-gradient(circle at 50% 45%, rgba(255, 253, 249, 0.92) 0%, rgba(239, 230, 217, 0.72) 100%);
+      --chart-grid: rgba(154, 99, 50, 0.14);
       --radius: 20px;
     }
 
     html[data-theme="dark"] {
-      --bg: #0D0B0A;
-      --bg-deep: #15110F;
-      --glass: rgba(26, 22, 19, 0.72);
-      --glass-strong: rgba(32, 27, 23, 0.86);
+      --bg: #0E0D0C;
+      --bg-deep: #161311;
+      --glass: rgba(26, 23, 21, 0.74);
+      --glass-strong: rgba(34, 29, 25, 0.88);
       --glass-soft: rgba(255, 245, 230, 0.05);
-      --glass-border: rgba(224, 176, 120, 0.18);
-      --glass-specular: rgba(224, 176, 120, 0.28);
-      --glass-shadow: 0 20px 54px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(224, 176, 120, 0.16);
-      --glass-shadow-hover: 0 28px 66px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(224, 176, 120, 0.28);
+      --glass-border: rgba(212, 163, 106, 0.19);
+      --glass-specular: rgba(212, 163, 106, 0.30);
+      --glass-shadow: 0 20px 54px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(212, 163, 106, 0.16);
+      --glass-shadow-hover: 0 28px 66px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(212, 163, 106, 0.28);
       --ink: #F5EFE6;
       --muted: #B0A498;
-      --bronze: #E0B078;
-      --bronze-glow: rgba(224, 176, 120, 0.3);
+      --bronze: #D4A36A;
+      --bronze-glow: rgba(212, 163, 106, 0.32);
       --burgundy: #D96B6B;
-      --line: rgba(224, 176, 120, 0.14);
-      --input-bg: rgba(18, 15, 13, 0.78);
-      --chip-bg: rgba(224, 176, 120, 0.12);
+      --line: rgba(212, 163, 106, 0.14);
+      --input-bg: rgba(18, 15, 13, 0.80);
+      --chip-bg: rgba(212, 163, 106, 0.12);
       --btn-primary-bg: linear-gradient(135deg, #D9A66A 0%, #B47B42 100%);
       --btn-primary-text: #16110D;
       --orb-1: rgba(164, 98, 46, 0.28);
-      --orb-2: rgba(138, 36, 48, 0.26);
-      --orb-3: rgba(94, 62, 34, 0.22);
-      --logo-monogram: #E0B078;
+      --orb-2: rgba(138, 36, 48, 0.25);
+      --orb-3: rgba(94, 62, 34, 0.20);
+      --logo-monogram: #D4A36A;
       --logo-script: #E07A7A;
       --logo-ink: #F5EFE6;
       --logo-muted: #B0A498;
-      --stage-bg: radial-gradient(circle at 50% 45%, rgba(44, 36, 30, 0.85) 0%, rgba(16, 13, 11, 0.92) 100%);
+      --stage-bg: radial-gradient(circle at 50% 45%, rgba(44, 36, 30, 0.88) 0%, rgba(14, 13, 12, 0.94) 100%);
+      --chart-grid: rgba(212, 163, 106, 0.14);
       --radius: 20px;
     }
 
@@ -87,7 +88,7 @@
     .hidden { display: none !important; }
     a { color: inherit; text-decoration: none; }
 
-    /* Custom Smooth Scrollbar */
+    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 99px; }
@@ -100,7 +101,7 @@
       transition: background 0.4s ease;
     }
     .orb {
-      position: absolute; border-radius: 50%; filter: blur(80px);
+      position: absolute; border-radius: 50%; filter: blur(82px);
       will-change: transform; opacity: 0.9;
       animation: orbFloat 18s ease-in-out infinite alternate;
     }
@@ -115,8 +116,8 @@
     /* ================= GLASS SURFACE PRIMITIVE ================= */
     .glass-panel {
       background: var(--glass);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       transition: background 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
@@ -180,7 +181,7 @@
     .btn-danger:hover { border-color: var(--burgundy); background: rgba(217, 107, 107, 0.12); color: var(--burgundy); }
 
     .icon-btn {
-      width: 36px; height: 36px; border-radius: 11px; padding: 0;
+      width: 34px; height: 34px; border-radius: 10px; padding: 0;
       border: 1px solid var(--glass-border); background: var(--glass-soft);
       color: var(--muted); flex-shrink: 0;
     }
@@ -195,62 +196,88 @@
     }
     .text-btn:hover { color: var(--burgundy); }
 
-    /* ================= 1. EDITORIAL INTRO SPLASH (2.4s) ================= */
+    /* ================= 1. UPGRADED CINEMATIC EDITORIAL INTRO (2.8s) ================= */
     #intro {
       position: fixed; inset: 0; z-index: 250;
-      background: var(--bg);
+      background: radial-gradient(circle at 50% 42%, var(--glass-strong) 0%, var(--bg) 52%, var(--bg-deep) 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 28px;
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+      padding: 28px; overflow: hidden;
+      perspective: 1100px;
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.72s ease;
     }
     #intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 
+    /* Subtle floating gold shimmer dust */
+    .intro-particles {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .shimmer-dot {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(224, 176, 120, 0.9) 0%, transparent 72%);
+      opacity: 0; animation: dotFloat 3.4s ease-in-out infinite;
+    }
+    .sd-1 { width: 6px; height: 6px; top: 24%; left: 22%; animation-delay: 0.1s; }
+    .sd-2 { width: 8px; height: 8px; top: 32%; right: 20%; animation-delay: 0.5s; }
+    .sd-3 { width: 5px; height: 5px; bottom: 30%; left: 28%; animation-delay: 0.9s; }
+    .sd-4 { width: 7px; height: 7px; bottom: 26%; right: 26%; animation-delay: 0.3s; }
+    .sd-5 { width: 4px; height: 4px; top: 18%; left: 54%; animation-delay: 0.7s; }
+    @keyframes dotFloat {
+      0%, 100% { opacity: 0; transform: translateY(10px) scale(0.7); }
+      50% { opacity: 0.75; transform: translateY(-12px) scale(1.15); }
+    }
+
+    /* Animated Editorial Corner Hairlines */
     .corner {
-      position: absolute; width: 32px; height: 32px;
-      border-color: var(--bronze); opacity: 0.45; border-style: solid;
+      position: absolute; width: 0; height: 0;
+      border-color: var(--bronze); opacity: 0.55; border-style: solid;
+      animation: drawCorner 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
     }
     .c-tl { top: 24px; left: 24px; border-width: 1.5px 0 0 1.5px; }
     .c-tr { top: 24px; right: 24px; border-width: 1.5px 1.5px 0 0; }
     .c-bl { bottom: 24px; left: 24px; border-width: 0 0 1.5px 1.5px; }
     .c-br { bottom: 24px; right: 24px; border-width: 0 1.5px 1.5px 0; }
+    @keyframes drawCorner { to { width: 38px; height: 38px; } }
 
     .intro-emblem {
       position: relative;
-      width: min(350px, 88vw);
-      padding: 26px 22px 20px;
-      border-radius: 28px;
+      width: min(360px, 88vw);
+      padding: 28px 24px 22px;
+      border-radius: 30px;
       background: var(--glass);
       backdrop-filter: blur(26px) saturate(170%);
       -webkit-backdrop-filter: blur(26px) saturate(170%);
       border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
+      box-shadow: 0 28px 70px rgba(28, 25, 23, 0.14), inset 0 1px 0 var(--glass-specular);
       overflow: hidden;
-      opacity: 0; transform: translateY(16px) scale(0.95);
-      animation: logoScaleIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+      opacity: 0;
+      transform: translateY(22px) rotateX(14deg) scale(0.92);
+      animation: emblemLift 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
     }
     .intro-emblem::after {
-      content: ""; position: absolute; inset: -15%;
-      background: linear-gradient(112deg, transparent 35%, rgba(255, 249, 235, 0.75) 50%, rgba(224, 176, 120, 0.26) 55%, transparent 66%);
-      transform: translateX(-130%);
-      animation: goldSheen 1.25s ease 0.5s forwards;
+      content: ""; position: absolute; inset: -20%;
+      background: linear-gradient(112deg, transparent 34%, rgba(255, 250, 236, 0.82) 49%, rgba(212, 163, 106, 0.32) 55%, transparent 66%);
+      transform: translateX(-135%);
+      animation: goldSheen 1.35s cubic-bezier(0.4, 0, 0.2, 1) 0.55s forwards;
       pointer-events: none;
     }
+    .intro-stagger-1 { opacity: 0; transform: translateY(8px); animation: slideUp 0.6s ease 0.45s forwards; }
+    .intro-stagger-2 { opacity: 0; transform: translateY(8px); animation: slideUp 0.6s ease 0.7s forwards; }
     .intro-stamp {
-      margin-top: 16px; padding: 6px 16px; border-radius: 99px;
+      margin-top: 18px; padding: 6px 18px; border-radius: 99px;
       border: 1px solid var(--glass-border); background: var(--glass);
       backdrop-filter: blur(14px);
-      font-size: 12px; letter-spacing: 0.1em; color: var(--muted); font-weight: 500;
-      opacity: 0; transform: translateY(6px);
-      animation: slideUp 0.55s ease 0.65s forwards;
+      font-size: 12px; letter-spacing: 0.12em; color: var(--muted); font-weight: 600;
+      opacity: 0; transform: translateY(8px);
+      animation: slideUp 0.6s ease 0.9s forwards;
     }
     .intro-bar {
-      width: 140px; height: 2.5px; background: var(--line);
+      width: 156px; height: 2px; background: var(--line);
       margin-top: 18px; overflow: hidden; border-radius: 99px;
     }
     .intro-bar span {
       display: block; height: 100%; width: 0;
       background: linear-gradient(90deg, var(--bronze), var(--burgundy));
-      animation: fillBar 2.0s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+      animation: fillBar 2.35s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
     }
     .skip-btn {
       position: absolute; bottom: 26px; right: 26px;
@@ -261,8 +288,8 @@
     }
     .skip-btn:hover { border-color: var(--bronze); color: var(--ink); }
 
-    @keyframes logoScaleIn { to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes goldSheen { to { transform: translateX(130%); } }
+    @keyframes emblemLift { to { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); } }
+    @keyframes goldSheen { to { transform: translateX(135%); } }
     @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
     @keyframes fillBar { to { width: 100%; } }
 
@@ -306,8 +333,8 @@
     .topbar {
       position: sticky; top: 0; z-index: 80;
       background: var(--glass-strong);
-      backdrop-filter: blur(24px) saturate(170%);
-      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
       border-bottom: 1px solid var(--glass-border);
       padding: 10px clamp(14px, 3vw, 32px);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -348,11 +375,11 @@
     .profile-pill {
       display: flex; align-items: center; gap: 8px;
       padding: 3px 11px 3px 4px; border: 1px solid var(--glass-border);
-      border-radius: 99px; background: var(--glass-soft); min-height: 36px;
+      border-radius: 99px; background: var(--glass-soft); min-height: 34px;
     }
     .avatar {
-      width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
-      background: var(--bronze); color: #fff; font-size: 12px; font-weight: 700;
+      width: 26px; height: 26px; border-radius: 50%; object-fit: cover;
+      background: var(--bronze); color: #fff; font-size: 11.5px; font-weight: 700;
       display: grid; place-items: center; flex-shrink: 0;
     }
     .user-name {
@@ -453,7 +480,6 @@
 
     .b-back, .b-spine, .b-pages-right, .b-pages-top, .b-pages-bottom, .b-inside-right { position: absolute; }
 
-    /* Hinged Front Cover (Swings open 155deg in 3D) */
     .b-cover-hinge {
       position: absolute; inset: 0;
       transform-style: preserve-3d;
@@ -602,11 +628,11 @@
       font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
       border: 1px solid currentColor; white-space: nowrap;
     }
-    .tier-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tier-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 
     /* ================= 7. BOOK REVIEW BY US GLASS SPOTLIGHT ================= */
     .review-spotlight {
-      border-radius: 24px; padding: 26px; margin-bottom: 20px;
+      border-radius: 24px; padding: 26px; margin-bottom: 18px;
       display: flex; flex-wrap: wrap; align-items: center; gap: 26px;
     }
     .rs-copy { flex: 1; min-width: 240px; }
@@ -614,18 +640,10 @@
     .rs-copy .rc-author { font-size: 13px; color: var(--muted); margin: 5px 0 12px; }
     .rs-copy .rc-note { font-size: 14.5px; color: var(--ink); line-height: 1.65; margin: 14px 0 18px; }
 
-    .reviews-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px;
+    .review-pills {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px; scrollbar-width: none;
     }
-    .review-card {
-      border-radius: 18px; padding: 16px; display: flex; gap: 14px; align-items: center; cursor: pointer;
-    }
-    .review-card:hover { transform: translateY(-2px); border-color: var(--bronze); }
-    .review-card.selected { border-color: var(--bronze); box-shadow: 0 0 0 1px var(--bronze), var(--glass-shadow); }
-    .rc-body { flex: 1; min-width: 0; }
-    .rc-title { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; line-height: 1.12; }
-    .rc-author { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
-    .rc-note { font-size: 12.5px; color: var(--muted); line-height: 1.48; margin-top: 6px; }
+    .review-pills::-webkit-scrollbar { display: none; }
 
     /* ================= 8. PUBLISH YOUR BOOK (WEB3FORMS) ================= */
     .pub-wrap { max-width: 840px; margin: 0 auto; }
@@ -643,17 +661,18 @@
       backdrop-filter: blur(10px);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    textarea { min-height: 118px; padding: 12px 14px; resize: vertical; line-height: 1.55; }
+    input[readonly] { opacity: 0.8; cursor: not-allowed; }
+    textarea { min-height: 112px; padding: 12px 14px; resize: vertical; line-height: 1.55; }
     input:focus, select:focus, textarea:focus {
       outline: none; border-color: var(--bronze); box-shadow: 0 0 0 3px var(--bronze-glow);
     }
 
-    .radio-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .radio-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .radio-card {
       position: relative; display: flex; align-items: center; justify-content: center;
       text-align: center; min-height: 46px; padding: 8px 12px;
       border: 1px solid var(--glass-border); border-radius: 12px; background: var(--input-bg);
-      font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; transition: 0.18s;
+      font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer; transition: 0.18s;
     }
     .radio-card input { position: absolute; opacity: 0; pointer-events: none; }
     .radio-card:has(input:checked) {
@@ -700,7 +719,66 @@
     }
     .btn-ig:hover { opacity: 0.94; transform: translateY(-1px); }
 
-    /* ================= 9. 3D BOOK INSPECTOR MODAL ================= */
+    /* ================= 9. AUTHOR PROFILE SETUP & ANALYTICS CHARTS ================= */
+    .setup-wrap { max-width: 520px; margin: 18px auto 0; }
+    .setup-card { border-radius: 26px; padding: clamp(24px, 4vw, 34px); }
+    .setup-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--glass-soft); padding: 4px; border-radius: 12px;
+      border: 1px solid var(--glass-border); margin-bottom: 20px;
+    }
+    .setup-tab {
+      min-height: 36px; border-radius: 9px; border: none; background: transparent;
+      font-size: 12.5px; font-weight: 600; color: var(--muted);
+    }
+    .setup-tab.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
+
+    .google-linked-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 600; color: #10B981;
+      background: rgba(16, 185, 129, 0.12); padding: 3px 9px; border-radius: 99px;
+      margin-left: 8px;
+    }
+
+    .charts-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px; margin-bottom: 22px;
+    }
+    .chart-card { border-radius: 22px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .chart-title { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 600; margin-bottom: 4px; }
+    .chart-sub { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+
+    /* Bar Chart */
+    .bar-chart { display: flex; align-items: flex-end; gap: 12px; height: 176px; padding-top: 18px; border-bottom: 1px solid var(--line); }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; height: 100%; justify-content: flex-end; }
+    .bar-val { font-size: 11px; font-weight: 700; color: var(--bronze); font-variant-numeric: tabular-nums; }
+    .bar-fill {
+      width: 100%; max-width: 44px; min-height: 8px; border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(180deg, var(--bronze) 0%, var(--burgundy) 100%);
+      box-shadow: 0 6px 16px var(--bronze-glow);
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bar-lbl {
+      font-size: 10.5px; color: var(--muted); font-weight: 500;
+      width: 100%; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      padding-top: 6px;
+    }
+
+    /* Platform Progress Bars */
+    .plat-list { display: flex; flex-direction: column; gap: 12px; }
+    .plat-row { display: flex; flex-direction: column; gap: 5px; }
+    .plat-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
+    .plat-track { height: 9px; border-radius: 99px; background: var(--glass-soft); border: 1px solid var(--glass-border); overflow: hidden; }
+    .plat-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--bronze), var(--burgundy)); transition: width 0.5s ease; }
+
+    .lock-note {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; color: var(--muted);
+      background: var(--glass-soft); border: 1px solid var(--glass-border);
+      padding: 6px 12px; border-radius: 99px; margin-top: 12px;
+    }
+
+    /* ================= 10. 3D BOOK INSPECTOR MODAL ================= */
     .modal-bg {
       position: fixed; inset: 0; z-index: 160; background: rgba(10, 8, 7, 0.62);
       backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -746,7 +824,7 @@
     .chip { display: inline-block; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: var(--chip-bg); color: var(--ink); }
     .meta-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; }
 
-    /* ================= 10. DASHBOARD, SERVICES & ADMIN ================= */
+    /* ================= 11. DASHBOARD, SERVICES & ADMIN ================= */
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
     .kpi { border-radius: 20px; padding: 20px 22px; }
     .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
@@ -755,7 +833,7 @@
 
     .card { border-radius: 22px; padding: 22px; margin-bottom: 22px; }
     .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
-    .card-title { font-family: 'Playfair Display', serif; font-size: 25px; font-weight: 600; }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 600; }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -772,7 +850,7 @@
 
     .admin-banner {
       background: linear-gradient(135deg, #1E1916 0%, #2D221B 100%);
-      color: #FAF8F4; border: 1px solid rgba(224, 176, 120, 0.25);
+      color: #FAF8F4; border: 1px solid rgba(212, 163, 106, 0.25);
       border-radius: 22px; padding: 20px 24px; margin-bottom: 20px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
@@ -796,9 +874,7 @@
     .rating-slider { flex: 1; min-width: 140px; min-height: auto; padding: 0; border: none; background: transparent; accent-color: var(--bronze); cursor: pointer; }
     .rating-num { width: 74px; text-align: center; font-weight: 700; min-height: 36px; font-variant-numeric: tabular-nums; }
 
-    .modal {
-      width: 100%; max-width: 410px; border-radius: 24px; padding: 28px 26px;
-    }
+    .modal { width: 100%; max-width: 410px; border-radius: 24px; padding: 28px 26px; }
     .modal h3 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 4px; }
     .modal .m-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
     .field { margin-bottom: 12px; }
@@ -838,10 +914,18 @@
     <div class="orb orb-c"></div>
   </div>
 
-  <!-- 1. EDITORIAL INTRO SPLASH (2.4s) -->
+  <!-- 1. UPGRADED CINEMATIC EDITORIAL INTRO (2.8s) -->
   <section id="intro" aria-label="Royal Sisters Intro">
+    <div class="intro-particles" aria-hidden="true">
+      <span class="shimmer-dot sd-1"></span>
+      <span class="shimmer-dot sd-2"></span>
+      <span class="shimmer-dot sd-3"></span>
+      <span class="shimmer-dot sd-4"></span>
+      <span class="shimmer-dot sd-5"></span>
+    </div>
     <div class="corner c-tl"></div><div class="corner c-tr"></div>
     <div class="corner c-bl"></div><div class="corner c-br"></div>
+
     <div class="intro-emblem">
       <svg viewBox="0 0 360 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Royal Sisters Books Treasury">
         <g transform="translate(180,102)" text-anchor="middle">
@@ -849,9 +933,9 @@
           <text x="26" y="44" font-family="'Cormorant Garamond', Georgia, serif" font-size="112" font-weight="600" fill="var(--logo-monogram)">S</text>
           <path d="M0 64 C-5 56,-14 56,-14 63 C-14 70,0 78,0 78 C0 78,14 70,14 63 C14 56,5 56,0 64 Z" fill="var(--logo-monogram)" transform="scale(0.62) translate(0,42)"/>
         </g>
-        <text x="180" y="226" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="56" fill="var(--logo-script)">Royal Sisters</text>
-        <text x="180" y="266" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="24" font-weight="600" fill="var(--logo-ink)">Books Treasury</text>
-        <text x="180" y="294" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="8.4" letter-spacing="1.4" fill="var(--logo-muted)">AESTHETIC PRINTABLES | DESIGNED STICKERS | CURATED GIFT HAMPERS</text>
+        <text class="intro-stagger-1" x="180" y="226" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="56" fill="var(--logo-script)">Royal Sisters</text>
+        <text class="intro-stagger-2" x="180" y="266" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="24" font-weight="600" fill="var(--logo-ink)">Books Treasury</text>
+        <text class="intro-stagger-2" x="180" y="294" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="8.4" letter-spacing="1.4" fill="var(--logo-muted)">AESTHETIC PRINTABLES | DESIGNED STICKERS | CURATED GIFT HAMPERS</text>
       </svg>
     </div>
     <div class="intro-stamp">@treasure.in.books</div>
@@ -882,15 +966,15 @@
         if (!introEl) return;
         introEl.classList.remove("hide");
         if (timer) clearTimeout(timer);
-        timer = setTimeout(hideIntro, 2400);
+        timer = setTimeout(hideIntro, 2800);
       };
 
-      timer = setTimeout(hideIntro, 2400);
+      timer = setTimeout(hideIntro, 2800);
       if (skipBtn) skipBtn.addEventListener("click", hideIntro);
     })();
   </script>
 
-  <!-- 2. LOGIN SCREEN (READY BENEATH INTRO) -->
+  <!-- 2. LOGIN SCREEN -->
   <main id="login-view">
     <div class="auth-card glass-panel">
       <button class="icon-btn auth-theme-pos theme-toggle-btn" type="button" title="Toggle Dark / Light Mode" aria-label="Toggle Dark or Light Mode"></button>
@@ -908,7 +992,7 @@
       </div>
       <p class="eyebrow">Publishing &amp; Author Portal</p>
       <h1>Welcome Back</h1>
-      <p class="auth-sub">Sign in to explore our published catalog, editorial verdicts, publishing desk, and author dashboard.</p>
+      <p class="auth-sub">Sign in with your Google account to explore our published catalog, editorial verdicts, publishing desk, and Author Dashboard.</p>
 
       <button id="google-login-btn" class="google-btn" type="button">
         <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
@@ -955,8 +1039,8 @@
       <div class="user-area">
         <button class="icon-btn theme-toggle-btn" type="button" title="Toggle Dark / Light Mode" aria-label="Toggle Dark or Light Mode"></button>
         <div class="profile-pill">
-          <div id="user-avatar-box" class="avatar">R</div>
-          <span id="user-name" class="user-name">Author</span>
+          <div id="user-avatar-box" class="avatar">Z</div>
+          <span id="user-name" class="user-name">Z A</span>
         </div>
         <!-- Subtle Admin Shield Icon right next to Google Profile -->
         <button id="admin-trigger" class="icon-btn" type="button" title="Admin Panel" aria-label="Admin Panel">
@@ -1004,31 +1088,28 @@
 
       <div id="books-grid" class="books-grid"></div>
 
-      <!-- BOOK REVIEW BY US GLASS SPOTLIGHT SECTION -->
+      <!-- BOOK REVIEW BY US SPOTLIGHT SECTION -->
       <div style="margin-top: 52px; padding-top: 36px; border-top: 1px solid var(--line);">
         <div class="section-head">
           <div>
             <p class="eyebrow">Editorial Ratings &amp; Verdicts</p>
             <h2>Book Review By Us</h2>
           </div>
-          <div style="min-width: 240px;">
-            <select id="review-book-select" aria-label="Select book for spotlight review"></select>
-          </div>
         </div>
 
         <div class="tier-legend">
-          <span class="tier-badge" style="color:#E5A817; background:rgba(245,184,46,0.16);">9.5–10.0 PERFECT READ</span>
-          <span class="tier-badge" style="color:#22C55E; background:rgba(34,197,94,0.14);">8.0–9.4 MUST READ · ROYAL SISTERS' CHOICE</span>
+          <span class="tier-badge" style="color:#F5B700; background:rgba(245,183,0,0.16);">9.5–10.0 PERFECT READ</span>
+          <span class="tier-badge" style="color:#10B981; background:rgba(16,185,129,0.14);">8.0–9.4 MUST READ · ROYAL SISTERS' CHOICE</span>
           <span class="tier-badge" style="color:#3B82F6; background:rgba(59,130,246,0.14);">7.0–7.9 CAN READ</span>
           <span class="tier-badge" style="color:#EC4899; background:rgba(236,72,153,0.14);">6.0–6.9 AVERAGE</span>
           <span class="tier-badge" style="color:#EF4444; background:rgba(239,68,68,0.14);">0.0–5.9 TRASH</span>
         </div>
 
+        <!-- Book Selector Pills -->
+        <div id="review-selector-pills" class="review-pills"></div>
+
         <!-- 148px Featured Spotlight Meter -->
         <div id="review-spotlight" class="review-spotlight glass-panel"></div>
-
-        <!-- All Books Review Cards -->
-        <div id="reviews-grid" class="reviews-grid"></div>
       </div>
     </div>
 
@@ -1061,11 +1142,13 @@
               <div class="pub-field">
                 <label for="pf-type">Book Type *</label>
                 <select id="pf-type" name="book_type" required>
-                  <option value="">Select Format</option>
-                  <option value="Paperback">Paperback</option>
-                  <option value="Hardcover">Hardcover</option>
-                  <option value="eBook / Kindle">eBook / Kindle</option>
-                  <option value="Complete Bundle">Complete Bundle</option>
+                  <option value="">Select Genre / Type</option>
+                  <option value="Romance">Romance</option>
+                  <option value="Dark Romance">Dark Romance</option>
+                  <option value="Thriller / Mystery">Thriller / Mystery</option>
+                  <option value="Fantasy">Fantasy</option>
+                  <option value="Poetry">Poetry</option>
+                  <option value="Non-Fiction">Non-Fiction</option>
                 </select>
               </div>
 
@@ -1073,12 +1156,16 @@
                 <label>Hard Cover Option *</label>
                 <div class="radio-cards">
                   <label class="radio-card">
-                    <input type="radio" name="hard_cover" value="Yes - Premium Hardcover" required />
-                    <span>Yes - Premium Hardcover</span>
+                    <input type="radio" name="hard_cover" value="Yes - Hardcover + Paperback" required />
+                    <span>Yes - Hardcover + Paperback</span>
                   </label>
                   <label class="radio-card">
-                    <input type="radio" name="hard_cover" value="No - Paperback or Digital" checked />
-                    <span>No - Paperback or Digital</span>
+                    <input type="radio" name="hard_cover" value="Paperback Only" checked />
+                    <span>Paperback Only</span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="hard_cover" value="eBook + Kindle Unlimited" />
+                    <span>eBook + Kindle Unlimited</span>
                   </label>
                 </div>
               </div>
@@ -1095,7 +1182,7 @@
 
               <div class="pub-field pub-full">
                 <label for="pf-details">Book Details / Blurb *</label>
-                <textarea id="pf-details" name="book_details" placeholder="Share your book blurb, genre, approximate page/word count, release timeline, or PR/swag box requests..." required></textarea>
+                <textarea id="pf-details" name="book_details" placeholder="Share your book blurb, approximate page/word count, release timeline, or PR/swag box requests..." required></textarea>
               </div>
             </div>
 
@@ -1111,55 +1198,158 @@
         <div id="pub-receipt-card" class="pub-card glass-panel hidden">
           <div class="receipt-head">
             <div>
-              <p class="eyebrow" style="color:#22C55E;">Order Confirmed</p>
+              <p class="eyebrow" style="color:#10B981;">Order Confirmed</p>
               <h3 style="font-family:'Playfair Display',serif; font-size:30px; font-weight:600;">Official Publishing Receipt</h3>
             </div>
             <div id="rcpt-order-id" class="order-id-pill">ORDER ID: RS-PUB-000000</div>
           </div>
 
           <div class="step-strip">
-            <strong>Next Steps:</strong> 1. Tap <strong>Copy All Credentials</strong> &rarr; 2. Tap <strong>DM @treasure.in.books on Instagram</strong>, paste your credentials &amp; attach your Book PDF.
+            <strong>Next Steps:</strong> 1. Tap <strong>Copy All Credentials</strong> &rarr; 2. Tap <strong>DM @treasure.in.books</strong> on Instagram, paste your credentials &amp; attach your Book PDF.
           </div>
 
           <div id="rcpt-summary" class="receipt-grid"></div>
 
           <div class="receipt-actions">
             <button id="copy-creds-btn" class="btn-primary" type="button">Copy All Credentials</button>
-            <a class="btn btn-ig" href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener">DM @treasure.in.books on Instagram</a>
+            <a class="btn btn-ig" href="https://www.instagram.com/treasure.in.books/" target="_blank" rel="noopener">DM @treasure.in.books</a>
             <button id="submit-another-btn" class="btn-outline" type="button">Submit Another Book</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 3: AUTHOR DASHBOARD -->
+    <!-- TAB 3: AUTHOR DASHBOARD (PROFILE SETUP + ANALYTICS CHARTS) -->
     <div id="page-dashboard" class="container hidden">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Author Profile · Z A &amp; Catalog Summary</p>
-          <h2>Author Dashboard</h2>
-        </div>
-        <div style="min-width: 230px;">
-          <select id="dash-author-select" aria-label="Filter by Author"></select>
+
+      <!-- A. SETUP YOUR OWN AUTHOR PROFILE / UNLOCK SCREEN -->
+      <div id="author-setup-view" class="setup-wrap">
+        <div class="setup-card glass-panel">
+          <p class="eyebrow">Royal Sisters Author Workspace</p>
+          <h2 style="font-family:'Playfair Display',serif; font-size:30px; margin-bottom:6px;">Setup Your Own Author Profile</h2>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:20px; line-height:1.55;">Link your Google email and set a profile password to track your published books, sales charts, and official Royal Sisters Author Review.</p>
+
+          <div class="setup-tabs">
+            <button id="stab-create" class="setup-tab active" type="button">Create Profile</button>
+            <button id="stab-unlock" class="setup-tab" type="button">Existing Author? Unlock</button>
+          </div>
+
+          <!-- CREATE FORM -->
+          <form id="author-create-form">
+            <div class="field">
+              <label for="ap-name">Name :-</label>
+              <input id="ap-name" placeholder="Author Name (e.g. Z A, Dr. Supriya P.L.)" required />
+            </div>
+            <div class="field">
+              <label for="ap-email">Email (Google Account) <span class="google-linked-badge">Linked to Google Account</span></label>
+              <input id="ap-email" type="email" required />
+            </div>
+            <div class="field">
+              <label for="ap-pass">Setup a Password</label>
+              <input id="ap-pass" type="password" minlength="4" placeholder="Create a password (min 4 chars)" required />
+            </div>
+            <p id="ap-create-err" class="err-msg" style="margin-top:0;"></p>
+            <button class="btn-primary" type="submit" style="width:100%; margin-top:6px;">Create Author Profile</button>
+          </form>
+
+          <!-- UNLOCK FORM -->
+          <form id="author-unlock-form" class="hidden">
+            <div class="field">
+              <label for="au-email">Author Google Email</label>
+              <input id="au-email" type="email" required />
+            </div>
+            <div class="field">
+              <label for="au-pass">Profile Password</label>
+              <input id="au-pass" type="password" placeholder="Enter your author password" required />
+            </div>
+            <p id="ap-unlock-err" class="err-msg" style="margin-top:0;"></p>
+            <button class="btn-primary" type="submit" style="width:100%; margin-top:6px;">Unlock Author Dashboard</button>
+            <p style="font-size:11.5px; color:var(--muted); margin-top:12px; text-align:center;">Demo Preview Profile: <strong>za.author@gmail.com</strong> · Password: <strong>1234</strong></p>
+          </form>
         </div>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi glass-panel"><div class="kpi-label">Books Published</div><div class="kpi-val" id="kpi-books">0</div><div class="kpi-sub">Active Catalog</div></div>
-        <div class="kpi glass-panel"><div class="kpi-label">Total Sales</div><div class="kpi-val" id="kpi-sales">0</div><div class="kpi-sub">Copies Sold</div></div>
-        <div class="kpi glass-panel"><div class="kpi-label">Distribution Channels</div><div class="kpi-val" id="kpi-channels">0</div><div class="kpi-sub">Live Platforms</div></div>
-        <div class="kpi glass-panel"><div class="kpi-label">Active Campaigns</div><div class="kpi-val" id="kpi-campaigns">0</div><div class="kpi-sub">PR, Tours &amp; Orders</div></div>
-      </div>
+      <!-- B. ACTIVE AUTHOR DASHBOARD VIEW -->
+      <div id="author-active-view" class="hidden">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Verified Author Workspace</p>
+            <h2 id="dash-author-name">Author Name</h2>
+            <p id="dash-author-email" style="font-size:13px; color:var(--muted); margin-top:4px;"></p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="lock-author-btn" class="btn-outline" type="button">Lock / Switch Profile</button>
+          </div>
+        </div>
 
-      <div class="card glass-panel">
-        <div class="card-head"><h3 class="card-title">Published Books &amp; Availability</h3></div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Book Title</th><th>Author</th><th>Score</th><th>Sales</th><th>Availability</th><th>Status</th></tr>
-            </thead>
-            <tbody id="dash-books-body"></tbody>
-          </table>
+        <!-- 4 KPI CARDS -->
+        <div class="kpi-grid">
+          <div class="kpi glass-panel">
+            <div class="kpi-label">Your Published Books</div>
+            <div class="kpi-val" id="kpi-books">0</div>
+            <div class="kpi-sub">Published Under Your Name</div>
+          </div>
+          <div class="kpi glass-panel">
+            <div class="kpi-label">Total Book Sales</div>
+            <div class="kpi-val" id="kpi-sales">0</div>
+            <div class="kpi-sub">Live Admin-Managed Count</div>
+          </div>
+          <div class="kpi glass-panel">
+            <div class="kpi-label">Author Review</div>
+            <div class="kpi-val" id="kpi-review">8.8</div>
+            <div class="kpi-sub" id="kpi-review-tier">Admin Only</div>
+          </div>
+          <div class="kpi glass-panel">
+            <div class="kpi-label">Platforms Live</div>
+            <div class="kpi-val" id="kpi-channels">0</div>
+            <div class="kpi-sub">Distribution Reach</div>
+          </div>
+        </div>
+
+        <!-- AUTHOR REVIEW CARD (ADMIN-ONLY CONTROLLED) -->
+        <div id="author-review-card" class="review-spotlight glass-panel"></div>
+
+        <!-- INTERACTIVE ANALYTICS CHARTS -->
+        <div class="charts-grid">
+          <div class="chart-card glass-panel">
+            <div>
+              <h3 class="chart-title">Sales Per Book</h3>
+              <p class="chart-sub">Live copy count across your published titles</p>
+            </div>
+            <div id="chart-bars" class="bar-chart"></div>
+          </div>
+
+          <div class="chart-card glass-panel">
+            <div>
+              <h3 class="chart-title">Monthly Sales Growth</h3>
+              <p class="chart-sub">6-month trajectory (Jul – Dec)</p>
+            </div>
+            <div id="chart-area" style="width:100%;"></div>
+          </div>
+
+          <div class="chart-card glass-panel">
+            <div>
+              <h3 class="chart-title">Platform Distribution</h3>
+              <p class="chart-sub">Availability breakdown across storefronts</p>
+            </div>
+            <div id="chart-platforms" class="plat-list"></div>
+          </div>
+        </div>
+
+        <!-- YOUR PUBLISHED BOOKS TABLE -->
+        <div class="card glass-panel">
+          <div class="card-head">
+            <h3 class="card-title">Your Published Books</h3>
+            <button id="dash-publish-btn" class="btn-sm" type="button">+ Submit New Book</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Book Name</th><th>Sales</th><th>Available On</th><th>Status</th></tr>
+              </thead>
+              <tbody id="dash-books-body"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -1189,11 +1379,11 @@
       </div>
     </div>
 
-    <!-- TAB 5: ADMIN PANEL -->
+    <!-- TAB 5: ADMIN PANEL (4 TABS) -->
     <div id="page-admin" class="container hidden">
       <div class="admin-banner">
         <div>
-          <p class="eyebrow" style="color:#E0B078;">Royal Sisters Control</p>
+          <p class="eyebrow" style="color:#D4A36A;">Royal Sisters Control</p>
           <h2>Admin Panel</h2>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1203,13 +1393,22 @@
       </div>
 
       <div class="tabs">
-        <button class="tab active" data-atab="atab-books" type="button">Authors &amp; Books</button>
+        <button class="tab active" data-atab="atab-authors" type="button">Authors &amp; Reviews</button>
+        <button class="tab" data-atab="atab-books" type="button">Books &amp; Sales (+1/-1)</button>
         <button class="tab" data-atab="atab-queue" type="button">Publishing Orders &amp; Queue</button>
         <button class="tab" data-atab="atab-sec" type="button">Security</button>
       </div>
 
-      <!-- ADMIN TAB 1: AUTHORS & BOOKS -->
-      <div id="atab-books" class="card glass-panel">
+      <!-- ADMIN TAB 1: AUTHORS & REVIEWS (NEW) -->
+      <div id="atab-authors" class="card glass-panel">
+        <div class="card-head">
+          <h3 class="card-title">Registered Author Profiles &amp; Official Reviews</h3>
+        </div>
+        <div id="admin-authors-list" class="admin-book-list"></div>
+      </div>
+
+      <!-- ADMIN TAB 2: BOOKS & SALES (+1 / -1) -->
+      <div id="atab-books" class="card glass-panel hidden">
         <div class="card-head"><h3 class="card-title">Add New 3D Book</h3></div>
         <form id="add-book-form">
           <div class="form-grid">
@@ -1239,11 +1438,11 @@
           </div>
         </form>
 
-        <div class="card-head" style="margin-top:22px;"><h3 class="card-title">Manage Books, Sales &amp; Live Ratings</h3></div>
+        <div class="card-head" style="margin-top:22px;"><h3 class="card-title">Manage Books, Sales (+1 / -1) &amp; Live Ratings</h3></div>
         <div id="admin-book-list" class="admin-book-list"></div>
       </div>
 
-      <!-- ADMIN TAB 2: PUBLISHING ORDERS & QUEUE -->
+      <!-- ADMIN TAB 3: PUBLISHING ORDERS & QUEUE -->
       <div id="atab-queue" class="card glass-panel hidden">
         <div class="card-head"><h3 class="card-title">Incoming Publishing Orders</h3></div>
         <div class="table-wrap" style="margin-bottom:24px;">
@@ -1261,7 +1460,7 @@
         </div>
       </div>
 
-      <!-- ADMIN TAB 3: SECURITY -->
+      <!-- ADMIN TAB 4: SECURITY -->
       <div id="atab-sec" class="card glass-panel hidden">
         <div class="card-head"><h3 class="card-title">Admin Security</h3></div>
         <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Admin Username: <strong>ROYAL</strong>. Update your admin password below.</p>
@@ -1269,7 +1468,7 @@
           <input id="sec-new-pass" type="password" placeholder="New Admin Password (min 4 chars)" required style="flex:1; min-width:200px;" />
           <button class="btn-primary" type="submit">Update Password</button>
         </form>
-        <p id="sec-msg" style="font-size:12.5px; color:#22C55E; margin-top:10px;"></p>
+        <p id="sec-msg" style="font-size:12.5px; color:#10B981; margin-top:10px;"></p>
       </div>
     </div>
   </section>
@@ -1392,7 +1591,7 @@
       });
       syncThemeIcons();
 
-      /* === 2. SAFE HTML ESCAPER, TOAST & CLIPBOARD === */
+      /* === 2. UTILITIES: ESCAPE, EMAIL KEY, TOAST & CLIPBOARD === */
       function esc(str) {
         return String(str == null ? "" : str)
           .replace(/&/g, "&amp;")
@@ -1401,16 +1600,17 @@
           .replace(/"/g, "&quot;")
           .replace(/'/g, "&#39;");
       }
-
+      function emailToKey(email) {
+        return String(email || "").trim().toLowerCase().replace(/[.#$\[\]\/]/g, "_");
+      }
       function showToast(msg) {
         var t = document.getElementById("toast");
         if (!t) return;
         t.textContent = msg;
         t.classList.add("show");
         clearTimeout(t._timer);
-        t._timer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+        t._timer = setTimeout(function () { t.classList.remove("show"); }, 2500);
       }
-
       function copyText(text, btnEl) {
         var ta = document.createElement("textarea");
         ta.value = text;
@@ -1430,17 +1630,17 @@
             setTimeout(function () { btnEl.textContent = orig; }, 1800);
           }
         } else {
-          showToast("Unable to copy — please select text manually.");
+          showToast("Unable to copy — please copy manually.");
         }
       }
 
-      /* === 3. 5-TIER RATING SYSTEM & 148px/64px LUXURY TIRE-RING METER === */
+      /* === 3. 5-TIER RATING SYSTEM & LUXURY GLOWING TIRE-RING METER === */
       var gaugeUid = 0;
 
       function getRatingTier(score) {
         var s = Math.max(0, Math.min(10, Number(score) || 0));
-        if (s >= 9.5) return { label: "PERFECT READ", short: "PERFECT READ", color: "#F5B82E", accent: "#E5A817", glow: "rgba(245,184,46,0.68)", bg: "rgba(245,184,46,0.16)" };
-        if (s >= 8.0) return { label: "MUST READ · ROYAL SISTERS' CHOICE", short: "MUST READ", color: "#22C55E", accent: "#22C55E", glow: "rgba(34,197,94,0.62)", bg: "rgba(34,197,94,0.14)" };
+        if (s >= 9.5) return { label: "PERFECT READ", short: "PERFECT READ", color: "#F5B700", accent: "#E5A800", glow: "rgba(245,183,0,0.68)", bg: "rgba(245,183,0,0.16)" };
+        if (s >= 8.0) return { label: "MUST READ · ROYAL SISTERS' CHOICE", short: "MUST READ", color: "#10B981", accent: "#10B981", glow: "rgba(16,185,129,0.62)", bg: "rgba(16,185,129,0.14)" };
         if (s >= 7.0) return { label: "CAN READ", short: "CAN READ", color: "#3B82F6", accent: "#3B82F6", glow: "rgba(59,130,246,0.62)", bg: "rgba(59,130,246,0.14)" };
         if (s >= 6.0) return { label: "AVERAGE", short: "AVERAGE", color: "#EC4899", accent: "#EC4899", glow: "rgba(236,72,153,0.62)", bg: "rgba(236,72,153,0.14)" };
         return { label: "TRASH", short: "TRASH", color: "#EF4444", accent: "#EF4444", glow: "rgba(239,68,68,0.62)", bg: "rgba(239,68,68,0.14)" };
@@ -1503,7 +1703,7 @@
         );
       }
 
-      /* === 4. COVER THEMES & ALL 15 REAL @treasure.in.books TITLES === */
+      /* === 4. COVER THEMES, 15 REAL BOOKS & PRE-SEEDED AUTHOR PROFILE === */
       var THEMES = {
         teal:      { c1: "#0B3F4C", c2: "#1A827C", tc: "#FFF9EE" },
         crimson:   { c1: "#7A141C", c2: "#C43B29", tc: "#FFF8F0" },
@@ -1524,32 +1724,45 @@
       var ADMIN_USER = "ROYAL";
       var RESET_CODE = "SISTERSROYAL786";
       var WEB3FORMS_KEY = "faf7f435-2bbe-4bee-9ac4-290c28072d62";
-      var STORAGE_KEY = "rs_treasury_v7";
+      var STORAGE_KEY = "rs_portal_v8";
 
       var DEFAULT_STATE = {
         adminPass: "ROYAL_SIS786",
+        authors: {
+          "za_author@gmail_com": {
+            name: "Z A",
+            email: "za.author@gmail.com",
+            password: "1234",
+            authorReviewScore: 9.4,
+            authorReviewNote: "Consistent storytelling, strong reader engagement, and standout paperback & Kindle Unlimited launches with Royal Sisters.",
+            monthlySales: [45, 68, 92, 118, 154, 198],
+            createdAt: "2026-07-01"
+          }
+        },
         books: [
           { id: 1, title: "Before She Remembered", series: "The Myth of Us · Duology #1", author: "Adhiti Aravind", handle: "@adhiti_mywritings", category: "Romance", theme: "teal", rating: 9.6, review: "A luminous romantic fantasy with unforgettable emotional depth—he waited a century for her, and every page glows.", excerpt: "Across lifetimes and forgotten promises, the ocean kept their secret. She only had to remember the voice that had waited a hundred years.", tropes: ["Modern Romantic Fantasy", "Second-Chance Love", "Reincarnation", "Slow Burn"], sales: 510, channels: ["Kindle Unlimited", "Amazon"], status: "Bestseller" },
-          { id: 2, title: "Beyond The Vows", series: "The Silent Bride Duology · Book 2", author: "Dr. Supriya P.L.", handle: "@author_supriya83", category: "Romance", theme: "crimson", rating: 9.5, review: "A richly woven bestseller that balances aching devotion with fiery resilience. Unputdownable from the first chapter.", excerpt: "The vows were spoken in silence, yet the truth between them echoed louder than every tradition meant to keep them apart.", tropes: ["Bestseller Romance", "Indian Drama", "Devotion", "Emotional"], sales: 780, channels: ["Kindle Unlimited", "Amazon"], status: "Bestseller" },
-          { id: 3, title: "Not My Little Sister", series: "Volume 1", author: "Zaria Khader", handle: "@zk_author", category: "Romance", theme: "blush", rating: 8.9, review: "Sweet, witty, and brimming with slow-burn tension—a standout contemporary romance from our paperback book tour.", excerpt: "She was always his best friend's little sister—until one summer evening changed every rule he had sworn to live by.", tropes: ["Best Friend's Sister", "Contemporary Romance", "Paperback Book Tour"], sales: 440, channels: ["Kindle Unlimited", "Amazon", "Paperback"], status: "Published" },
-          { id: 4, title: "Sky Meets The Shore", series: "The Meets Trilogy · Book 3", author: "L. Swiss Methios", handle: "@l.swiss.methios", category: "Romance", theme: "sunset", rating: 9.1, review: "A sweeping, cinematic trilogy finale where love and sacrifice collide against a divided nation.", excerpt: "He saved the widow by becoming her truth; she saved the world by standing beside him as the tide turned crimson.", tropes: ["Epic Romance", "Trilogy Finale", "Book Tour"], sales: 390, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 5, title: "Loving To Hate Him", series: "Standalone", author: "IV_Writer 2015", handle: "@iv_writer2015", category: "Romance", theme: "lavender", rating: 8.6, review: "Sharp banter, desi romance charm, and high-stakes romantic suspense that keeps you turning pages late into the night.", excerpt: "An enemies-to-lovers clash wrapped in forced proximity—neither of them expected the rivalry to turn into their safest harbor.", tropes: ["Indian Desi Romance", "Romantic Suspense", "Enemies to Lovers", "Forced Proximity"], sales: 340, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 6, title: "Twisted Desires", series: "Forbidden Obsessions · Book 1", author: "Author Tara", handle: "@treasure.in.books", category: "Romance", theme: "maroon", rating: 8.8, review: "Atmospheric, intense, and royally addictive—an unforgettable dark-edged romance that owned our book tour.", excerpt: "Behind velvet curtains and gilded promises lay an obsession neither of them could outrun—nor truly wished to escape.", tropes: ["Forbidden Obsession", "Royal Romance", "Book Tour"], sales: 470, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 7, title: "The Heart That Ran", series: "Hearts in Hiding · Book 3", author: "ShaBee", handle: "@shabee_novel_author", category: "Romance", theme: "velvet", rating: 9.2, review: "Tender, fierce, and deeply moving—ShaBee delivers an emotional triumph that lingers long after the final page.", excerpt: "She ran from the only home her heart knew, only to discover that some loves wait patiently at the edge of every sunset.", tropes: ["Emotional Romance", "Hearts in Hiding", "Second Chances"], sales: 360, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 8, title: "An Unexpected Life Companion", series: "Standalone Romance", author: "IV_Writer 2015", handle: "@iv_writer2015", category: "Romance", theme: "twilight", rating: 8.7, review: "Warm, heartfelt, and tender—a single-dad professor romance that balances quiet longing with undeniable chemistry.", excerpt: "Between lecture halls and lullabies, neither of them planned on finding a lifelong companion in the most unexpected heart.", tropes: ["Single Dad", "Professor × Student", "Slow Burn", "Found Family"], sales: 315, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
+          { id: 2, title: "Beyond The Vows", series: "The Silent Bride Duology · Book 2", author: "Dr. Supriya P.L.", handle: "@author_supriya83", category: "Romance", theme: "crimson", rating: 9.2, review: "A richly woven bestseller that balances aching devotion with fiery resilience. Unputdownable from the first chapter.", excerpt: "The vows were spoken in silence, yet the truth between them echoed louder than every tradition meant to keep them apart.", tropes: ["Bestseller Romance", "Indian Drama", "Devotion", "Emotional"], sales: 780, channels: ["Kindle Unlimited", "Amazon"], status: "Bestseller" },
+          { id: 3, title: "Not My Little Sister", series: "Volume 1", author: "Zaria Khader", handle: "@zk_author", category: "Romance", theme: "blush", rating: 8.8, review: "Sweet, witty, and brimming with slow-burn tension—a standout contemporary romance from our paperback book tour.", excerpt: "She was always his best friend's little sister—until one summer evening changed every rule he had sworn to live by.", tropes: ["Best Friend's Sister", "Contemporary Romance", "Paperback Book Tour"], sales: 440, channels: ["Kindle Unlimited", "Amazon", "Paperback"], status: "Published" },
+          { id: 4, title: "Sky Meets The Shore", series: "The Meets Trilogy · Book 3", author: "L. Swiss Methios", handle: "@l.swiss.methios", category: "Romance", theme: "sunset", rating: 8.9, review: "A sweeping, cinematic trilogy finale where love and sacrifice collide against a divided nation.", excerpt: "He saved the widow by becoming her truth; she saved the world by standing beside him as the tide turned crimson.", tropes: ["Epic Romance", "Trilogy Finale", "Book Tour"], sales: 390, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
+          { id: 5, title: "Loving To Hate Him", series: "Standalone", author: "IV_Writer 2015", handle: "@iv_writer2015", category: "Romance", theme: "lavender", rating: 8.5, review: "Sharp banter, desi romance charm, and high-stakes romantic suspense that keeps you turning pages late into the night.", excerpt: "An enemies-to-lovers clash wrapped in forced proximity—neither of them expected the rivalry to turn into their safest harbor.", tropes: ["Indian Desi Romance", "Romantic Suspense", "Enemies to Lovers", "Forced Proximity"], sales: 340, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
+          { id: 6, title: "Twisted Desires", series: "Forbidden Obsessions · Book 1", author: "Tara", handle: "@treasure.in.books", category: "Romance", theme: "maroon", rating: 9.1, review: "Atmospheric, intense, and royally addictive—an unforgettable dark-edged romance that owned our book tour.", excerpt: "Behind velvet curtains and gilded promises lay an obsession neither of them could outrun—nor truly wished to escape.", tropes: ["Forbidden Obsession", "Royal Romance", "Book Tour"], sales: 470, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
+          { id: 7, title: "The Heart That Ran", series: "Hearts in Hiding · Book 3", author: "ShaBee", handle: "@shabee_novel_author", category: "Romance", theme: "velvet", rating: 8.7, review: "Tender, fierce, and deeply moving—ShaBee delivers an emotional triumph that lingers long after the final page.", excerpt: "She ran from the only home her heart knew, only to discover that some loves wait patiently at the edge of every sunset.", tropes: ["Emotional Romance", "Hearts in Hiding", "Second Chances"], sales: 360, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
+          { id: 8, title: "An Unexpected Life Companion", series: "Standalone Romance", author: "IV_Writer 2015", handle: "@iv_writer2015", category: "Romance", theme: "twilight", rating: 8.6, review: "Warm, heartfelt, and tender—a single-dad professor romance that balances quiet longing with undeniable chemistry.", excerpt: "Between lecture halls and lullabies, neither of them planned on finding a lifelong companion in the most unexpected heart.", tropes: ["Single Dad", "Professor × Student", "Slow Burn", "Found Family"], sales: 315, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
           { id: 9, title: "Style and Spark", series: "Contemporary Seduction", author: "R.J. Naik", handle: "@r_j_naik_", category: "Romance", theme: "coral", rating: 7.8, review: "Glamorous, bold, and crackling with magnetic chemistry—a fast-paced contemporary romance full of flair.", excerpt: "Under sunset city lights and high-fashion spotlights, one glance ignited a spark neither of them could pretend away.", tropes: ["Contemporary Romance", "Glamour", "Seduction", "High Chemistry"], sales: 295, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 10, title: "The Maladies of Life", series: "Bangalore Murder Mystery", author: "Sharath \"Da Saint\" Shivani", handle: "@sshivani_dasaint", category: "Thriller/Mystery", theme: "noir", rating: 9.4, review: "Gripping, atmospheric, and razor-sharp—a deeply emotional murder mystery set against modern Bangalore.", excerpt: "Every clue hides a secret. Every secret hides a killer. In the neon rain of Bangalore, the truth comes at a fatal price.", tropes: ["Murder Mystery", "Modern Bangalore", "Noir Thriller", "Character-Driven"], sales: 410, channels: ["Kindle Unlimited", "Amazon"], status: "Bestseller" },
-          { id: 11, title: "Hey, It's Cupid Calling", series: "Contemporary Rom-Com", author: "IV_Writer", handle: "@iv_writer2015", category: "Romance", theme: "mocha", rating: 8.4, review: "Charming, witty, and cozy—Ira Rao's journey from guarded pessimist back to love is pure rom-com delight.", excerpt: "Ira Rao was a diehard romantic in the past, but a pessimist at heart—until Cupid dialed her number at the worst possible moment.", tropes: ["Rom-Com", "Witty Banter", "Grumpy × Sunshine", "Contemporary"], sales: 280, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 12, title: "The United Nations Conspiracy", series: "Geopolitical Thriller", author: "Sharath \"Da Saint\" Shivani", handle: "@sshivani_dasaint", category: "Thriller/Mystery", theme: "thriller", rating: 9.0, review: "Relentless, high-octane, and cinematic—a ticking-clock thriller that refuses to let you catch your breath.", excerpt: "Twenty-four hours. One city. One bio-weapon. No second chances. The fate of nations rests on a single covert move.", tropes: ["Geopolitical Thriller", "High-Octane", "Ticking Clock", "Action"], sales: 465, channels: ["Amazon", "Kindle Unlimited"], status: "Published" },
-          { id: 13, title: "Fated Hearts", series: "Dublin Sisters · Book 4", author: "Hayat Khan", handle: "@hayatkhan_theauthor", category: "Romance", theme: "maroon", rating: 9.3, review: "Poetic, healing, and deeply romantic—two broken souls bound by fate in a story that stays etched in your heart.", excerpt: "A tale of two broken souls, bound by fate, learning to heal their hearts and find love where they least expected it.", tropes: ["Fated Love", "Healing Romance", "Dublin Sisters", "PR Box Edition"], sales: 530, channels: ["Kindle Unlimited", "Amazon", "PR Box"], status: "Bestseller" },
-          { id: 14, title: "The Promise For Forever", series: "The Silent Bride Duology · Book 1", author: "Dr. Supriya P.L.", handle: "@author_supriya83", category: "Romance", theme: "obsidian", rating: 9.6, review: "Opulent, mysterious, and intensely emotional—an unforgettable opening to The Silent Bride Duology.", excerpt: "Behind the gilded masquerade lay a promise whispered for eternity—and a love powerful enough to rewrite destiny.", tropes: ["Silent Bride Duology", "Masquerade", "Intense Romance", "Royal Drama"], sales: 690, channels: ["Kindle Unlimited", "Amazon"], status: "Bestseller" },
-          { id: 15, title: "In The Stars", series: "Celestial Romance", author: "Zaria Khader", handle: "@zk_author", category: "Romance", theme: "celestial", rating: 8.9, review: "Dreamy, star-crossed, and swoon-worthy—a luminous romance about two souls reunited in a different lifetime.", excerpt: "Reunited in a different lifetime, they looked up at the same constellation and remembered every promise written in the stars.", tropes: ["Celestial Romance", "Reincarnation", "Star-Crossed", "Emotional"], sales: 425, channels: ["Kindle Unlimited", "Amazon"], status: "Published" }
+          { id: 10, title: "The Maladies of Life", series: "Bangalore Murder Mystery", author: "Sharath \"Da Saint\" Shivani", handle: "@sshivani_dasaint", category: "Thriller/Mystery", theme: "noir", rating: 9.0, review: "Gripping, atmospheric, and razor-sharp—a deeply emotional murder mystery set against modern Bangalore.", excerpt: "Every clue hides a secret. Every secret hides a killer. In the neon rain of Bangalore, the truth comes at a fatal price.", tropes: ["Murder Mystery", "Modern Bangalore", "Noir Thriller", "Character-Driven"], sales: 410, channels: ["Kindle Unlimited", "Amazon"], status: "Bestseller" },
+          { id: 11, title: "Hey, It's Cupid Calling", series: "Contemporary Rom-Com", author: "IV_Writer", handle: "@iv_writer2015", category: "Romance", theme: "mocha", rating: 7.6, review: "Charming, witty, and cozy—Ira Rao's journey from guarded pessimist back to love is pure rom-com delight.", excerpt: "Ira Rao was a diehard romantic in the past, but a pessimist at heart—until Cupid dialed her number at the worst possible moment.", tropes: ["Rom-Com", "Witty Banter", "Grumpy × Sunshine", "Contemporary"], sales: 280, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
+          { id: 12, title: "The United Nations Conspiracy", series: "Geopolitical Thriller", author: "Sharath \"Da Saint\" Shivani", handle: "@sshivani_dasaint", category: "Thriller/Mystery", theme: "thriller", rating: 8.4, review: "Relentless, high-octane, and cinematic—a ticking-clock thriller that refuses to let you catch your breath.", excerpt: "Twenty-four hours. One city. One bio-weapon. No second chances. The fate of nations rests on a single covert move.", tropes: ["Geopolitical Thriller", "High-Octane", "Ticking Clock", "Action"], sales: 465, channels: ["Amazon", "Kindle Unlimited"], status: "Published" },
+          { id: 13, title: "Fated Hearts", series: "Dublin Sisters · Book 4", author: "Hayat Khan", handle: "@hayatkhan_theauthor", category: "Romance", theme: "maroon", rating: 9.5, review: "Poetic, healing, and deeply romantic—two broken souls bound by fate in a story that stays etched in your heart.", excerpt: "A tale of two broken souls, bound by fate, learning to heal their hearts and find love where they least expected it.", tropes: ["Fated Love", "Healing Romance", "Dublin Sisters", "PR Box Edition"], sales: 530, channels: ["Kindle Unlimited", "Amazon", "PR Box"], status: "Bestseller" },
+          { id: 14, title: "The Promise For Forever", series: "The Silent Bride Duology · Book 1", author: "Dr. Supriya P.L.", handle: "@author_supriya83", category: "Romance", theme: "obsidian", rating: 9.3, review: "Opulent, mysterious, and intensely emotional—an unforgettable opening to The Silent Bride Duology.", excerpt: "Behind the gilded masquerade lay a promise whispered for eternity—and a love powerful enough to rewrite destiny.", tropes: ["Silent Bride Duology", "Masquerade", "Intense Romance", "Royal Drama"], sales: 690, channels: ["Kindle Unlimited", "Amazon"], status: "Bestseller" },
+          { id: 15, title: "In The Stars", series: "Celestial Romance", author: "Zaria Khader", handle: "@zk_author", category: "Romance", theme: "celestial", rating: 8.9, review: "Dreamy, star-crossed, and swoon-worthy—a luminous romance about two souls reunited in a different lifetime.", excerpt: "Reunited in a different lifetime, they looked up at the same constellation and remembered every promise written in the stars.", tropes: ["Celestial Romance", "Reincarnation", "Star-Crossed", "Emotional"], sales: 425, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
+          { id: 16, title: "Velvet Crown", series: "Royal Sisters Exclusive", author: "Z A", handle: "@treasure.in.books", category: "Romance", theme: "maroon", rating: 9.2, review: "Richly atmospheric and emotionally resonant—a signature release by Z A.", excerpt: "Beneath the velvet crown lay a promise only two hearts could keep.", tropes: ["Royal Romance", "Slow Burn"], sales: 240, channels: ["Kindle Unlimited", "Amazon", "Flipkart"], status: "Published" },
+          { id: 17, title: "Letters in Ivory", series: "Royal Sisters Exclusive", author: "Z A", handle: "@treasure.in.books", category: "Romance", theme: "obsidian", rating: 8.9, review: "Tender epistolary romance woven with timeless charm.", excerpt: "Every letter was sealed in ivory wax, carrying words she never dared to speak aloud.", tropes: ["Epistolary", "Emotional Romance"], sales: 185, channels: ["Amazon", "Direct Store"], status: "Published" }
         ],
         queue: [
           { id: 1, client: "Dr. Supriya P.L.", service: "Bestseller PR & Swag Box Campaign", status: "Active" },
           { id: 2, client: "Hayat Khan", service: "Fated Hearts Curated PR Boxes", status: "Active" },
           { id: 3, client: "Zaria Khader", service: "Paperback Book Tour & Launch", status: "In Progress" },
-          { id: 4, client: "Sharath Shivani", service: "Editorial Review & Spotlight", status: "Pending" }
+          { id: 4, client: "Z A", service: "ARC & Street Team Launch", status: "Active" }
         ],
         submissions: []
       };
@@ -1557,12 +1770,15 @@
       var state;
       try {
         state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || JSON.parse(JSON.stringify(DEFAULT_STATE));
+        if (!state.authors || typeof state.authors !== "object") state.authors = JSON.parse(JSON.stringify(DEFAULT_STATE.authors));
         if (!Array.isArray(state.submissions)) state.submissions = [];
         if (!Array.isArray(state.books) || !state.books.length) state.books = JSON.parse(JSON.stringify(DEFAULT_STATE.books));
       } catch (e) {
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
 
+      var currentUser = { name: "Z A", email: "za.author@gmail.com", photo: "", isGoogle: false };
+      var activeAuthorKey = null; // Unlocked author profile key
       var activeCat = "All";
       var searchQuery = "";
       var spotlightBookId = state.books[0] ? state.books[0].id : 1;
@@ -1575,7 +1791,7 @@
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         if (fbDb && fbRef && fbSet) {
-          fbSet(fbRef(fbDb, "royalSistersTreasuryV7"), state).catch(function () {});
+          fbSet(fbRef(fbDb, "royalSistersPortal"), state).catch(function () {});
         }
         renderAll();
       }
@@ -1609,21 +1825,24 @@
           authMod.onAuthStateChanged(fbAuth, function (user) {
             if (user) {
               previewMode = false;
-              openPortal(user.displayName || user.email || "Author", user.photoURL || "");
+              openPortal(user.displayName || user.email || "Author", user.email || "", user.photoURL || "", true);
             } else if (!previewMode) {
               showLogin();
             }
           });
 
-          dbMod.get(dbMod.ref(fbDb, "royalSistersTreasuryV7")).then(function (snap) {
-            if (snap.exists() && Array.isArray(snap.val().books)) {
-              state = Object.assign({}, DEFAULT_STATE, snap.val());
+          dbMod.get(dbMod.ref(fbDb, "royalSistersPortal")).then(function (snap) {
+            if (snap.exists() && snap.val()) {
+              var remote = snap.val();
+              state = Object.assign({}, DEFAULT_STATE, remote);
+              if (!state.authors) state.authors = JSON.parse(JSON.stringify(DEFAULT_STATE.authors));
               if (!Array.isArray(state.submissions)) state.submissions = [];
+              if (!Array.isArray(state.books) || !state.books.length) state.books = JSON.parse(JSON.stringify(DEFAULT_STATE.books));
               renderAll();
             }
           }).catch(function () {});
         } catch (e) {
-          // Gracefully continue with localStorage & Preview Mode
+          // Graceful localStorage & Preview Mode fallback
         }
       }
       initFirebaseSafely();
@@ -1652,12 +1871,23 @@
           p.classList.toggle("active", p.dataset.page === name);
         });
         document.getElementById("admin-trigger").classList.toggle("on", name === "admin");
+        if (name === "dashboard") renderAuthorDashboard();
       }
 
-      function openPortal(name, photo) {
+      function openPortal(name, email, photo, isGoogle) {
+        currentUser = { name: name, email: email || "za.author@gmail.com", photo: photo || "", isGoogle: !!isGoogle };
+        activeAuthorKey = null; // Require profile setup or password unlock on Author Dashboard
         document.getElementById("user-name").textContent = name;
         var box = document.getElementById("user-avatar-box");
         box.innerHTML = photo ? '<img src="' + esc(photo) + '" class="avatar" alt="' + esc(name) + '" />' : esc(name.charAt(0).toUpperCase());
+
+        // Pre-fill author setup & unlock emails with logged-in Google email
+        var apEmail = document.getElementById("ap-email");
+        var auEmail = document.getElementById("au-email");
+        apEmail.value = currentUser.email;
+        auEmail.value = currentUser.email;
+        apEmail.readOnly = currentUser.isGoogle;
+
         loginView.classList.add("hidden");
         appView.classList.remove("hidden");
         switchPage("published");
@@ -1686,12 +1916,13 @@
 
       document.getElementById("preview-btn").addEventListener("click", function () {
         previewMode = true;
-        openPortal("Z A (Preview)", "");
+        openPortal("Z A", "za.author@gmail.com", "", false);
       });
 
       document.getElementById("logout-btn").addEventListener("click", function () {
         previewMode = false;
         adminUnlocked = false;
+        activeAuthorKey = null;
         if (fbAuth && fbSignOut) fbSignOut(fbAuth).catch(function () {});
         showLogin();
       });
@@ -1703,6 +1934,9 @@
         switchPage("publish"); window.scrollTo({ top: 0, behavior: "smooth" });
       });
       document.getElementById("services-publish-cta").addEventListener("click", function () {
+        switchPage("publish"); window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("dash-publish-btn").addEventListener("click", function () {
         switchPage("publish"); window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
@@ -1760,14 +1994,13 @@
         );
       }
 
-      /* === 8. RENDER ALL SECTIONS === */
+      /* === 8. RENDER CATALOG, SPOTLIGHT & ADMIN === */
       function renderAll() {
         var books = state.books || [];
         var queue = state.queue || [];
         var orders = state.submissions || [];
-        var authors = Array.from(new Set(books.map(function (b) { return b.author; })));
 
-        // Filtered Books Grid
+        // 1. Filtered Books Grid
         var q = searchQuery.trim().toLowerCase();
         var visibleBooks = books.filter(function (b) {
           var matchCat = activeCat === "All" ||
@@ -1800,17 +2033,15 @@
           );
         }).join("") : '<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:28px;">No matching books found.</p>';
 
-        // Book Review By Us — Dropdown + 148px Spotlight + Cards
-        var revSel = document.getElementById("review-book-select");
-        revSel.innerHTML = books.map(function (b) {
-          return '<option value="' + b.id + '">' + esc(b.title) + ' — ' + Number(b.rating).toFixed(1) + '</option>';
-        }).join("");
-
+        // 2. Book Review By Us — Selector Pills + 148px Spotlight
         var spotBook = books.find(function (b) { return b.id === spotlightBookId; }) || books[0];
         if (spotBook) {
           spotlightBookId = spotBook.id;
-          revSel.value = String(spotBook.id);
           var st = getRatingTier(spotBook.rating);
+          document.getElementById("review-selector-pills").innerHTML = books.map(function (b) {
+            return '<button class="filter-pill ' + (b.id === spotlightBookId ? "active" : "") + '" data-spot-id="' + b.id + '" type="button">' + esc(b.title) + ' (' + Number(b.rating).toFixed(1) + ')</button>';
+          }).join("");
+
           document.getElementById("review-spotlight").innerHTML =
             createTireGaugeSVG(spotBook.rating, 148) +
             '<div class="rs-copy">' +
@@ -1826,30 +2057,37 @@
             '</div>';
         }
 
-        document.getElementById("reviews-grid").innerHTML = books.map(function (b) {
-          var tier = getRatingTier(b.rating);
+        // 3. Author Dashboard (live-synced)
+        renderAuthorDashboard();
+
+        // 4. Admin Tab 1: Registered Authors & Reviews
+        var authorKeys = Object.keys(state.authors || {});
+        document.getElementById("admin-authors-list").innerHTML = authorKeys.length ? authorKeys.map(function (key) {
+          var a = state.authors[key];
+          var tier = getRatingTier(a.authorReviewScore);
+          var authorBookCount = books.filter(function (b) { return b.author.toLowerCase() === a.name.toLowerCase(); }).length;
           return (
-            '<article class="review-card glass-panel ' + (b.id === spotlightBookId ? "selected" : "") + '" data-spot-id="' + b.id + '">' +
-              createTireGaugeSVG(b.rating, 76) +
-              '<div class="rc-body">' +
-                '<h3 class="rc-title">' + esc(b.title) + '</h3>' +
-                '<p class="rc-author">By ' + esc(b.author) + '</p>' +
-                '<span class="tier-badge" style="color:' + tier.accent + '; background:' + tier.bg + ';">' + esc(tier.short) + '</span>' +
-                '<p class="rc-note">' + esc(b.review) + '</p>' +
+            '<div class="admin-book-item">' +
+              '<div class="abi-top">' +
+                '<div>' +
+                  '<strong style="font-family:\'Playfair Display\',serif; font-size:21px;">' + esc(a.name) + '</strong>' +
+                  '<span class="chip" style="margin-left:8px;">' + esc(a.email) + '</span>' +
+                  '<span class="chip" style="margin-left:6px;">Books: ' + authorBookCount + '</span>' +
+                '</div>' +
+                '<button class="btn-sm" data-action="quick-add-book" data-author="' + esc(a.name) + '" type="button">+ Quick-Add Book</button>' +
               '</div>' +
-            '</article>'
+              '<div class="abi-rating-row">' +
+                '<span class="meta-label">Author Review</span>' +
+                '<input class="rating-slider" type="range" min="0" max="10" step="0.1" value="' + Number(a.authorReviewScore || 8.5).toFixed(1) + '" data-action="author-score" data-key="' + esc(key) + '" />' +
+                '<input class="rating-num" type="number" min="0" max="10" step="0.1" value="' + Number(a.authorReviewScore || 8.5).toFixed(1) + '" data-action="author-score" data-key="' + esc(key) + '" />' +
+                '<span class="tier-badge" style="color:' + tier.accent + '; background:' + tier.bg + ';">' + esc(tier.short) + '</span>' +
+              '</div>' +
+              '<input type="text" value="' + esc(a.authorReviewNote || "") + '" data-action="author-note" data-key="' + esc(key) + '" placeholder="Official Royal Sisters Author Review note..." />' +
+            '</div>'
           );
-        }).join("");
+        }).join("") : '<p style="color:var(--muted); text-align:center; padding:18px;">No registered author profiles yet.</p>';
 
-        // Author Dashboard
-        var dashSel = document.getElementById("dash-author-select");
-        var prevDash = dashSel.value || "All";
-        dashSel.innerHTML = '<option value="All">All Authors (' + authors.length + ')</option>' +
-          authors.map(function (a) { return '<option value="' + esc(a) + '">' + esc(a) + '</option>'; }).join("");
-        dashSel.value = authors.indexOf(prevDash) !== -1 ? prevDash : "All";
-        renderDashboard();
-
-        // Admin Books & Live Ratings
+        // 5. Admin Tab 2: Books & Sales (+1 / -1 / +10 / -10)
         document.getElementById("admin-book-list").innerHTML = books.map(function (b) {
           var tier = getRatingTier(b.rating);
           return (
@@ -1860,14 +2098,16 @@
                   '<span style="font-size:12.5px; color:var(--muted); margin-left:6px;">by ' + esc(b.author) + '</span>' +
                 '</div>' +
                 '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
-                  '<span class="chip">Sales: <strong>' + Number(b.sales || 0) + '</strong></span>' +
-                  '<button class="btn-sm" data-action="sales" data-id="' + b.id + '" data-delta="10" type="button">+10</button>' +
+                  '<span class="chip">Sales: <strong style="font-variant-numeric:tabular-nums;">' + Number(b.sales || 0) + '</strong></span>' +
                   '<button class="btn-sm" data-action="sales" data-id="' + b.id + '" data-delta="-10" type="button">-10</button>' +
+                  '<button class="btn-sm" data-action="sales" data-id="' + b.id + '" data-delta="-1" type="button">-1</button>' +
+                  '<button class="btn-sm" data-action="sales" data-id="' + b.id + '" data-delta="1" type="button">+1</button>' +
+                  '<button class="btn-sm" data-action="sales" data-id="' + b.id + '" data-delta="10" type="button">+10</button>' +
                   '<button class="btn-sm btn-danger" data-action="delete" data-id="' + b.id + '" type="button">Delete</button>' +
                 '</div>' +
               '</div>' +
               '<div class="abi-rating-row">' +
-                '<span class="meta-label">Score</span>' +
+                '<span class="meta-label">Book Score</span>' +
                 '<input class="rating-slider" type="range" min="0" max="10" step="0.1" value="' + Number(b.rating).toFixed(1) + '" data-action="rating" data-id="' + b.id + '" />' +
                 '<input class="rating-num" type="number" min="0" max="10" step="0.1" value="' + Number(b.rating).toFixed(1) + '" data-action="rating" data-id="' + b.id + '" />' +
                 '<span class="tier-badge" style="color:' + tier.accent + '; background:' + tier.bg + ';">' + esc(tier.short) + '</span>' +
@@ -1877,7 +2117,7 @@
           );
         }).join("");
 
-        // Admin Incoming Publishing Orders & Queue
+        // 6. Admin Tab 3: Publishing Orders & Queue
         document.getElementById("admin-orders-body").innerHTML = orders.length ? orders.map(function (o) {
           return (
             '<tr>' +
@@ -1906,35 +2146,202 @@
         }).join("");
       }
 
-      function renderDashboard() {
-        var sel = document.getElementById("dash-author-select").value || "All";
-        var list = sel === "All" ? state.books : state.books.filter(function (b) { return b.author === sel; });
-        var totalSales = list.reduce(function (s, b) { return s + Number(b.sales || 0); }, 0);
-        var channelSet = new Set();
-        list.forEach(function (b) { (b.channels || []).forEach(function (c) { channelSet.add(c); }); });
+      /* === 9. AUTHOR PROFILE SETUP & ANALYTICS DASHBOARD === */
+      var setupView = document.getElementById("author-setup-view");
+      var activeView = document.getElementById("author-active-view");
+      var createForm = document.getElementById("author-create-form");
+      var unlockForm = document.getElementById("author-unlock-form");
+      var stabCreate = document.getElementById("stab-create");
+      var stabUnlock = document.getElementById("stab-unlock");
 
-        document.getElementById("kpi-books").textContent = list.length;
+      function setSetupMode(mode) {
+        stabCreate.classList.toggle("active", mode === "create");
+        stabUnlock.classList.toggle("active", mode === "unlock");
+        createForm.classList.toggle("hidden", mode !== "create");
+        unlockForm.classList.toggle("hidden", mode !== "unlock");
+      }
+      stabCreate.addEventListener("click", function () { setSetupMode("create"); });
+      stabUnlock.addEventListener("click", function () { setSetupMode("unlock"); });
+
+      createForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("ap-name").value.trim();
+        var email = document.getElementById("ap-email").value.trim().toLowerCase();
+        var pass = document.getElementById("ap-pass").value.trim();
+        var err = document.getElementById("ap-create-err");
+        err.textContent = "";
+
+        if (!name || !email || pass.length < 4) {
+          err.textContent = "Please fill all fields (password min 4 characters).";
+          return;
+        }
+        var key = emailToKey(email);
+        if (!state.authors) state.authors = {};
+        state.authors[key] = {
+          name: name,
+          email: email,
+          password: pass,
+          authorReviewScore: 8.8,
+          authorReviewNote: "Awaiting official Royal Sisters editorial review.",
+          monthlySales: [12, 19, 28, 35, 48, 62],
+          createdAt: new Date().toISOString().slice(0, 10)
+        };
+        activeAuthorKey = key;
+        createForm.reset();
+        saveState();
+        showToast("Author Profile created & synced to Firebase ✓");
+      });
+
+      unlockForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = document.getElementById("au-email").value.trim().toLowerCase();
+        var pass = document.getElementById("au-pass").value.trim();
+        var err = document.getElementById("ap-unlock-err");
+        err.textContent = "";
+
+        var key = emailToKey(email);
+        var profile = state.authors && state.authors[key];
+        if (profile && profile.password === pass) {
+          activeAuthorKey = key;
+          unlockForm.reset();
+          renderAuthorDashboard();
+          showToast("Welcome back, " + profile.name + " ✓");
+        } else {
+          err.textContent = "Invalid email or password. Try creating a new profile or check credentials.";
+        }
+      });
+
+      document.getElementById("lock-author-btn").addEventListener("click", function () {
+        activeAuthorKey = null;
+        renderAuthorDashboard();
+      });
+
+      function renderAuthorDashboard() {
+        var profile = activeAuthorKey && state.authors ? state.authors[activeAuthorKey] : null;
+        if (!profile) {
+          setupView.classList.remove("hidden");
+          activeView.classList.add("hidden");
+          var existingKey = emailToKey(currentUser.email);
+          setSetupMode(state.authors && state.authors[existingKey] ? "unlock" : "create");
+          return;
+        }
+
+        setupView.classList.add("hidden");
+        activeView.classList.remove("hidden");
+
+        var myBooks = (state.books || []).filter(function (b) {
+          return b.author.trim().toLowerCase() === profile.name.trim().toLowerCase();
+        });
+        var totalSales = myBooks.reduce(function (s, b) { return s + Number(b.sales || 0); }, 0);
+        var channelMap = {};
+        myBooks.forEach(function (b) {
+          (b.channels || []).forEach(function (c) { channelMap[c] = (channelMap[c] || 0) + 1; });
+        });
+        var channelNames = Object.keys(channelMap);
+        var tier = getRatingTier(profile.authorReviewScore);
+
+        document.getElementById("dash-author-name").textContent = profile.name;
+        document.getElementById("dash-author-email").textContent = "Google Account: " + profile.email;
+        document.getElementById("kpi-books").textContent = myBooks.length;
         document.getElementById("kpi-sales").textContent = totalSales.toLocaleString();
-        document.getElementById("kpi-channels").textContent = channelSet.size;
-        document.getElementById("kpi-campaigns").textContent = (state.queue || []).length + (state.submissions || []).length;
+        document.getElementById("kpi-review").textContent = Number(profile.authorReviewScore || 8.8).toFixed(1);
+        document.getElementById("kpi-review-tier").textContent = tier.short + " · Admin Only";
+        document.getElementById("kpi-channels").textContent = channelNames.length;
 
-        document.getElementById("dash-books-body").innerHTML = list.map(function (b) {
-          var tier = getRatingTier(b.rating);
+        // Author Review Spotlight Card (Admin-Only Controlled)
+        document.getElementById("author-review-card").innerHTML =
+          createTireGaugeSVG(profile.authorReviewScore, 148) +
+          '<div class="rs-copy">' +
+            '<p class="eyebrow">Official Author Review</p>' +
+            '<h3>' + esc(profile.name) + '</h3>' +
+            '<div style="margin:8px 0 12px;">' +
+              '<span class="tier-badge" style="color:' + tier.accent + '; background:' + tier.bg + '; box-shadow:0 0 14px ' + tier.glow + ';">' + esc(tier.label) + '</span>' +
+            '</div>' +
+            '<p class="rc-note">“' + esc(profile.authorReviewNote || "Awaiting official Royal Sisters editorial review.") + '”</p>' +
+            '<div class="lock-note">🔒 Author Review can only be updated by Royal Sisters Admin.</div>' +
+          '</div>';
+
+        // Chart 1: Sales Per Book (Bar Chart)
+        var barWrap = document.getElementById("chart-bars");
+        if (myBooks.length) {
+          var maxS = Math.max.apply(null, myBooks.map(function (b) { return Number(b.sales || 0); }).concat([10]));
+          barWrap.innerHTML = myBooks.map(function (b) {
+            var pct = Math.max(8, Math.round((Number(b.sales || 0) / maxS) * 100));
+            return (
+              '<div class="bar-col" title="' + esc(b.title) + ': ' + Number(b.sales || 0) + ' copies">' +
+                '<div class="bar-val">' + Number(b.sales || 0) + '</div>' +
+                '<div class="bar-fill" style="height:' + pct + '%;"></div>' +
+                '<div class="bar-lbl">' + esc(b.title) + '</div>' +
+              '</div>'
+            );
+          }).join("");
+        } else {
+          barWrap.innerHTML = '<p style="font-size:12.5px; color:var(--muted); margin:auto;">No published books assigned yet.</p>';
+        }
+
+        // Chart 2: Monthly Sales Growth (Smooth SVG Area/Line Chart)
+        var baseMonthly = Array.isArray(profile.monthlySales) && profile.monthlySales.length === 6
+          ? profile.monthlySales.slice()
+          : [12, 19, 28, 35, 48, 62];
+        // Scale latest month dynamically with totalSales so +1/-1 updates the curve live
+        if (totalSales > 0) baseMonthly[5] = Math.max(baseMonthly[4] + 5, Math.round(totalSales * 0.42));
+        var months = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        var maxM = Math.max.apply(null, baseMonthly.concat([20]));
+        var w = 320, h = 155, padX = 24, padY = 22;
+        var pts = baseMonthly.map(function (val, i) {
+          var x = padX + (i * (w - padX * 2)) / 5;
+          var y = h - padY - ((val / maxM) * (h - padY * 2));
+          return { x: x, y: y, val: val, m: months[i] };
+        });
+        var linePath = pts.map(function (p, i) { return (i === 0 ? "M" : "L") + p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
+        var areaPath = linePath + " L" + pts[5].x.toFixed(1) + "," + (h - padY) + " L" + pts[0].x.toFixed(1) + "," + (h - padY) + " Z";
+
+        document.getElementById("chart-area").innerHTML =
+          '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="176" style="overflow:visible;">' +
+            '<defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--bronze)" stop-opacity="0.42"/><stop offset="100%" stop-color="var(--bronze)" stop-opacity="0.02"/></linearGradient></defs>' +
+            '<line x1="' + padX + '" y1="' + (h - padY) + '" x2="' + (w - padX) + '" y2="' + (h - padY) + '" stroke="var(--chart-grid)" stroke-width="1"/>' +
+            '<path d="' + areaPath + '" fill="url(#areaGrad)" />' +
+            '<path d="' + linePath + '" fill="none" stroke="var(--bronze)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />' +
+            pts.map(function (p) {
+              return (
+                '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4" fill="var(--bg)" stroke="var(--bronze)" stroke-width="2.2" />' +
+                '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 9).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink)">' + p.val + '</text>' +
+                '<text x="' + p.x.toFixed(1) + '" y="' + (h - 5) + '" text-anchor="middle" font-size="10" fill="var(--muted)">' + p.m + '</text>'
+              );
+            }).join("") +
+          '</svg>';
+
+        // Chart 3: Platform Distribution
+        var platWrap = document.getElementById("chart-platforms");
+        if (channelNames.length) {
+          platWrap.innerHTML = channelNames.map(function (ch) {
+            var count = channelMap[ch];
+            var pct = Math.round((count / myBooks.length) * 100);
+            return (
+              '<div class="plat-row">' +
+                '<div class="plat-head"><span>' + esc(ch) + '</span><span style="color:var(--bronze);">' + count + ' book' + (count > 1 ? "s" : "") + ' (' + pct + '%)</span></div>' +
+                '<div class="plat-track"><div class="plat-fill" style="width:' + pct + '%;"></div></div>' +
+              '</div>'
+            );
+          }).join("");
+        } else {
+          platWrap.innerHTML = '<p style="font-size:12.5px; color:var(--muted);">Distribution channels will appear once your books are live.</p>';
+        }
+
+        // Your Published Books Table
+        document.getElementById("dash-books-body").innerHTML = myBooks.length ? myBooks.map(function (b) {
           return (
             '<tr>' +
               '<td><strong>' + esc(b.title) + '</strong></td>' +
-              '<td>' + esc(b.author) + '</td>' +
-              '<td><span class="tier-badge" style="color:' + tier.accent + '; background:' + tier.bg + '; box-shadow:0 0 8px ' + tier.glow + ';">' + Number(b.rating).toFixed(1) + ' · ' + esc(tier.short) + '</span></td>' +
               '<td><strong style="font-variant-numeric:tabular-nums;">' + Number(b.sales || 0).toLocaleString() + '</strong></td>' +
               '<td>' + (b.channels || []).map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join("") + '</td>' +
               '<td><span class="chip">' + esc(b.status || "Published") + '</span></td>' +
             '</tr>'
           );
-        }).join("");
+        }).join("") : '<tr><td colspan="4" style="text-align:center; padding:24px; color:var(--muted);">No books published under <strong>' + esc(profile.name) + '</strong> yet. Submit a book to publish or ask Royal Sisters Admin to link your titles.</td></tr>';
       }
-      document.getElementById("dash-author-select").addEventListener("change", renderDashboard);
 
-      /* === 9. FILTER, SEARCH & SPOTLIGHT INTERACTIONS === */
+      /* === 10. FILTER, SEARCH & SPOTLIGHT INTERACTIONS === */
       document.getElementById("book-search").addEventListener("input", function (e) {
         searchQuery = e.target.value;
         renderAll();
@@ -1950,8 +2357,10 @@
         renderAll();
       });
 
-      document.getElementById("review-book-select").addEventListener("change", function (e) {
-        spotlightBookId = Number(e.target.value);
+      document.getElementById("review-selector-pills").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-spot-id]");
+        if (!btn) return;
+        spotlightBookId = Number(btn.dataset.spotId);
         renderAll();
       });
 
@@ -1963,14 +2372,7 @@
       document.getElementById("books-grid").addEventListener("click", handleOpenBookClick);
       document.getElementById("review-spotlight").addEventListener("click", handleOpenBookClick);
 
-      document.getElementById("reviews-grid").addEventListener("click", function (e) {
-        var card = e.target.closest("[data-spot-id]");
-        if (!card) return;
-        spotlightBookId = Number(card.dataset.spotId);
-        renderAll();
-      });
-
-      /* === 10. 3D BOOK INSPECTOR MODAL (DRAG, AUTO-SPIN & 3D OPEN BOOK) === */
+      /* === 11. 3D BOOK INSPECTOR MODAL === */
       var viewerModal = document.getElementById("viewer-modal");
       var viewerStage = document.getElementById("viewer-stage");
       var toggleOpenBtn = document.getElementById("toggle-open-btn");
@@ -2082,7 +2484,7 @@
       });
       viewerStage.addEventListener("pointerup", function () { dragging = false; });
 
-      /* === 11. PUBLISH YOUR BOOK FORM (WEB3FORMS + ORDER ID RECEIPT) === */
+      /* === 12. PUBLISH YOUR BOOK FORM (WEB3FORMS + ORDER ID RECEIPT) === */
       function generateOrderId() {
         var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
         var code = "";
@@ -2113,8 +2515,7 @@
       pdfInput.addEventListener("change", function () {
         var f = pdfInput.files && pdfInput.files[0];
         if (f) {
-          var sizeMB = (f.size / (1024 * 1024)).toFixed(2);
-          pdfMeta.textContent = "Selected: " + f.name + " (" + sizeMB + " MB)";
+          pdfMeta.textContent = "Selected: " + f.name + " (" + (f.size / (1024 * 1024)).toFixed(2) + " MB)";
         } else {
           pdfMeta.textContent = "No file selected — you can also paste a Google Drive / PDF link below.";
         }
@@ -2123,8 +2524,7 @@
       document.getElementById("publish-book-form").addEventListener("submit", async function (e) {
         e.preventDefault();
         var submitBtn = document.getElementById("pf-submit-btn");
-        var errEl = document.getElementById("pf-err");
-        errEl.textContent = "";
+        document.getElementById("pf-err").textContent = "";
 
         var file = pdfInput.files && pdfInput.files[0];
         var linkVal = document.getElementById("pf-pdf-link").value.trim();
@@ -2140,7 +2540,7 @@
           authorName: document.getElementById("pf-author").value.trim(),
           bookName: document.getElementById("pf-book").value.trim(),
           bookType: document.getElementById("pf-type").value,
-          hardCover: hcChecked ? hcChecked.value : "No - Paperback or Digital",
+          hardCover: hcChecked ? hcChecked.value : "Paperback Only",
           pdfInfo: pdfInfo,
           bookDetails: document.getElementById("pf-details").value.trim(),
           status: "New"
@@ -2206,7 +2606,41 @@
         document.getElementById("pub-form-card").classList.remove("hidden");
       });
 
-      /* === 12. ADMIN PANEL ACTIONS & AUTH === */
+      /* === 13. ADMIN PANEL ACTIONS & AUTH === */
+      // Admin Tab 1: Author Reviews & Quick-Add Book
+      document.getElementById("admin-authors-list").addEventListener("change", function (e) {
+        var el = e.target.closest("[data-action]");
+        if (!el) return;
+        var key = el.dataset.key;
+        var a = state.authors && state.authors[key];
+        if (!a) return;
+        if (el.dataset.action === "author-score") {
+          a.authorReviewScore = Math.max(0, Math.min(10, Math.round(Number(el.value) * 10) / 10));
+          saveState();
+          showToast("Author Review updated ✓");
+        } else if (el.dataset.action === "author-note") {
+          a.authorReviewNote = el.value.trim();
+          saveState();
+          showToast("Author Review note saved ✓");
+        }
+      });
+
+      document.getElementById("admin-authors-list").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-action='quick-add-book']");
+        if (!btn) return;
+        document.getElementById("f-author").value = btn.dataset.author;
+        // Switch to Books & Sales tab
+        document.querySelectorAll(".tab").forEach(function (t) {
+          t.classList.toggle("active", t.dataset.atab === "atab-books");
+        });
+        ["atab-authors", "atab-books", "atab-queue", "atab-sec"].forEach(function (id) {
+          document.getElementById(id).classList.toggle("hidden", id !== "atab-books");
+        });
+        document.getElementById("f-title").focus();
+        showToast("Ready to add book for " + btn.dataset.author);
+      });
+
+      // Admin Tab 2: Books & Sales (+1 / -1 / +10 / -10)
       document.getElementById("admin-book-list").addEventListener("click", function (e) {
         var btn = e.target.closest("button[data-action]");
         if (!btn) return;
@@ -2350,7 +2784,7 @@
         btn.addEventListener("click", function () {
           document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("active"); });
           btn.classList.add("active");
-          ["atab-books", "atab-queue", "atab-sec"].forEach(function (id) {
+          ["atab-authors", "atab-books", "atab-queue", "atab-sec"].forEach(function (id) {
             document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.atab);
           });
         });
