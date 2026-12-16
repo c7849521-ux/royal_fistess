@@ -8,44 +8,45 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <style>
-    /* ========================================================================
-       1. ROYAL SISTERS BRAND TOKENS — IVORY, BRONZE, BURGUNDY & ESPRESSO
-       ======================================================================== */
+    /* =========================================================================
+       1. DESIGN TOKENS — IVORY, ANTIQUE BRONZE, DEEP BURGUNDY & ESPRESSO BLACK
+       ========================================================================= */
     :root {
       --bg: #FAF7F2;
       --bg-soft: #F3EDE4;
-      --surface: rgba(255, 253, 249, 0.92);
+      --surface: rgba(255, 255, 255, 0.86);
       --surface-solid: #FFFFFF;
       --ink: #171311;
-      --muted: #6E6259;
+      --muted: #665C55;
       --bronze: #9A6332;
-      --bronze-dark: #7D4E25;
+      --bronze-light: #C68E53;
       --bronze-soft: rgba(154, 99, 50, 0.12);
       --burgundy: #7A2426;
-      --burgundy-soft: rgba(122, 36, 38, 0.1);
+      --burgundy-soft: rgba(122, 36, 38, 0.12);
+      --espresso: #171311;
       --border: rgba(154, 99, 50, 0.2);
-      --border-strong: rgba(154, 99, 50, 0.42);
-      --shadow: 0 12px 32px rgba(23, 19, 17, 0.06);
+      --shadow: 0 12px 34px rgba(23, 19, 17, 0.06);
       --radius: 16px;
       --mb-w: 150px;
       --mb-h: 218px;
       --mb-d: 26px;
     }
+
     [data-theme="dark"] {
-      --bg: #110E0C;
-      --bg-soft: #1B1614;
-      --surface: rgba(27, 22, 20, 0.92);
-      --surface-solid: #1B1614;
-      --ink: #F6F0E6;
-      --muted: #ABA095;
-      --bronze: #D69F67;
-      --bronze-dark: #E2B382;
-      --bronze-soft: rgba(214, 159, 103, 0.16);
-      --burgundy: #D45B5E;
-      --burgundy-soft: rgba(212, 91, 94, 0.16);
-      --border: rgba(214, 159, 103, 0.22);
-      --border-strong: rgba(214, 159, 103, 0.45);
-      --shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+      --bg: #110F0E;
+      --bg-soft: #1B1715;
+      --surface: rgba(29, 25, 23, 0.88);
+      --surface-solid: #1D1917;
+      --ink: #F5EFE6;
+      --muted: #A99F94;
+      --bronze: #D49B63;
+      --bronze-light: #E7BA87;
+      --bronze-soft: rgba(212, 155, 99, 0.16);
+      --burgundy: #D46A6A;
+      --burgundy-soft: rgba(212, 106, 106, 0.16);
+      --espresso: #0D0B0A;
+      --border: rgba(212, 155, 99, 0.22);
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -56,14 +57,13 @@
       color: var(--ink);
       min-height: 100dvh;
       line-height: 1.5;
-      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background 0.3s ease, color 0.3s ease;
     }
     body.modal-open { overflow: hidden; }
     body.modal-open .book-3d { animation-play-state: paused !important; }
     .hidden { display: none !important; }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
     a { color: inherit; text-decoration: none; }
     input, select, textarea {
       width: 100%; padding: 11px 13px; border-radius: 10px;
@@ -75,52 +75,27 @@
       outline: none; border-color: var(--bronze);
       box-shadow: 0 0 0 3px var(--bronze-soft);
     }
-    input[readonly], input:disabled { opacity: 0.65; cursor: not-allowed; background: var(--bg-soft); }
+    input[readonly], input:disabled { opacity: 0.68; cursor: not-allowed; background: var(--bg-soft); }
 
-    /* Prevent horizontal cut-off in flex/grid children */
-    .card, .book-card, .kpi, .srv-card, .founder-card,
-    .review-shell > *, .analytics-grid > *, .analytics-3 > *,
-    .form-2col > *, .viewer-body > *, .bento-grid > * { min-width: 0; }
+    /* Ambient Luxury Orbs */
+    .ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(96px); opacity: 0.24; }
+    .orb-1 { width: 380px; height: 380px; top: -120px; left: -100px; background: #D8AD83; }
+    .orb-2 { width: 360px; height: 360px; bottom: -140px; right: -100px; background: #9E4B4D; }
+    [data-theme="dark"] .orb { opacity: 0.13; }
 
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 600;
-      transition: 0.2s; min-height: 42px; white-space: nowrap;
-    }
-    .btn-primary { background: var(--bronze); color: #FFFFFF; }
-    .btn-primary:hover { background: var(--bronze-dark); }
-    .btn-ink { background: #171311; color: #FAF7F2; }
-    .btn-ink:hover { background: var(--bronze); color: #FFFFFF; }
-    [data-theme="dark"] .btn-ink { background: #F6F0E6; color: #110E0C; }
-    [data-theme="dark"] .btn-ink:hover { background: var(--bronze); color: #110E0C; }
-    .btn-outline { border: 1px solid var(--border); background: var(--surface-solid); color: var(--ink); }
-    .btn-outline:hover { border-color: var(--bronze); color: var(--bronze); }
-    .btn-soft { background: var(--bg-soft); color: var(--ink); border: 1px solid transparent; }
-    .btn-soft:hover { border-color: var(--border-strong); }
-    .btn-sm { padding: 7px 12px; min-height: 34px; font-size: 12px; border-radius: 8px; }
-    .btn-danger { color: var(--burgundy); border: 1px solid rgba(122,36,38,0.34); background: transparent; }
-    .btn-danger:hover { background: var(--burgundy-soft); }
-    .w-full { width: 100%; }
-    .eyebrow {
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--bronze); margin-bottom: 6px;
-    }
-    .err-msg { margin-top: 10px; font-size: 12.5px; color: var(--burgundy); min-height: 18px; }
-
-    /* ========================================================================
-       2. CHOREOGRAPHED 3.0s PURE-CSS GPU INTRO ANIMATION
-       ======================================================================== */
+    /* =========================================================================
+       2. CHOREOGRAPHED 3.0s PURE-CSS INTRO ANIMATION
+       ========================================================================= */
     #intro {
-      position: fixed; inset: 0; z-index: 5000;
+      position: fixed; inset: 0; z-index: 6000;
       background: radial-gradient(circle at 50% 42%, var(--surface-solid) 0%, var(--bg) 74%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px; text-align: center;
-      transition: opacity 0.65s ease, visibility 0.65s ease;
+      padding: 24px; transition: opacity 0.65s ease, visibility 0.65s ease;
     }
     #intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .i-corner {
-      position: absolute; width: 34px; height: 34px;
+      position: absolute; width: 36px; height: 36px;
       border-color: var(--bronze); border-style: solid; opacity: 0;
       animation: cornerIn 0.75s cubic-bezier(0.22,1,0.36,1) 0.12s forwards;
     }
@@ -129,12 +104,13 @@
     .ic-bl { bottom: 22px; left: 22px; border-width: 0 0 1.5px 1.5px; }
     .ic-br { bottom: 22px; right: 22px; border-width: 0 1.5px 1.5px 0; }
     .i-halo {
-      position: absolute; width: 256px; height: 256px; border-radius: 50%;
+      position: absolute; width: 270px; height: 270px; border-radius: 50%;
       border: 1px solid var(--border); opacity: 0;
-      animation: haloPulse 2.3s ease 0.2s forwards;
+      animation: haloPulse 2.4s ease 0.18s forwards;
     }
     .i-stage {
-      position: relative; display: flex; flex-direction: column; align-items: center; max-width: 520px;
+      position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+      max-width: 520px;
     }
     .i-monogram-wrap {
       position: relative; overflow: hidden; opacity: 0;
@@ -143,173 +119,83 @@
     }
     .i-monogram-wrap::after {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.72) 50%, transparent 68%);
-      transform: translateX(-130%);
-      animation: sheenSweep 1.2s ease 0.75s forwards;
+      background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.78) 50%, transparent 68%);
+      transform: translateX(-135%);
+      animation: sheenSweep 1.25s ease 0.75s forwards;
     }
     .i-heart {
       width: 14px; height: 14px; margin: -6px 0 4px; opacity: 0; transform: scale(0.3);
       animation: heartPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.85s forwards;
     }
     .i-script {
-      font-family: 'Great Vibes', cursive; font-size: clamp(44px, 10vw, 62px);
-      color: var(--burgundy); line-height: 1.04; opacity: 0; transform: translate3d(0, 12px, 0);
-      animation: riseIn 0.8s ease 0.98s forwards;
+      font-family: 'Great Vibes', cursive; font-size: clamp(46px, 11vw, 64px);
+      color: var(--burgundy); line-height: 1.05; opacity: 0; transform: translate3d(0, 12px, 0);
+      animation: riseIn 0.8s ease 1.0s forwards;
     }
     .i-sub {
       font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; font-weight: 600;
-      letter-spacing: 0.03em; color: var(--ink); opacity: 0; transform: translate3d(0, 8px, 0);
+      letter-spacing: 0.04em; color: var(--ink); opacity: 0; transform: translate3d(0, 8px, 0);
       animation: riseIn 0.65s ease 1.28s forwards;
     }
     .i-tagline {
-      margin-top: 10px; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--muted); font-weight: 600; opacity: 0;
-      animation: fadeOnly 0.6s ease 1.48s forwards;
+      margin-top: 8px; font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--bronze); font-weight: 600; opacity: 0; line-height: 1.6;
+      animation: fadeOnly 0.6s ease 1.5s forwards;
     }
     .i-bar {
-      width: 140px; height: 2px; background: var(--border); border-radius: 99px;
+      width: 150px; height: 2px; background: var(--border); border-radius: 99px;
       margin-top: 24px; overflow: hidden; opacity: 0;
-      animation: fadeOnly 0.4s ease 0.45s forwards;
+      animation: fadeOnly 0.35s ease 0.45s forwards;
     }
     .i-bar span {
       display: block; height: 100%; width: 100%; background: var(--bronze);
       transform-origin: left; transform: scaleX(0);
-      animation: barFill 2.25s cubic-bezier(0.4,0,0.2,1) 0.5s forwards;
+      animation: barFill 2.35s cubic-bezier(0.4,0,0.2,1) 0.5s forwards;
     }
     .skip-btn {
       position: absolute; bottom: 26px; right: 26px;
-      padding: 7px 16px; border-radius: 99px; border: 1px solid var(--border);
-      background: var(--surface-solid); color: var(--muted); font-size: 11px;
+      padding: 8px 18px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 11px;
       letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600;
     }
     .skip-btn:hover { border-color: var(--bronze); color: var(--ink); }
-    @keyframes cornerIn { from { opacity: 0; transform: scale(0.82); } to { opacity: 0.6; transform: scale(1); } }
-    @keyframes haloPulse { 0% { opacity: 0; transform: scale(0.84); } 50% { opacity: 0.5; transform: scale(1.04); } 100% { opacity: 0.22; transform: scale(1.1); } }
+    @keyframes cornerIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 0.6; transform: scale(1); } }
+    @keyframes haloPulse { 0% { opacity: 0; transform: scale(0.82); } 50% { opacity: 0.55; transform: scale(1.04); } 100% { opacity: 0.22; transform: scale(1.1); } }
     @keyframes riseIn { to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
-    @keyframes sheenSweep { to { transform: translateX(130%); } }
+    @keyframes sheenSweep { to { transform: translateX(135%); } }
     @keyframes heartPop { to { opacity: 1; transform: scale(1); } }
     @keyframes fadeOnly { to { opacity: 1; } }
     @keyframes barFill { to { transform: scaleX(1); } }
 
-    /* ========================================================================
-       3. BOUTIQUE ENTRY SCREEN (LUXURY STUDIO BOUTIQUE IN ROYAL SISTERS PALETTE)
-       ======================================================================== */
-    .view { min-height: 100dvh; display: flex; flex-direction: column; }
+    /* =========================================================================
+       3. SHARED BUTTONS, EYEBROWS & OFFICIAL CHANNELS BAR
+       ========================================================================= */
+    .eyebrow {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--bronze); margin-bottom: 6px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      transition: 0.2s; min-height: 42px; white-space: nowrap;
+    }
+    .btn-primary { background: var(--ink); color: var(--bg); }
+    .btn-primary:hover { background: var(--bronze); color: #FFFFFF; }
+    .btn-bronze { background: var(--bronze); color: #FFFFFF; }
+    .btn-bronze:hover { background: var(--burgundy); color: #FFFFFF; }
+    .btn-outline { border: 1px solid var(--border); background: var(--surface-solid); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--bronze); color: var(--bronze); }
+    .btn-soft { background: var(--bg-soft); color: var(--ink); border: 1px solid transparent; }
+    .btn-soft:hover { border-color: var(--border); }
+    .btn-sm { padding: 7px 12px; min-height: 34px; font-size: 12px; border-radius: 9px; }
+    .btn-danger { color: var(--burgundy); border: 1px solid rgba(122,36,38,0.35); background: transparent; }
+    .btn-danger:hover { background: var(--burgundy-soft); }
+    .w-full { width: 100%; }
+    .err-msg { margin-top: 10px; font-size: 12.5px; color: var(--burgundy); min-height: 18px; }
+    .chip { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 6px; background: var(--bg-soft); color: var(--ink); border: 1px solid var(--border); margin: 2px 4px 2px 0; }
 
-    .entry-nav {
-      position: sticky; top: 0; z-index: 60;
-      background: #14100E; color: #FAF7F2;
-      border-bottom: 1px solid rgba(214, 159, 103, 0.22);
-      padding: 12px clamp(14px, 4vw, 40px);
-    }
-    .entry-nav-inner {
-      max-width: 1180px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .entry-logo-box {
-      border: 1.5px solid #D69F67; padding: 6px 12px; display: inline-flex;
-      flex-direction: column; align-items: center; line-height: 1; flex-shrink: 0;
-    }
-    .entry-logo-top {
-      font-family: 'Playfair Display', serif; font-size: 13.5px; font-weight: 700;
-      letter-spacing: 0.14em; text-transform: uppercase; color: #FAF7F2;
-    }
-    .entry-logo-sub {
-      font-size: 7.5px; letter-spacing: 0.3em; text-transform: uppercase;
-      color: #D69F67; margin-top: 3px; font-weight: 600;
-    }
-    .entry-links {
-      display: flex; align-items: center; gap: 16px;
-      overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    }
-    .entry-links::-webkit-scrollbar { display: none; }
-    .entry-link {
-      font-size: 13px; font-weight: 500; color: rgba(246, 240, 230, 0.82);
-      white-space: nowrap; transition: color 0.2s;
-    }
-    .entry-link:hover { color: #D69F67; }
-    .entry-cta-btn {
-      background: #FAF7F2; color: #14100E; padding: 8px 16px; border-radius: 5px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-      white-space: nowrap; flex-shrink: 0; transition: 0.2s;
-    }
-    .entry-cta-btn:hover { background: #D69F67; color: #14100E; }
-    .entry-theme-btn {
-      width: 34px; height: 34px; border-radius: 8px;
-      border: 1px solid rgba(214, 159, 103, 0.3); color: #D69F67;
-      display: grid; place-items: center; flex-shrink: 0;
-    }
-    .entry-user-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 3px 10px 3px 4px; border-radius: 99px;
-      border: 1px solid rgba(214, 159, 103, 0.32);
-      background: rgba(255, 255, 255, 0.06); color: #FAF7F2;
-      font-size: 12px; font-weight: 500; white-space: nowrap; flex-shrink: 0;
-    }
-    .entry-user-avatar {
-      width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
-      background: #9A6332; color: #FFFFFF; font-size: 11px; font-weight: 700;
-      display: grid; place-items: center; flex-shrink: 0;
-    }
-
-    .entry-hero {
-      position: relative; min-height: clamp(480px, 74dvh, 690px);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 54px 20px; overflow: hidden;
-      background:
-        radial-gradient(circle at 22% 26%, rgba(154, 99, 50, 0.34), transparent 48%),
-        radial-gradient(circle at 78% 74%, rgba(122, 36, 38, 0.36), transparent 50%),
-        linear-gradient(180deg, #120E0C 0%, #231613 54%, #14100E 100%);
-      color: #FAF7F2;
-    }
-    .entry-hero::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(214,159,103,0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(214,159,103,0.06) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(circle at 50% 45%, #000 35%, transparent 82%);
-    }
-    .hero-content { position: relative; z-index: 2; max-width: 820px; }
-    .hero-kicker {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.26em;
-      text-transform: uppercase; color: #D69F67; margin-bottom: 10px;
-    }
-    .hero-title {
-      font-family: 'Playfair Display', serif; font-size: clamp(44px, 9.5vw, 86px);
-      font-weight: 700; letter-spacing: 0.03em; line-height: 0.98;
-      text-transform: uppercase; color: #FAF7F2; margin-bottom: 10px;
-    }
-    .hero-script {
-      font-family: 'Great Vibes', cursive; font-size: clamp(32px, 5vw, 44px);
-      color: #D69F67; margin-bottom: 14px; line-height: 1.1;
-    }
-    .hero-tagline {
-      font-size: clamp(10px, 1.8vw, 12px); letter-spacing: 0.18em; text-transform: uppercase;
-      color: rgba(246,240,230,0.78); margin-bottom: 30px; font-weight: 500;
-    }
-    .hero-actions {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
-    }
-    .hero-btn-primary {
-      background: #9A6332; color: #FFFFFF; padding: 14px 28px; border-radius: 6px;
-      font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-      box-shadow: 0 12px 30px rgba(154, 99, 50, 0.36); transition: 0.2s;
-    }
-    .hero-btn-primary:hover { background: #B37740; transform: translateY(-1px); }
-    .hero-btn-outline {
-      border: 1px solid rgba(214,159,103,0.48); color: #FAF7F2;
-      background: rgba(255,255,255,0.05); padding: 13px 24px; border-radius: 6px;
-      font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-      display: inline-flex; align-items: center; gap: 8px; transition: 0.2s;
-    }
-    .hero-btn-outline:hover { border-color: #FAF7F2; background: rgba(255,255,255,0.12); }
-
-    /* ========================================================================
-       4. OFFICIAL CHANNELS STRIP & STICKY PORTAL TOPBAR
-       ======================================================================== */
     .channels-bar {
-      width: 100%; background: var(--surface-solid);
+      width: 100%; background: var(--surface); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border); padding: 9px clamp(12px, 3vw, 28px);
     }
     .channels-inner {
@@ -327,26 +213,195 @@
     .ch-pill {
       flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
       padding: 5px 11px; border-radius: 99px; border: 1px solid var(--border);
-      background: var(--bg); font-size: 11.5px; font-weight: 500;
-      white-space: nowrap; transition: border-color 0.2s;
+      background: var(--surface-solid); font-size: 11.5px; font-weight: 500;
+      white-space: nowrap; transition: border-color 0.2s, transform 0.15s;
     }
-    .ch-pill:hover { border-color: var(--bronze); color: var(--bronze); }
+    .ch-pill:hover { border-color: var(--bronze); transform: translateY(-1px); }
     .ch-pill svg { width: 13px; height: 13px; color: var(--bronze); flex-shrink: 0; }
 
+    /* =========================================================================
+       4. 100% GUARANTEED BOUTIQUE ENTRY SCREEN (#entry-view)
+       ========================================================================= */
+    .view { min-height: 100dvh; display: flex; flex-direction: column; }
+    .entry-topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: #171311; color: #FAF7F2;
+      border-bottom: 1px solid rgba(212, 155, 99, 0.22);
+      padding: 12px clamp(14px, 3.5vw, 32px);
+    }
+    .entry-topbar-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .entry-logo-box {
+      border: 1px solid #D49B63; padding: 6px 14px; border-radius: 4px;
+      display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05;
+    }
+    .entry-logo-box strong { font-family: 'Playfair Display', serif; font-size: 13px; letter-spacing: 0.14em; color: #FAF7F2; }
+    .entry-logo-box span { font-size: 8px; letter-spacing: 0.22em; color: #D49B63; margin-top: 2px; }
+    .entry-nav { display: flex; align-items: center; gap: 18px; }
+    .entry-nav button { font-size: 12.5px; font-weight: 500; color: rgba(250,247,242,0.82); transition: color 0.2s; }
+    .entry-nav button:hover { color: #D49B63; }
+    .entry-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .entry-icon-btn {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1px solid rgba(212,155,99,0.3); color: #D49B63;
+      display: grid; place-items: center;
+    }
+    .entry-icon-btn:hover { background: rgba(212,155,99,0.12); }
+    .entry-user-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 10px 4px 4px; border-radius: 99px;
+      border: 1px solid rgba(212,155,99,0.35); background: rgba(255,255,255,0.06);
+      font-size: 12px; color: #FAF7F2;
+    }
+
+    .entry-hero {
+      position: relative; width: 100%; min-height: clamp(490px, 76dvh, 660px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 56px 20px; color: #FAF7F2; overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 24%, rgba(154, 99, 50, 0.34), transparent 52%),
+        radial-gradient(circle at 80% 78%, rgba(122, 36, 38, 0.42), transparent 54%),
+        linear-gradient(155deg, #1A1411 0%, #120E0D 55%, #1E1212 100%);
+    }
+    .entry-hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(212,155,99,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,155,99,0.07) 1px, transparent 1px);
+      background-size: 46px 46px;
+    }
+    .entry-hero-content { position: relative; z-index: 2; max-width: 780px; }
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+      color: #D49B63; margin-bottom: 14px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif; font-size: clamp(40px, 9vw, 76px);
+      font-weight: 700; letter-spacing: 0.06em; line-height: 1.02; color: #FAF7F2;
+    }
+    .hero-script {
+      font-family: 'Great Vibes', cursive; font-size: clamp(36px, 7vw, 54px);
+      color: #D49B63; line-height: 1.15; margin-top: 4px;
+    }
+    .hero-tagline {
+      margin: 14px auto 28px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(250,247,242,0.72); max-width: 600px; line-height: 1.6;
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+    .hero-btn-primary {
+      background: #9A6332; color: #FFFFFF; padding: 13px 26px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      box-shadow: 0 10px 28px rgba(154,99,50,0.42); transition: 0.2s;
+    }
+    .hero-btn-primary:hover { background: #B87B44; transform: translateY(-1px); }
+    .hero-btn-outline {
+      background: rgba(255,255,255,0.06); color: #FAF7F2; padding: 13px 24px; border-radius: 8px;
+      border: 1px solid rgba(212,155,99,0.45); font-size: 12.5px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 9px;
+      transition: 0.2s;
+    }
+    .hero-btn-outline:hover { background: rgba(212,155,99,0.16); border-color: #D49B63; }
+
+    /* =========================================================================
+       5. DOCGO-STYLE ARCHITECTURAL ABOUT US & DARK MULTI-COLUMN FOOTER
+       ========================================================================= */
+    .docgo-section {
+      background: #141110; color: #FAF7F2;
+      padding: 44px clamp(14px, 3.5vw, 32px) 34px;
+      border-top: 1px solid rgba(212,155,99,0.2);
+    }
+    .docgo-inner { max-width: 1180px; margin: 0 auto; }
+    .bento-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 38px;
+    }
+    .bento-card {
+      border-radius: 16px; padding: 26px 22px; min-height: 225px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .bento-ivory { background: #FAF7F2; color: #171311; }
+    .bento-cream { background: #EFE6D8; color: #171311; }
+    .bento-map {
+      background:
+        linear-gradient(rgba(154,99,50,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(154,99,50,0.15) 1px, transparent 1px),
+        #E8DFD1;
+      background-size: 24px 24px; color: #171311;
+    }
+    .bento-card h3 {
+      font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700;
+      line-height: 1.15; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .bento-social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .bento-soc-btn {
+      width: 40px; height: 40px; border-radius: 10px; background: #FFFFFF; color: #171311;
+      border: 1px solid rgba(23,19,17,0.12); display: grid; place-items: center; transition: 0.2s;
+    }
+    .bento-soc-btn:hover { background: #9A6332; color: #FFFFFF; border-color: #9A6332; }
+    .map-overlay-box {
+      background: #FFFFFF; border-radius: 12px; padding: 14px;
+      box-shadow: 0 10px 24px rgba(23,19,17,0.12);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+
+    /* 3D Meet The Founders */
+    .founders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-bottom: 36px; }
+    .founder-wrap { perspective: 1000px; }
+    .founder-card {
+      position: relative; border-radius: 18px; padding: 24px 22px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(212,155,99,0.24);
+      border-top: 3px solid #D49B63; color: #FAF7F2;
+      transform-style: preserve-3d; transition: transform 0.25s ease; overflow: hidden;
+    }
+    .founder-glare {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(212,155,99,0.26), transparent 60%);
+    }
+    .founder-card:hover .founder-glare { opacity: 1; }
+    .f-medal {
+      width: 54px; height: 54px; border-radius: 50%; margin-bottom: 12px;
+      border: 1.5px solid #D49B63; padding: 4px; display: grid; place-items: center;
+    }
+    .f-medal span {
+      width: 100%; height: 100%; border-radius: 50%; background: rgba(212,155,99,0.16);
+      display: grid; place-items: center; font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 700; color: #D49B63;
+    }
+    .f-role { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #D49B63; font-weight: 700; }
+    .f-name { font-family: 'Playfair Display', serif; font-size: 23px; font-weight: 700; margin: 4px 0 6px; }
+    .f-bio { font-size: 13px; color: rgba(250,247,242,0.72); margin-bottom: 14px; }
+
+    .dir-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+      padding: 28px 0; border-top: 1px solid rgba(212,155,99,0.16);
+      border-bottom: 1px solid rgba(212,155,99,0.16);
+    }
+    .dir-col h4 { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #D49B63; margin-bottom: 10px; }
+    .dir-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: rgba(250,247,242,0.75); }
+    .dir-col a:hover, .dir-col button:hover { color: #D49B63; }
+    .docgo-bottom {
+      padding-top: 20px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; font-size: 12px; color: rgba(250,247,242,0.62);
+    }
+
+    /* =========================================================================
+       6. PORTAL TOPBAR, NAV & CONTAINERS (#app-view)
+       ========================================================================= */
     .topbar-wrap {
       position: sticky; top: 0; z-index: 40;
-      background: var(--surface); backdrop-filter: blur(14px);
+      background: var(--surface); backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     .topbar {
-      max-width: 1180px; margin: 0 auto;
-      padding: 10px clamp(12px, 3vw, 28px);
+      max-width: 1180px; margin: 0 auto; padding: 10px clamp(12px, 3vw, 28px);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
     .brand-mini { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .brand-crest {
       width: 38px; height: 38px; border-radius: 10px;
-      border: 1px solid var(--border-strong); background: var(--surface-solid);
+      border: 1px solid var(--border); background: var(--surface-solid);
       display: grid; place-items: center; font-family: 'Cormorant Garamond', serif;
       font-size: 18px; font-weight: 700; color: var(--bronze);
     }
@@ -382,152 +437,119 @@
     .nav-strip { max-width: 1180px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 28px) 10px; }
     .nav-seg {
       display: flex; align-items: center; gap: 6px; padding: 4px;
-      border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 13px; background: var(--bg-soft); border: 1px solid var(--border);
       overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
     .nav-seg::-webkit-scrollbar { display: none; }
     .nav-tab {
-      flex: 0 0 auto; padding: 8px 14px; border-radius: 8px;
+      flex: 0 0 auto; padding: 8px 14px; border-radius: 9px;
       font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; transition: 0.2s;
     }
-    .nav-tab.active {
-      background: var(--surface-solid); color: var(--bronze);
-      box-shadow: 0 2px 8px rgba(23,19,17,0.06);
-    }
+    .nav-tab.active { background: var(--surface-solid); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
 
-    /* ========================================================================
-       5. CONTAINERS & ZERO-GLITCH 6-FACE 3D BOOK ENGINE
-       ======================================================================== */
-    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 24px clamp(14px, 3.5vw, 28px) 48px; }
-    .sec-head {
-      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-      gap: 14px; margin-bottom: 22px;
-    }
-    .sec-head h2 {
-      font-family: 'Playfair Display', serif; font-size: clamp(24px, 4.5vw, 34px);
-      font-weight: 700; line-height: 1.15;
-    }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 24px clamp(14px, 3.5vw, 28px) 48px; min-width: 0; }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+    .sec-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(25px, 4.5vw, 36px); font-weight: 600; line-height: 1.15; }
     .search-box { width: 100%; max-width: 300px; }
     .back-bar { margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .card {
-      background: var(--surface-solid); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: clamp(16px, 3vw, 24px);
-      box-shadow: var(--shadow); margin-bottom: 22px;
+      background: var(--surface); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: clamp(16px, 3vw, 24px); box-shadow: var(--shadow); margin-bottom: 22px; min-width: 0;
     }
 
-    /* CRITICAL: NO backdrop-filter and NO overflow:hidden on .book-card or .book-stage */
-    .books-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 18px; margin-bottom: 34px;
-    }
+    /* =========================================================================
+       7. 15 GLITCH-FREE 6-FACE 3D BOOKS (NO backdrop-filter / overflow:hidden)
+       ========================================================================= */
+    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(252px, 1fr)); gap: 18px; margin-bottom: 34px; }
     .book-card {
-      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px;
+      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px;
       padding: 18px 16px 16px; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; transition: border-color 0.25s;
+      display: flex; flex-direction: column; min-width: 0; transition: border-color 0.25s;
     }
     .book-card:hover { border-color: var(--bronze); }
     .book-stage {
-      height: 214px; display: grid; place-items: center;
-      perspective: 950px; -webkit-perspective: 950px;
+      height: 222px; display: grid; place-items: center; perspective: 980px;
       pointer-events: none; position: relative; z-index: 1; margin-bottom: 10px;
     }
     .book-3d {
-      width: 120px; height: 176px; position: relative;
-      transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
-      transform: rotateX(-7deg) rotateY(-24deg);
+      width: 124px; height: 182px; position: relative; transform-style: preserve-3d;
+      animation: spinBook 15s linear infinite; animation-play-state: paused;
       will-change: transform;
     }
-    /* Only books visible in viewport spin — saves mobile/iPad GPU & prevents glitching */
-    .book-card.in-view .book-3d {
-      animation: spinBook 14s linear infinite;
-    }
+    .book-3d.in-view { animation-play-state: running; }
     @keyframes spinBook {
-      0% { transform: rotateX(-7deg) rotateY(-26deg); }
-      50% { transform: rotateX(-7deg) rotateY(154deg); }
-      100% { transform: rotateX(-7deg) rotateY(334deg); }
+      0% { transform: rotateX(-7deg) rotateY(-28deg); }
+      50% { transform: rotateX(-7deg) rotateY(152deg); }
+      100% { transform: rotateX(-7deg) rotateY(332deg); }
     }
-    /* Mathematically Airtight 6-Face Geometry (120 x 176 x 22) */
-    .b-face {
-      position: absolute;
-      backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    }
+    .b-face { position: absolute; backface-visibility: hidden; }
     .b-front {
-      width: 120px; height: 176px; left: 0; top: 0;
-      transform: translateZ(11px); border-radius: 2px 6px 6px 2px;
+      inset: 0; border-radius: 2px 6px 6px 2px; transform: translateZ(11px);
       padding: 14px 10px; color: #FFFFFF;
       display: flex; flex-direction: column; justify-content: space-between; text-align: center;
-      box-shadow: inset 6px 0 12px rgba(0,0,0,0.3);
+      box-shadow: inset 5px 0 10px rgba(0,0,0,0.28), 0 10px 22px rgba(0,0,0,0.2);
     }
     .b-front-pub { font-size: 7px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.82; }
-    .b-front-title { font-family: 'Playfair Display', serif; font-size: 14px; line-height: 1.2; font-weight: 700; }
+    .b-front-title { font-family: 'Playfair Display', serif; font-size: 14.5px; line-height: 1.2; font-weight: 700; }
     .b-front-author { font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.88; }
     .b-back {
-      width: 120px; height: 176px; left: 0; top: 0;
-      transform: rotateY(180deg) translateZ(11px); border-radius: 6px 2px 2px 6px;
-      padding: 14px 10px; color: rgba(255,255,255,0.92);
-      font-size: 8.5px; line-height: 1.45; display: flex; flex-direction: column; justify-content: space-between;
+      inset: 0; border-radius: 6px 2px 2px 6px; transform: rotateY(180deg) translateZ(11px);
+      padding: 14px 11px; color: rgba(255,255,255,0.92); font-size: 8.5px; line-height: 1.45;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
     .b-spine {
-      width: 22px; height: 176px; left: 49px; top: 0;
-      transform: rotateY(-90deg) translateZ(60px);
+      width: 22px; height: 182px; left: 0; top: 0;
+      transform: rotateY(-90deg) translateZ(11px);
       display: flex; align-items: center; justify-content: center;
       color: #FFFFFF; font-size: 8px; letter-spacing: 0.12em;
       writing-mode: vertical-rl; text-orientation: mixed; overflow: hidden; padding: 8px 0;
     }
     .b-pages {
-      width: 22px; height: 172px; left: 49px; top: 2px;
-      transform: rotateY(90deg) translateZ(59px);
-      background: repeating-linear-gradient(90deg, #FAF5EC 0 2px, #DDD2C0 2px 3px);
+      width: 20px; height: 176px; right: 1px; top: 3px;
+      transform: rotateY(90deg) translateZ(10px);
+      background: repeating-linear-gradient(90deg, #F5EFE6 0 2px, #DDD3C4 2px 3px);
     }
     .b-top {
-      width: 118px; height: 22px; left: 1px; top: 77px;
-      transform: rotateX(90deg) translateZ(87px);
-      background: #F4EDE0;
+      width: 120px; height: 20px; left: 2px; top: 0;
+      transform: rotateX(90deg) translateZ(10px);
+      background: #EFE7DA;
     }
     .b-bottom {
-      width: 118px; height: 22px; left: 1px; top: 77px;
-      transform: rotateX(-90deg) translateZ(87px);
-      background: #E7DCC9;
+      width: 120px; height: 20px; left: 2px; bottom: 0;
+      transform: rotateX(-90deg) translateZ(10px);
+      background: #DFD5C5;
     }
 
     .book-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
     .book-info { min-width: 0; }
-    .book-title {
-      font-family: 'Playfair Display', serif; font-size: 16.5px; font-weight: 700;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .book-title { font-family: 'Playfair Display', serif; font-size: 16.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .book-author { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tier-tag {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-      margin-bottom: 10px; display: inline-block;
-    }
-    .book-actions {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto;
-      position: relative; z-index: 10; pointer-events: auto;
-    }
+    .tier-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; display: inline-block; }
+    .book-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; position: relative; z-index: 10; pointer-events: auto; }
 
-    /* Glowing Tire-Ring Meter */
+    /* Luxury Glowing Tire-Ring Meter */
     .tire-ring {
-      position: relative; border-radius: 50%; background: #14100E;
+      position: relative; border-radius: 50%; background: #141210;
       display: grid; place-items: center; flex-shrink: 0;
       box-shadow: inset 0 2px 6px rgba(0,0,0,0.85), 0 4px 14px rgba(0,0,0,0.22);
     }
     .tire-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-    .tire-val { position: relative; z-index: 2; color: #FAF7F2; font-weight: 700; line-height: 1; }
-    .tire-sub { font-size: 9px; color: #ABA095; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 3px; }
+    .tire-val { position: relative; z-index: 2; color: #FAF7F2; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+    .tire-sub { font-size: 9px; color: #A99F94; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 3px; }
 
-    /* Reviews */
+    /* Book Review By Us */
     .review-shell { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: stretch; }
     .review-list { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
     .rev-item {
-      text-align: left; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--bg);
+      text-align: left; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--surface-solid);
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .rev-item.active { border-color: var(--bronze); background: var(--bronze-soft); }
     .rev-spotlight {
       display: flex; flex-wrap: wrap; align-items: center; gap: 24px;
-      padding: 20px; border-radius: 14px; background: var(--bg); border: 1px solid var(--border);
+      padding: 20px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--border);
     }
     .legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .legend-chip {
@@ -537,149 +559,21 @@
     }
     .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
 
-    /* ========================================================================
-       6. EXECUTIVE AUTHOR DASHBOARD (BRONZE, BURGUNDY & ESPRESSO CHARTS)
-       ======================================================================== */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .kpi {
-      background: var(--surface-solid); border: 1px solid var(--border);
-      border-top: 3px solid var(--bronze); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow);
-    }
-    .kpi-l { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 700; }
-    .kpi-v { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; margin-top: 4px; }
-    .kpi-s { font-size: 11.5px; color: var(--bronze); margin-top: 2px; font-weight: 500; }
-    .analytics-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 20px; }
-    .bar-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 11px; }
-    .bar-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
-    .bar-track { height: 8px; border-radius: 99px; background: var(--bg-soft); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--burgundy), var(--bronze)); }
-    .pie-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; }
-    .pie-legend { display: flex; flex-direction: column; gap: 8px; min-width: 140px; }
-    .pie-leg-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; }
-    .pie-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); }
-    th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; }
-    .chip { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--bronze-soft); color: var(--bronze); margin: 2px 4px 2px 0; }
-
-    /* ========================================================================
-       7. DOCGO-STYLE ARCHITECTURAL ABOUT US & DARK FOOTER + 3D FOUNDERS
-       ======================================================================== */
-    .docgo-section {
-      background: #14100E; color: #F6F0E6;
-      padding: clamp(32px, 5vw, 56px) clamp(16px, 4vw, 40px) 32px;
-      margin-top: auto;
-    }
-    .docgo-inner { max-width: 1180px; margin: 0 auto; }
-    .bento-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px;
-    }
-    .bento-card {
-      border-radius: 14px; padding: 26px 22px; color: #171311;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-      min-height: 215px; position: relative; overflow: hidden;
-    }
-    .bento-ivory { background: #FAF7F2; }
-    .bento-bronze { background: #EFE4D6; }
-    .bento-map {
-      background: #FFFFFF;
-      background-image:
-        linear-gradient(rgba(154,99,50,0.1) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(154,99,50,0.1) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-    .bento-title {
-      font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700;
-      line-height: 1.15; text-transform: uppercase; color: #171311;
-    }
-    .bento-meta { font-size: 12.5px; color: #524840; line-height: 1.55; }
-    .bento-social-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .bento-sq-btn {
-      width: 40px; height: 40px; border-radius: 8px; background: #FFFFFF; color: #171311;
-      display: grid; place-items: center; box-shadow: 0 4px 12px rgba(23,19,17,0.08);
-      transition: 0.2s;
-    }
-    .bento-sq-btn:hover { background: #9A6332; color: #FFFFFF; transform: translateY(-2px); }
-    .bento-map-bar {
-      background: #FFFFFF; border: 1px solid rgba(154,99,50,0.22); border-radius: 10px;
-      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 8px 20px rgba(23,19,17,0.08);
-    }
-
-    .founders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 40px; }
-    .founder-wrap { perspective: 1000px; }
-    .founder-card {
-      position: relative; border-radius: 16px; padding: 24px 22px;
-      background: #1D1714; border: 1px solid rgba(214,159,103,0.2);
-      border-top: 3px solid #D69F67; color: #F6F0E6;
-      transform-style: preserve-3d; transition: transform 0.25s ease; overflow: hidden;
-    }
-    .founder-glare {
-      position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(214,159,103,0.22), transparent 60%);
-    }
-    .founder-card:hover .founder-glare { opacity: 1; }
-    .f-medal {
-      width: 50px; height: 50px; border-radius: 50%; margin-bottom: 12px;
-      border: 1.5px solid #D69F67; padding: 3px; display: grid; place-items: center;
-    }
-    .f-medal span {
-      width: 100%; height: 100%; border-radius: 50%; background: rgba(214,159,103,0.16);
-      display: grid; place-items: center; font-family: 'Playfair Display', serif;
-      font-size: 19px; font-weight: 700; color: #D69F67;
-    }
-    .f-role { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #D69F67; font-weight: 700; }
-    .f-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin: 4px 0 6px; color: #FAF7F2; }
-    .f-bio { font-size: 13px; color: #ABA095; margin-bottom: 14px; }
-
-    .dir-brand {
-      font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase; color: #FAF7F2;
-      margin-bottom: 24px; display: inline-flex; align-items: center; gap: 10px;
-    }
-    .dir-brand span { color: #D69F67; }
-    .dir-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
-      padding-bottom: 32px; border-bottom: 1px solid rgba(214,159,103,0.18);
-    }
-    .dir-col h4 {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-      color: #D69F67; margin-bottom: 12px;
-    }
-    .dir-col a, .dir-col button {
-      display: block; text-align: left; font-size: 12px; color: #ABA095;
-      margin-bottom: 8px; transition: color 0.2s;
-    }
-    .dir-col a:hover, .dir-col button:hover { color: #FAF7F2; }
-    .dir-bottom {
-      padding-top: 22px; display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 14px; font-size: 11.5px; color: #8A7E74;
-    }
-    .verified-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(214,159,103,0.28);
-      color: #F6F0E6; font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
-    }
-
-    /* ========================================================================
-       8. SERVICES, FORMS, RECEIPT & ADMIN
-       ======================================================================== */
+    /* =========================================================================
+       8. SERVICES, FORMS, RECEIPTS & EXECUTIVE AUTHOR DASHBOARD
+       ========================================================================= */
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .srv-card {
-      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
     }
-    .srv-icon {
-      width: 40px; height: 40px; border-radius: 10px; background: var(--bronze-soft);
-      color: var(--bronze); display: grid; place-items: center;
-    }
+    .srv-icon { width: 40px; height: 40px; border-radius: 11px; background: var(--bronze-soft); color: var(--bronze); display: grid; place-items: center; }
     .srv-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; }
     .srv-card p { font-size: 13px; color: var(--muted); flex: 1; }
 
     .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-    .field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; min-width: 0; }
+    .field label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
     .radio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .radio-card {
       padding: 10px; border-radius: 10px; border: 1px solid var(--border);
@@ -687,36 +581,44 @@
     }
     .radio-card input { display: none; }
     .radio-card.selected { border-color: var(--bronze); background: var(--bronze-soft); color: var(--bronze); }
-    .receipt-box { padding: 20px; border-radius: 14px; background: var(--bg); border: 1px dashed var(--bronze); }
+    .receipt-box { padding: 20px; border-radius: 14px; background: var(--bg-soft); border: 1px dashed var(--bronze); }
     .receipt-pre {
       white-space: pre-wrap; font-family: 'Outfit', sans-serif; font-size: 13px;
       background: var(--surface-solid); padding: 14px; border-radius: 10px;
-      border: 1px solid var(--border); margin: 12px 0;
+      border: 1px solid var(--border); margin: 12px 0; overflow-x: auto;
     }
 
-    .admin-bar {
-      background: #14100E; color: #FAF7F2; border-radius: 16px; padding: 16px 20px;
-      margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-    .a-tab {
-      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-solid); font-size: 12.5px; font-weight: 600; color: var(--muted);
-    }
-    .a-tab.active { background: var(--bronze); color: #FFFFFF; border-color: var(--bronze); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .kpi-l { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; }
+    .kpi-v { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-s { font-size: 11.5px; color: var(--bronze); margin-top: 2px; }
+    .charts-3grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+    .bar-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 500; }
+    .bar-track { height: 8px; border-radius: 99px; background: var(--bg-soft); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--bronze), var(--burgundy)); }
+    .pie-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .pie-legend { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+    .pie-leg-item { display: flex; align-items: center; gap: 7px; }
+    .pie-dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); }
+    th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
 
-    /* ========================================================================
-       9. ZERO-FREEZE WEBKIT-SAFE 3D BOOK MODAL & AUTH/ADMIN MODALS
-       ======================================================================== */
+    /* =========================================================================
+       9. ZERO-FREEZE WEBKIT/IPAD-SAFE 3D BOOK MODAL (NO backdrop-filter)
+       ========================================================================= */
     .modal-overlay {
       position: fixed; inset: 0; z-index: 3000;
-      background: rgba(17, 14, 12, 0.78);
+      background: rgba(17, 15, 14, 0.76);
       display: flex; align-items: center; justify-content: center; padding: 14px;
     }
     .book-modal {
       width: 100%; max-width: 920px; max-height: 92dvh;
       background: var(--surface-solid); border: 1px solid var(--border);
-      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+      border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
       box-shadow: 0 24px 70px rgba(0,0,0,0.48);
     }
     .viewer-sticky-bar {
@@ -726,58 +628,54 @@
     }
     .viewer-body { overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; flex: 1; }
     .viewer-left {
-      padding: 20px 14px; background: var(--bg); border-right: 1px solid var(--border);
+      padding: 20px 14px; background: var(--bg-soft); border-right: 1px solid var(--border);
       display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 14px;
     }
     .modal-3d-stage {
       width: 100%; height: 270px; display: grid; place-items: center;
-      perspective: 1100px; -webkit-perspective: 1100px;
-      touch-action: none; position: relative; z-index: 1;
+      perspective: 1100px; touch-action: none; position: relative; z-index: 1;
     }
     .m-book-pivot {
       width: var(--mb-w); height: var(--mb-h); position: relative;
-      transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.22,1,0.36,1);
+      transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.22,1,0.36,1);
     }
     .m-book-pivot.is-open { transform: translateX(calc(var(--mb-w) * 0.48)) rotateX(-8deg) rotateY(-12deg) !important; }
     .m-base {
       position: absolute; inset: 0; border-radius: 2px 6px 6px 2px;
-      background: #FAF5EC; color: #171311; padding: 14px 12px;
+      background: #FAF4E8; color: #171311; padding: 14px 12px;
       box-shadow: inset 12px 0 18px rgba(0,0,0,0.12), 0 12px 26px rgba(0,0,0,0.22);
       transform: translateZ(calc(var(--mb-d) * -0.5));
       display: flex; flex-direction: column; justify-content: space-between; font-size: 9.5px; line-height: 1.45;
     }
     .m-leaf {
       position: absolute; inset: 2px; border-radius: 2px 5px 5px 2px;
-      transform-origin: left center; transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
+      transform-origin: left center; transform-style: preserve-3d;
       transition: transform 0.8s cubic-bezier(0.22,1,0.36,1);
       transform: translateZ(0) rotateY(0deg);
     }
-    .m-leaf.turned { transform: translateZ(2px) rotateY(-156deg); }
+    .m-leaf.turned { transform: translateZ(2px) rotateY(-158deg); }
     .m-leaf-front, .m-leaf-back {
-      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      background: #FFFDF9; color: #171311; padding: 14px 12px; border-radius: 2px 5px 5px 2px;
+      position: absolute; inset: 0; backface-visibility: hidden;
+      background: #FCF8F0; color: #171311; padding: 14px 12px; border-radius: 2px 5px 5px 2px;
       font-size: 9.5px; line-height: 1.5; box-shadow: inset 10px 0 14px rgba(0,0,0,0.08);
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .m-leaf-back { transform: rotateY(180deg); box-shadow: inset -10px 0 14px rgba(0,0,0,0.08); }
     .m-cover-hinge {
-      position: absolute; inset: 0; transform-origin: left center;
-      transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
+      position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d;
       transition: transform 0.85s cubic-bezier(0.22,1,0.36,1);
       transform: translateZ(calc(var(--mb-d) * 0.5)) rotateY(0deg);
     }
-    .m-cover-hinge.open { transform: translateZ(calc(var(--mb-d) * 0.5)) rotateY(-162deg); }
+    .m-cover-hinge.open { transform: translateZ(calc(var(--mb-d) * 0.5)) rotateY(-164deg); }
     .m-cover-front {
-      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      border-radius: 2px 6px 6px 2px; padding: 18px 12px; color: #FFFFFF; text-align: center;
+      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 2px 6px 6px 2px;
+      padding: 18px 12px; color: #FFFFFF; text-align: center;
       display: flex; flex-direction: column; justify-content: space-between;
       box-shadow: inset 6px 0 12px rgba(0,0,0,0.28);
     }
     .m-cover-inside {
-      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      transform: rotateY(180deg); background: #F4ECDD; color: #5C4B3B;
-      border-radius: 6px 2px 2px 6px; padding: 16px 12px;
+      position: absolute; inset: 0; backface-visibility: hidden; transform: rotateY(180deg);
+      background: #F4ECDD; color: #5C4B3B; border-radius: 6px 2px 2px 6px; padding: 16px 12px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
       border: 1px solid rgba(154,99,50,0.25); font-size: 10px;
     }
@@ -792,54 +690,70 @@
       display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; width: 100%;
     }
     .viewer-right { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-    .buy-box { padding: 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
+    .buy-box { padding: 14px; border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--border); }
     .buy-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
+    /* =========================================================================
+       10. ADMIN PANEL, SMALL MODALS & TOAST
+       ========================================================================= */
+    .admin-bar {
+      background: #171311; color: #FAF7F2; border-radius: 16px; padding: 16px 20px;
+      margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .a-tab {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-solid); font-size: 12.5px; font-weight: 600; color: var(--muted);
+    }
+    .a-tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
     .small-modal {
       width: 100%; max-width: 420px; background: var(--surface-solid);
-      border: 1px solid var(--border); border-radius: 18px; padding: 26px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+      border: 1px solid var(--border); border-radius: 18px; padding: 26px 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.38);
     }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
-      z-index: 6000; background: #14100E; color: #FAF7F2; padding: 10px 18px;
+      z-index: 6500; background: #171311; color: #FAF7F2; padding: 10px 18px;
       border-radius: 99px; font-size: 12.5px; font-weight: 600;
-      border: 1px solid rgba(214,159,103,0.42); transition: transform 0.3s ease; pointer-events: none;
+      border: 1px solid rgba(212,155,99,0.35);
+      transition: transform 0.3s ease; pointer-events: none;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 960px) {
-      .analytics-3, .bento-grid { grid-template-columns: 1fr; }
+      .bento-grid, .charts-3grid { grid-template-columns: 1fr; }
       .dir-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
       .review-shell, .viewer-body { grid-template-columns: 1fr; }
       .viewer-left { border-right: none; border-bottom: 1px solid var(--border); }
+      .entry-nav { display: none; }
     }
     @media (max-width: 560px) {
       :root { --mb-w: 118px; --mb-h: 172px; --mb-d: 22px; }
       .user-name { display: none; }
       .form-2col, .radio-grid { grid-template-columns: 1fr; }
       .books-grid { grid-template-columns: 1fr; }
-      .modal-3d-stage { height: 220px; }
       .dir-grid { grid-template-columns: 1fr; }
+      .modal-3d-stage { height: 220px; }
     }
   </style>
 </head>
 <body>
+  <div class="ambient"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
 
-  <!-- ======================================================================
-       1. CHOREOGRAPHED 3.0s PURE-CSS GPU INTRO
-       ====================================================================== -->
+  <!-- =========================================================================
+       1. CHOREOGRAPHED 3.0s PURE-CSS INTRO ANIMATION
+       ========================================================================= -->
   <section id="intro" aria-label="Royal Sisters Intro">
     <div class="i-corner ic-tl"></div><div class="i-corner ic-tr"></div>
     <div class="i-corner ic-bl"></div><div class="i-corner ic-br"></div>
     <div class="i-halo"></div>
     <div class="i-stage">
       <div class="i-monogram-wrap">
-        <svg width="136" height="106" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
-          <text x="58" y="88" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="98" font-weight="600" fill="var(--bronze)">R</text>
-          <text x="102" y="102" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="98" font-weight="600" fill="var(--bronze)">S</text>
+        <svg width="136" height="108" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+          <text x="58" y="88" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="96" font-weight="600" fill="var(--bronze)">R</text>
+          <text x="102" y="102" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="96" font-weight="600" fill="var(--bronze)">S</text>
         </svg>
       </div>
       <svg class="i-heart" viewBox="0 0 24 24" fill="var(--bronze)"><path d="M12 21s-7-4.5-9.5-8.5C.5 9.2 2.4 5 6.2 5c2.2 0 3.9 1.2 4.8 2.6C11.9 6.2 13.6 5 15.8 5 19.6 5 21.5 9.2 19.5 12.5 17 16.5 12 21 12 21z"/></svg>
@@ -867,65 +781,61 @@
     })();
   </script>
 
-  <!-- ======================================================================
-       2. BOUTIQUE ENTRY SCREEN
-       ====================================================================== -->
-  <section id="login-view" class="view">
-    <header class="entry-nav">
-      <div class="entry-nav-inner">
+  <!-- =========================================================================
+       2. 100% GUARANTEED BOUTIQUE ENTRY SCREEN (#entry-view)
+       ========================================================================= -->
+  <section id="entry-view" class="view">
+    <header class="entry-topbar">
+      <div class="entry-topbar-inner">
         <div class="entry-logo-box">
-          <span class="entry-logo-top">ROYAL SISTERS</span>
-          <span class="entry-logo-sub">BOOKS TREASURY</span>
+          <strong>ROYAL SISTERS</strong>
+          <span>BOOKS TREASURY</span>
         </div>
-        <nav class="entry-links" aria-label="Entry Navigation">
-          <button class="entry-link" type="button" onclick="window.enterPreviewAndGo('catalog')">Catalog</button>
-          <button class="entry-link" type="button" onclick="window.enterPreviewAndGo('services')">Services</button>
-          <a class="entry-link" href="#entry-about-slot">About Us</a>
-          <button class="entry-link" type="button" onclick="window.enterPreviewAndGo('contact')">Contact</button>
-          <button id="entry-login-btn" class="entry-link" type="button" onclick="window.openAuthModal()">Log In</button>
-          <span id="entry-user-pill" class="entry-user-pill hidden">
-            <span id="entry-user-avatar" class="entry-user-avatar">A</span>
-            <span id="entry-user-name" style="max-width:90px;overflow:hidden;text-overflow:ellipsis;">Author</span>
-          </span>
-          <button id="entry-signout-btn" class="entry-link hidden" type="button" onclick="window.handleGlobalSignOut()">Sign Out</button>
-          <button class="entry-theme-btn" data-theme-toggle type="button" title="Toggle Theme" aria-label="Toggle Theme"></button>
-          <button class="entry-cta-btn" type="button" onclick="window.enterPreviewAndGo('catalog')">Enter Portal</button>
+
+        <nav class="entry-nav" aria-label="Entry Navigation">
+          <button type="button" onclick="window.enterPortalAndGo('catalog')">Catalog</button>
+          <button type="button" onclick="window.enterPortalAndGo('services')">Services</button>
+          <button type="button" onclick="document.getElementById('entry-about-slot').scrollIntoView({behavior:'smooth'})">About Us</button>
+          <button type="button" onclick="window.enterPortalAndGo('contact')">Contact</button>
         </nav>
+
+        <div class="entry-actions">
+          <button class="entry-icon-btn" data-theme-toggle type="button" title="Toggle Theme" aria-label="Toggle Theme"></button>
+          <div id="entry-auth-slot"></div>
+          <button class="btn btn-sm" style="background:#FAF7F2;color:#171311;font-weight:700;" type="button" onclick="window.enterPortalAndGo('catalog')">ENTER PORTAL</button>
+        </div>
       </div>
     </header>
 
-    <section class="entry-hero">
-      <div class="hero-content">
-        <div class="hero-kicker">Books Treasury &amp; Publishing House</div>
+    <div class="entry-hero">
+      <div class="entry-hero-content">
+        <p class="hero-eyebrow">BOOKS TREASURY &amp; PUBLISHING HOUSE</p>
         <h1 class="hero-title">ROYAL SISTERS</h1>
         <div class="hero-script">Books Treasury</div>
-        <p class="hero-tagline">Aesthetic Printables &middot; Designed Stickers &middot; Curated Gift Hampers</p>
-        <div class="hero-actions">
-          <button class="hero-btn-primary" type="button" onclick="window.enterPreviewAndGo('catalog')">Enter Books Treasury</button>
-          <button id="hero-google-btn" class="hero-btn-outline" type="button" onclick="window.openAuthModal()">
+        <p class="hero-tagline">AESTHETIC PRINTABLES &middot; DESIGNED STICKERS &middot; CURATED GIFT HAMPERS</p>
+        <div class="hero-cta-row">
+          <button class="hero-btn-primary" type="button" onclick="window.enterPortalAndGo('catalog')">ENTER BOOKS TREASURY</button>
+          <button id="hero-google-btn" class="hero-btn-outline" type="button" onclick="window.handleHeroGoogleBtn()">
             <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.01 24.01 0 0 0 0 21.56l7.98-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-            <span>Sign In With Google</span>
-          </button>
-          <button id="hero-continue-btn" class="hero-btn-outline hidden" type="button" onclick="window.enterPreviewAndGo('dashboard')">
-            <span id="hero-continue-label">Author Dashboard</span>
+            <span id="hero-google-label">SIGN IN WITH GOOGLE</span>
           </button>
         </div>
       </div>
-    </section>
+    </div>
 
     <div id="entry-channels-slot"></div>
     <div id="entry-about-slot"></div>
   </section>
 
-  <!-- ======================================================================
-       3. SIGNED-IN PORTAL
-       ====================================================================== -->
+  <!-- =========================================================================
+       3. SIGNED-IN / ENTERED PORTAL (#app-view)
+       ========================================================================= -->
   <section id="app-view" class="view hidden">
     <div id="portal-channels-slot"></div>
 
     <div class="topbar-wrap">
       <header class="topbar">
-        <div class="brand-mini" onclick="window.returnToEntry()" title="Back to Home Entry">
+        <div class="brand-mini" onclick="window.returnToEntry()" title="Return to Entry Screen">
           <div class="brand-crest">RS</div>
           <div>
             <div class="brand-name">Royal Sisters</div>
@@ -937,18 +847,20 @@
           <button class="icon-btn" data-theme-toggle type="button" title="Toggle Theme" aria-label="Toggle Theme"></button>
           <div class="profile-pill">
             <div id="user-avatar-box" class="avatar">Z</div>
-            <span id="user-name" class="user-name">Author</span>
+            <span id="user-name" class="user-name">Guest</span>
           </div>
-          <!-- Dedicated Right-Side Author Dashboard Quick Icon -->
+          <!-- Dedicated 4-panel Author Dashboard Quick-Access Icon -->
           <button id="dash-icon-trigger" class="icon-btn" type="button" title="Author Dashboard" aria-label="Author Dashboard" onclick="window.switchPage('dashboard')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/>
-              <rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+              <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+              <rect x="3" y="16" width="7" height="5" rx="1.5"/>
             </svg>
           </button>
-          <!-- Admin Shield Icon -->
+          <!-- Zero-Password Google-Verified Admin Shield Icon -->
           <button id="admin-trigger" class="icon-btn" type="button" title="Admin Panel" aria-label="Admin Panel">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
             </svg>
           </button>
@@ -968,7 +880,7 @@
       </nav>
     </div>
 
-    <!-- PAGE 1: PUBLISHED BOOKS + BOOK REVIEW BY US -->
+    <!-- PAGE 1: PUBLISHED BOOKS & BOOK REVIEW BY US -->
     <main id="page-catalog" class="container">
       <div class="sec-head">
         <div>
@@ -1014,7 +926,7 @@
       <div class="card">
         <p class="eyebrow">Want To Publish Your Own Book?</p>
         <h2 style="font-family:'Playfair Display',serif;font-size:30px;margin-bottom:6px;">Submit Your Manuscript</h2>
-        <p style="font-size:13.5px;color:var(--muted);margin-bottom:20px;">Fill out your book credentials below to receive an official Royal Sisters Order ID and direct DM handoff.</p>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:20px;">Submit your book credentials below to generate an official Royal Sisters Order ID and direct DM handoff.</p>
 
         <form id="publish-form">
           <div class="form-2col">
@@ -1104,14 +1016,11 @@
             <h2 id="aw-name">Z A</h2>
             <p id="aw-email" style="font-size:13px;color:var(--muted);"></p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <span class="chip" id="aw-avg-badge">Avg. Rating: 9.4 / 10</span>
-            <span class="chip">Live Synced</span>
-          </div>
+          <span class="ch-pill" style="border-color:var(--bronze);color:var(--bronze);">Live Synced</span>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi"><div class="kpi-l">Published Books</div><div class="kpi-v" id="aw-k-books">0</div><div class="kpi-s">Active Catalog Titles</div></div>
+          <div class="kpi"><div class="kpi-l">Your Published Books</div><div class="kpi-v" id="aw-k-books">0</div><div class="kpi-s">Active Titles</div></div>
           <div class="kpi"><div class="kpi-l">Total Book Sales</div><div class="kpi-v" id="aw-k-sales">0</div><div class="kpi-s">Managed by Admin</div></div>
           <div class="kpi"><div class="kpi-l">Est. Royalties</div><div class="kpi-v" id="aw-k-royalty">&#8377;0</div><div class="kpi-s">Author Payouts</div></div>
           <div class="kpi"><div class="kpi-l">PR &amp; ARC Campaigns</div><div class="kpi-v" id="aw-k-camp">0</div><div class="kpi-s">Active Promotions</div></div>
@@ -1125,10 +1034,10 @@
           <div id="aw-review-box" class="rev-spotlight"></div>
         </div>
 
-        <div class="analytics-3">
+        <div class="charts-3grid">
           <div class="card" style="margin-bottom:0;">
-            <p class="eyebrow">Platform Split</p>
-            <h3 style="font-family:'Playfair Display',serif;font-size:19px;margin-bottom:14px;">Sales Distribution</h3>
+            <p class="eyebrow">Channel Split</p>
+            <h3 style="font-family:'Playfair Display',serif;font-size:19px;margin-bottom:14px;">Platform Distribution</h3>
             <div id="aw-pie-chart" class="pie-wrap"></div>
           </div>
           <div class="card" style="margin-bottom:0;">
@@ -1144,11 +1053,11 @@
         </div>
 
         <div class="card">
-          <p class="eyebrow">Distribution &amp; Royalties</p>
-          <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:14px;">Published Books &amp; Revenue Share</h3>
+          <p class="eyebrow">Distribution &amp; Availability</p>
+          <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:14px;">Your Published Books</h3>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Book Title</th><th>Sales</th><th>Revenue Share</th><th>Available On</th><th>Status</th></tr></thead>
+              <thead><tr><th>Book Title</th><th>Sales</th><th>Available On</th><th>Status</th></tr></thead>
               <tbody id="aw-books-tbody"></tbody>
             </table>
           </div>
@@ -1156,7 +1065,7 @@
       </div>
     </main>
 
-    <!-- PAGE 4: SERVICES -->
+    <!-- PAGE 4: SERVICES HUB + 5 DEDICATED FORMS + CONTENT PULL-UP DIRECT CONTACT -->
     <main id="page-services" class="container hidden">
       <div class="back-bar">
         <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">&larr; Back to Catalog</button>
@@ -1172,37 +1081,37 @@
         </div>
         <div class="services-grid">
           <div class="srv-card">
-            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
+            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
             <h3>Printing &amp; Printables</h3>
             <p>Paperback and hardcover book printing, aesthetic printables, designed stickers, bookmarks, and curated gift hampers.</p>
             <button class="btn btn-outline btn-sm w-full" type="button" onclick="window.openServiceForm('printing')">Request Service</button>
           </div>
           <div class="srv-card">
-            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
             <h3>Cover Design &amp; Editing</h3>
             <p>Bespoke book cover art, developmental editing, copyediting, proofreading, and clean interior typesetting.</p>
             <button class="btn btn-outline btn-sm w-full" type="button" onclick="window.openServiceForm('editing')">Request Service</button>
           </div>
           <div class="srv-card">
-            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
             <h3>Publishing &amp; Distribution</h3>
             <p>Complete publishing setup, ISBN guidance, and distribution across Kindle Unlimited, Amazon, Flipkart, and direct stores.</p>
             <button class="btn btn-outline btn-sm w-full" type="button" onclick="window.switchPage('publish')">Request Service</button>
           </div>
           <div class="srv-card">
-            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
             <h3>Marketing &amp; PR/Swag Boxes</h3>
             <p>Paperback and eBook tours, curated PR boxes, custom swag boxes, book promotions, and verified reader reviews.</p>
             <button class="btn btn-outline btn-sm w-full" type="button" onclick="window.openServiceForm('marketing')">Request Service</button>
           </div>
           <div class="srv-card">
-            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             <h3>ARC &amp; Street Team</h3>
             <p>Advance Reader Copy distribution, dedicated street team coordination, launch countdowns, and community buzz.</p>
             <button class="btn btn-outline btn-sm w-full" type="button" onclick="window.openServiceForm('arc')">Request Service</button>
           </div>
           <div class="srv-card">
-            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
             <h3>Content Pull-Up</h3>
             <p>Aesthetic reels, tropes reveals, blurb teasers, quote templates, and coordinated social media pull-ups.</p>
             <button class="btn btn-primary btn-sm w-full" type="button" onclick="window.openContentDirect()">Direct Contact</button>
@@ -1239,8 +1148,8 @@
 
       <div id="content-direct-view" class="card hidden">
         <p class="eyebrow">Direct Concierge</p>
-        <h2 style="font-family:'Playfair Display',serif;font-size:30px;margin-bottom:8px;">Content Pull-Up &mdash; Direct Contact</h2>
-        <p style="font-size:14px;color:var(--muted);margin-bottom:22px;">For reels, tropes reveals, blurb teasers, quote templates, and coordinated social pull-ups, contact our creative team directly &mdash; no form required.</p>
+        <h2 style="font-family:'Playfair Display',serif;font-size:30px;margin-bottom:8px;">Content Pull-Up — Direct Contact</h2>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:22px;">For reels, tropes reveals, blurb teasers, quote templates, and coordinated social pull-ups, reach out directly to our creative team — no form required.</p>
         <div class="form-2col">
           <div class="buy-box">
             <p class="eyebrow">Official PR Email</p>
@@ -1263,17 +1172,14 @@
     </main>
 
     <!-- PAGE 5: ABOUT US -->
-    <main id="page-about" class="container hidden">
-      <div class="back-bar">
-        <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">&larr; Back to Catalog</button>
+    <main id="page-about" class="hidden">
+      <div class="container" style="padding-bottom:10px;">
+        <div class="back-bar" style="margin-bottom:0;">
+          <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">&larr; Back to Catalog</button>
+          <span class="eyebrow" style="margin:0;">Royal Sisters Publishing House</span>
+        </div>
       </div>
-      <div class="card">
-        <p class="eyebrow">Who We Are</p>
-        <h2 style="font-family:'Playfair Display',serif;font-size:32px;margin-bottom:10px;">About Royal Sisters &mdash; Books Treasury</h2>
-        <p style="font-size:14.5px;color:var(--muted);max-width:780px;line-height:1.7;">
-          Royal Sisters is an independent publishing, luxury printables, and author PR house founded by <strong>Jannat (@jannat__0007)</strong> and co-founded by <strong>Author Iba (@author_iba)</strong>. We specialize in aesthetic printables, designed stickers, curated gift hampers, and end-to-end publishing and book tour campaigns for indie authors worldwide.
-        </p>
-      </div>
+      <div id="portal-about-slot"></div>
     </main>
 
     <!-- PAGE 6: CONTACT US -->
@@ -1285,6 +1191,20 @@
         <p class="eyebrow">Get In Touch</p>
         <h2 style="font-family:'Playfair Display',serif;font-size:30px;margin-bottom:8px;">Contact Royal Sisters</h2>
         <p style="font-size:13.5px;color:var(--muted);margin-bottom:20px;">Official Inquiries &amp; PR Desk: <strong>royalsisterpr@gmail.com</strong></p>
+
+        <div class="form-2col" style="margin-bottom:22px;">
+          <div class="buy-box">
+            <p class="eyebrow">Email Desk</p>
+            <p style="font-weight:600;margin-bottom:10px;">royalsisterpr@gmail.com</p>
+            <a href="mailto:royalsisterpr@gmail.com" class="btn btn-outline btn-sm">Open Mail App</a>
+          </div>
+          <div class="buy-box">
+            <p class="eyebrow">Official Instagram</p>
+            <p style="font-weight:600;margin-bottom:10px;">@treasure.in.books</p>
+            <a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Message on Instagram</a>
+          </div>
+        </div>
+
         <form id="contact-form">
           <div class="form-2col">
             <div class="field"><label>Your Name</label><input id="ct-name" required placeholder="Full name" /></div>
@@ -1297,17 +1217,17 @@
       </div>
     </main>
 
-    <!-- PAGE 7: 4-TAB ADMIN PANEL -->
+    <!-- PAGE 7: 4-TAB ZERO-PASSWORD GOOGLE-VERIFIED ADMIN PANEL -->
     <main id="page-admin" class="container hidden">
       <div class="admin-bar">
         <div>
-          <p class="eyebrow" style="color:#D69F67;margin:0;">Royal Sisters Control Room</p>
+          <p class="eyebrow" style="color:#D49B63;margin:0;">Google-Verified Control Room</p>
           <h2 style="font-family:'Playfair Display',serif;font-size:26px;">Admin Panel</h2>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" type="button" onclick="window.saveAllAdmin()">Save All Changes</button>
+          <button class="btn btn-sm" style="background:#D49B63;color:#110F0E;" type="button" onclick="window.saveAllAdmin()">Save All Changes</button>
           <button class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#FFFFFF;" type="button" onclick="window.switchPage('catalog')">&larr; Back</button>
-          <button class="btn btn-sm" style="background:rgba(212,91,94,0.22);color:#FCA5A5;" id="admin-lock-btn" type="button">Lock Admin</button>
+          <button class="btn btn-sm" style="background:rgba(212,106,106,0.2);color:#FCA5A5;" id="admin-lock-btn" type="button">Close Admin</button>
         </div>
       </div>
 
@@ -1315,9 +1235,10 @@
         <button class="a-tab active" data-atab="atab-books" type="button">Books &amp; Reviews</button>
         <button class="a-tab" data-atab="atab-authors" type="button">Authors &amp; Sales Manager</button>
         <button class="a-tab" data-atab="atab-orders" type="button">Orders &amp; Service Requests</button>
-        <button class="a-tab" data-atab="atab-sec" type="button">Security</button>
+        <button class="a-tab" data-atab="atab-sec" type="button">Security &amp; Firebase Rules</button>
       </div>
 
+      <!-- ADMIN TAB 1: BOOKS & REVIEWS -->
       <div id="atab-books" class="card">
         <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:14px;">Add Published Book</h3>
         <form id="adm-add-book" class="form-2col" style="margin-bottom:20px;">
@@ -1336,6 +1257,7 @@
         </div>
       </div>
 
+      <!-- ADMIN TAB 2: AUTHORS & SALES MANAGER -->
       <div id="atab-authors" class="card hidden">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;">
           <h3 style="font-family:'Playfair Display',serif;font-size:22px;">Manage Author Profile &amp; Sales</h3>
@@ -1355,10 +1277,7 @@
           <div class="field"><label>Admin Author Review Score (0–10)</label><input id="aa-score" type="number" min="0" max="10" step="0.1" /></div>
         </div>
         <div class="field"><label>Admin Editorial Review Note</label><textarea id="aa-note" rows="2"></textarea></div>
-        <div class="form-2col">
-          <div class="field"><label>Monthly Sales (Jul–Dec, 6 numbers)</label><input id="aa-monthly" /></div>
-          <div class="field"><label>Platform Split % (Amazon/KU, Direct, Flipkart, PR)</label><input id="aa-platforms" /></div>
-        </div>
+        <div class="field"><label>Monthly Sales (Jul, Aug, Sep, Oct, Nov, Dec — comma separated)</label><input id="aa-monthly" /></div>
 
         <div style="margin:16px 0;">
           <p class="eyebrow">Author's Books &amp; Live Sales (+1 / -1)</p>
@@ -1372,6 +1291,7 @@
         <button class="btn btn-primary" type="button" onclick="window.saveAuthorProfileAdmin()">Save Author Profile Data</button>
       </div>
 
+      <!-- ADMIN TAB 3: ORDERS & SERVICE REQUESTS -->
       <div id="atab-orders" class="card hidden">
         <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:14px;">Incoming Publishing &amp; Service Orders</h3>
         <div class="table-wrap">
@@ -1382,37 +1302,44 @@
         </div>
       </div>
 
+      <!-- ADMIN TAB 4: SECURITY & FIREBASE RULES (ZERO-PASSWORD) -->
       <div id="atab-sec" class="card hidden">
-        <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px;">Admin Security</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Username: <strong>ROYAL</strong>. Update your Admin Panel password below.</p>
-        <form id="adm-sec-form" style="max-width:380px;">
-          <div class="field"><label>New Admin Password</label><input id="adm-new-pass" type="password" minlength="4" required placeholder="Minimum 4 characters" /></div>
-          <button class="btn btn-primary" type="submit">Save New Password</button>
-        </form>
+        <p class="eyebrow">Zero-Password Google Verification</p>
+        <h3 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px;">Security &amp; Firebase Rules</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Admin Panel access is verified strictly via Firebase Google Sign-In. No admin username, password, or reset code exists anywhere in the source code.</p>
+
+        <div class="form-2col" style="margin-bottom:16px;">
+          <div class="buy-box">
+            <p class="eyebrow">Verified Admin Session</p>
+            <p id="sec-admin-email" style="font-weight:600;font-size:14px;margin-bottom:6px;">Not verified</p>
+            <p style="font-size:12px;color:var(--muted);word-break:break-all;margin-bottom:10px;">Google UID: <strong id="sec-admin-uid">&mdash;</strong></p>
+            <button class="btn btn-outline btn-sm" type="button" onclick="window.copyAdminUid()">Copy Google UID</button>
+          </div>
+          <div class="buy-box">
+            <p class="eyebrow">Authorized Admin Emails</p>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:13px;font-weight:600;">
+              <span class="chip" style="width:fit-content;">c7849521@gmail.com</span>
+              <span class="chip" style="width:fit-content;">royalsisterpr@gmail.com</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="receipt-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <p class="eyebrow" style="margin:0;">Firebase Realtime Database Security Rules (royalSistersPortalV6)</p>
+            <button class="btn btn-primary btn-sm" type="button" onclick="window.copyFirebaseRules()">Copy Rules JSON</button>
+          </div>
+          <pre id="sec-firebase-rules" class="receipt-pre" style="font-size:12px;"></pre>
+        </div>
       </div>
     </main>
 
-    <!-- DOCGO-STYLE ARCHITECTURAL ABOUT US & DARK FOOTER -->
-    <div id="portal-about-slot"></div>
+    <div id="portal-footer-slot"></div>
   </section>
 
-  <!-- AUTH MODAL -->
-  <div id="auth-modal" class="modal-overlay hidden">
-    <div class="small-modal" onclick="event.stopPropagation()">
-      <p class="eyebrow">Royal Sisters Portal</p>
-      <h3 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:6px;">Sign In To Treasury</h3>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Access published books, editorial reviews, publishing desk, and Author Dashboard.</p>
-      <button class="btn btn-outline w-full" type="button" onclick="window.triggerGoogleSignIn()" style="margin-bottom:10px;">Continue with Google</button>
-      <button class="btn btn-primary w-full" type="button" onclick="window.closeAuthModal();window.enterPreviewAndGo('catalog')">Enter Preview Mode</button>
-      <p id="auth-error" class="err-msg"></p>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
-        <button type="button" onclick="window.closeAuthModal();window.replayIntro()" style="font-size:12px;color:var(--bronze);font-weight:600;">Replay Intro</button>
-        <button class="btn btn-soft btn-sm" type="button" onclick="window.closeAuthModal()">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ZERO-FREEZE 3D BOOK INSPECTOR MODAL -->
+  <!-- =========================================================================
+       4. ZERO-FREEZE WEBKIT/IPAD-SAFE 3D BOOK INSPECTOR MODAL
+       ========================================================================= -->
   <div id="book-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="book-modal" onclick="event.stopPropagation()">
       <div class="viewer-sticky-bar">
@@ -1426,18 +1353,18 @@
             <div class="m-book-pivot" id="m-book-pivot">
               <div class="m-base">
                 <div>
-                  <div style="font-size:8px;letter-spacing:0.14em;color:#9A6332;text-transform:uppercase;margin-bottom:6px;font-weight:700;">Chapter II &middot; Preview</div>
+                  <div style="font-size:8px;letter-spacing:0.14em;color:#9A6332;text-transform:uppercase;margin-bottom:6px;">Chapter II &middot; Preview</div>
                   <p id="bm-page2-text"></p>
                 </div>
-                <div style="text-align:right;font-size:8px;color:#6E6259;">Page 02</div>
+                <div style="text-align:right;font-size:8px;color:#888;">Page 02</div>
               </div>
               <div class="m-leaf" id="m-leaf">
                 <div class="m-leaf-front">
                   <div>
-                    <div style="font-size:8px;letter-spacing:0.14em;color:#9A6332;text-transform:uppercase;margin-bottom:6px;font-weight:700;">Chapter I &middot; Excerpt</div>
+                    <div style="font-size:8px;letter-spacing:0.14em;color:#9A6332;text-transform:uppercase;margin-bottom:6px;">Chapter I &middot; Excerpt</div>
                     <p id="bm-page1-text"></p>
                   </div>
-                  <div style="text-align:right;font-size:8px;color:#6E6259;">Page 01</div>
+                  <div style="text-align:right;font-size:8px;color:#888;">Page 01</div>
                 </div>
                 <div class="m-leaf-back">
                   <div style="margin:auto;text-align:center;color:#7A2426;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;">&ldquo;Every story kept in the Treasury leaves a mark forever.&rdquo;</div>
@@ -1452,8 +1379,8 @@
                 </div>
                 <div class="m-cover-inside">
                   <div style="font-family:'Great Vibes',cursive;font-size:24px;color:#7A2426;">Royal Sisters</div>
-                  <div style="font-size:8px;letter-spacing:0.16em;text-transform:uppercase;margin:4px 0 8px;color:#9A6332;">Ex Libris Edition</div>
-                  <div id="bm-inside-meta" style="font-size:9px;opacity:0.85;"></div>
+                  <div style="font-size:8px;letter-spacing:0.16em;text-transform:uppercase;margin:4px 0 8px;">Ex Libris Edition</div>
+                  <div id="bm-inside-meta" style="font-size:9px;opacity:0.8;"></div>
                 </div>
               </div>
             </div>
@@ -1475,7 +1402,7 @@
           </div>
           <p id="bm-blurb" style="font-size:13.5px;line-height:1.6;"></p>
 
-          <div style="display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--border);">
+          <div style="display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--border);">
             <div id="bm-ring-slot"></div>
             <div>
               <div id="bm-tier" style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;"></div>
@@ -1496,38 +1423,43 @@
     </div>
   </div>
 
-  <!-- ADMIN LOGIN / RESET MODAL -->
+  <!-- =========================================================================
+       5. ENTRY AUTH MODAL & ADMIN ACCESS RESTRICTED MODAL (ZERO-PASSWORD)
+       ========================================================================= -->
+  <div id="auth-modal" class="modal-overlay hidden">
+    <div class="small-modal" onclick="event.stopPropagation()">
+      <p class="eyebrow">Royal Sisters Portal</p>
+      <h3 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px;">Sign In</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Continue with your Google account or explore in Preview Mode.</p>
+      <button class="btn btn-outline w-full" type="button" onclick="window.triggerGoogleLogin()" style="margin-bottom:10px;">
+        <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.01 24.01 0 0 0 0 21.56l7.98-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span>Continue with Google</span>
+      </button>
+      <button class="btn btn-soft w-full" type="button" onclick="window.closeAuthModal(); window.enterPortalAndGo('catalog');">Enter Preview Mode</button>
+      <p id="auth-error" class="err-msg"></p>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+        <button type="button" class="btn btn-soft btn-sm" onclick="window.closeAuthModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div id="admin-modal" class="modal-overlay hidden">
     <div class="small-modal" onclick="event.stopPropagation()">
-      <div id="adm-login-box">
-        <p class="eyebrow">Restricted Control</p>
-        <h3 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:14px;">Admin Sign In</h3>
-        <form id="adm-login-form">
-          <div class="field"><label>Username</label><input id="adm-u" placeholder="ROYAL" autocomplete="off" required /></div>
-          <div class="field"><label>Password</label><input id="adm-p" type="password" placeholder="Enter password" required /></div>
-          <p id="adm-err" class="err-msg"></p>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;">
-            <button type="button" id="open-reset-btn" style="font-size:12px;color:var(--bronze);font-weight:600;">Reset Password</button>
-            <div style="display:flex;gap:8px;">
-              <button type="button" class="btn btn-soft btn-sm" onclick="window.closeAdminModal()">Cancel</button>
-              <button type="submit" class="btn btn-primary btn-sm">Unlock</button>
-            </div>
-          </div>
-        </form>
+      <p class="eyebrow">Google-Verified Control</p>
+      <h3 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px;">Admin Access Restricted</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.55;">
+        Admin Panel access requires verified Firebase Google Sign-In with an authorized Royal Sisters Admin email.
+      </p>
+      <div class="buy-box" style="margin-bottom:14px;font-size:12px;">
+        Current Session: <strong id="adm-current-session">Preview Mode</strong>
       </div>
-
-      <div id="adm-reset-box" class="hidden">
-        <p class="eyebrow">Master Recovery</p>
-        <h3 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:14px;">Reset Admin Password</h3>
-        <form id="adm-reset-form">
-          <div class="field"><label>Master Reset Code</label><input id="rst-code" type="password" placeholder="Reset code" required /></div>
-          <div class="field"><label>New Password</label><input id="rst-pass" type="password" minlength="4" placeholder="New password" required /></div>
-          <p id="rst-err" class="err-msg"></p>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
-            <button type="button" id="back-adm-login" style="font-size:12px;color:var(--bronze);font-weight:600;">Back</button>
-            <button type="submit" class="btn btn-primary btn-sm">Reset &amp; Save</button>
-          </div>
-        </form>
+      <button class="btn btn-primary w-full" type="button" onclick="window.adminGoogleSignIn()">
+        <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.01 24.01 0 0 0 0 21.56l7.98-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span>Sign In With Authorized Google Account</span>
+      </button>
+      <p id="adm-err" class="err-msg"></p>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+        <button type="button" class="btn btn-soft btn-sm" onclick="window.closeAdminModal()">Close</button>
       </div>
     </div>
   </div>
@@ -1536,10 +1468,20 @@
 
   <script>
     (function(){
+      /* ================= CONSTANTS & ZERO-PASSWORD ADMIN CONFIG ================= */
       const WEB3_KEY = "faf7f435-2bbe-4bee-9ac4-290c28072d62";
-      const ADMIN_USER = "ROYAL";
-      const RESET_CODE = "SISTERSROYAL786";
-      const STORE_KEY = "rs_treasury_brand_v9";
+      const ADMIN_EMAILS = ["c7849521@gmail.com", "royalsisterpr@gmail.com"];
+      const STORE_KEY = "rs_treasury_brand_v10";
+      const FB_DB_PATH = "royalSistersPortalV6";
+
+      const FIREBASE_RULES_JSON = JSON.stringify({
+        rules: {
+          royalSistersPortalV6: {
+            ".read": true,
+            ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'c7849521@gmail.com' || auth.token.email == 'royalsisterpr@gmail.com')"
+          }
+        }
+      }, null, 2);
 
       const DEFAULT_BOOKS = [
         { id:1, title:"Before She Remembered", author:"Adhiti Aravind", handle:"@adhiti_mywritings", genre:"Modern Romantic Fantasy", score:9.6, sales:540, color1:"#0C3B47", color2:"#1E6F78", status:"Kindle Unlimited", channels:["Kindle Unlimited","Amazon","Direct Store"], blurb:"A modern romantic fantasy of reincarnation, forbidden love, and a hero who waited a century for her to remember.", review:"Lush world-building and unforgettable slow-burn longing." },
@@ -1551,7 +1493,7 @@
         { id:7, title:"The Heart That Ran", author:"ShaBee", handle:"@shabee_novel_author", genre:"Emotional Romance", score:9.0, sales:430, color1:"#5C1616", color2:"#B45309", status:"Live Now", channels:["Kindle Unlimited","Amazon"], blurb:"Book Three: Hearts in Hiding — a moving story of running from the past until love catches up.", review:"Heartfelt storytelling with a deeply satisfying payoff." },
         { id:8, title:"An Unexpected Life Companion", author:"IV_Writer 2015", handle:"@iv_writer2015", genre:"Single Dad Romance", score:8.9, sales:340, color1:"#1E3A5F", color2:"#4A6FA5", status:"Kindle Unlimited", channels:["Kindle Unlimited","Amazon"], blurb:"A tender single-dad and professor romance about unexpected companionship and second chances.", review:"Comforting, emotional, and effortlessly charming." },
         { id:9, title:"Style and Spark", author:"R.J. Naik", handle:"@r_j_naik_", genre:"Contemporary Romance", score:8.4, sales:290, color1:"#7F1D1D", color2:"#D97706", status:"Live Now", channels:["Kindle Unlimited","Amazon"], blurb:"Glamour, ambition, and electric chemistry collide in this vibrant modern romance.", review:"Breezy, stylish, and packed with sparkling moments." },
-        { id:10, title:"The Maladies of Life", author:"Sharath 'Da Saint' Shivani", handle:"@sshivani_dasaint", genre:"Murder Mystery", score:9.4, sales:610, color1:"#171311", color2:"#7A2426", status:"Editorial Pick", channels:["Kindle Unlimited","Amazon","Paperback"], blurb:"A deeply emotional, character-driven murder mystery set against modern Bangalore. Every clue hides a secret.", review:"Razor-sharp plotting with a chilling emotional core." },
+        { id:10, title:"The Maladies of Life", author:"Sharath 'Da Saint' Shivani", handle:"@sshivani_dasaint", genre:"Murder Mystery", score:9.4, sales:610, color1:"#111827", color2:"#7F1D1D", status:"Editorial Pick", channels:["Kindle Unlimited","Amazon","Paperback"], blurb:"A deeply emotional, character-driven murder mystery set against modern Bangalore. Every clue hides a secret.", review:"Razor-sharp plotting with a chilling emotional core." },
         { id:11, title:"Hey, It's Cupid Calling", author:"IV_Writer", handle:"@iv_writer2015", genre:"Rom-Com", score:8.6, sales:315, color1:"#3E2723", color2:"#8D6E63", status:"Live Now", channels:["Kindle Unlimited","Amazon"], blurb:"Ira Rao was once a diehard romantic, now a pessimist — until Cupid dials her number again.", review:"Witty, light-hearted, and genuinely uplifting." },
         { id:12, title:"The United Nations Conspiracy", author:"Sharath 'Da Saint' Shivani", handle:"@sshivani_dasaint", genre:"Action Thriller", score:9.5, sales:720, color1:"#172554", color2:"#991B1B", status:"Amazon Thriller", channels:["Amazon","Kindle Unlimited","Paperback"], blurb:"Twenty-four hours. One city. One bio-weapon. No second chances in this high-octane global thriller.", review:"Relentless pacing and blockbuster-level intrigue." },
         { id:13, title:"Fated Hearts", author:"Hayat Khan", handle:"@hayatkhan_theauthor", genre:"Contemporary Romance", score:9.2, sales:470, color1:"#580C1F", color2:"#9D174D", status:"PR Box Edition", channels:["Kindle Unlimited","Amazon","PR Box"], blurb:"Dublin Sisters, Book 4 — two broken souls bound by fate, learning to heal their hearts and find love.", review:"Poignant healing arc with gorgeous floral aesthetics." },
@@ -1565,7 +1507,6 @@
           royalties: 42500, campaigns: 3, score: 9.4,
           reviewNote: "Consistent reader engagement, strong paperback tour conversion, and standout storytelling craft.",
           monthly: [65, 92, 118, 154, 196, 240],
-          platforms: [42, 26, 18, 14],
           books: [
             { id: 101, title: "Velvet Crown", sales: 420, channels: ["Amazon", "Flipkart", "Direct Store"], status: "Published" },
             { id: 102, title: "Letters in Ivory", sales: 285, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
@@ -1584,37 +1525,41 @@
           const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
           if (saved && Array.isArray(saved.books)) return saved;
         } catch {}
-        return { adminPass: "ROYAL_SIS786", books: DEFAULT_BOOKS, authors: DEFAULT_AUTHORS, orders: DEFAULT_ORDERS };
+        return { books: DEFAULT_BOOKS, authors: DEFAULT_AUTHORS, orders: DEFAULT_ORDERS };
       })();
 
       let currentUser = null;
       let activeAuthorId = null;
-      let adminUnlocked = false;
       let selectedReviewBookId = state.books[0]?.id || 1;
-      let fbDb = null, fbRef = null, fbSet = null;
+      let fbAuth = null, fbDb = null, fbRef = null, fbSet = null;
       let bookObserver = null;
 
-      /* ================= THEME ================= */
-      const sunSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-      const moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      function isAuthorizedAdmin() {
+        const u = fbAuth && fbAuth.currentUser;
+        if (!u || !u.email) return false;
+        return !!u.emailVerified && ADMIN_EMAILS.includes(u.email.toLowerCase());
+      }
+
+      /* ================= THEME & SHARED SHELLS ================= */
+      const sunSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+      const moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
       function applyTheme(theme) {
         document.documentElement.setAttribute("data-theme", theme);
-        try { localStorage.setItem("rs_theme_brand", theme); } catch {}
+        try { localStorage.setItem("rs_theme", theme); } catch {}
         document.querySelectorAll("[data-theme-toggle]").forEach(btn => {
           btn.innerHTML = theme === "dark" ? sunSvg : moonSvg;
         });
       }
-      applyTheme((function(){ try { return localStorage.getItem("rs_theme_brand") || "light"; } catch { return "light"; } })());
+      applyTheme((function(){ try { return localStorage.getItem("rs_theme") || "light"; } catch { return "light"; } })());
       document.querySelectorAll("[data-theme-toggle]").forEach(btn => {
         btn.onclick = () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
 
-      /* ================= OFFICIAL CHANNELS & DOCGO ABOUT US FOOTER ================= */
-      const globeIco = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
-      const igIco = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>';
-      const crownIco = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>';
-      const mailIco = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>';
+      const globeIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+      const igIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>';
+      const crownIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>';
+      const mailIco = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>';
 
       const channelsHTML = `
         <div class="channels-bar">
@@ -1631,52 +1576,52 @@
       document.getElementById("portal-channels-slot").innerHTML = channelsHTML;
 
       const docgoAboutHTML = `
-        <footer class="docgo-section">
+        <section class="docgo-section">
           <div class="docgo-inner">
             <div class="bento-grid">
               <div class="bento-card bento-ivory">
                 <div>
-                  <h3 class="bento-title">HAVE ANY QUESTIONS?<br/>CONTACT US</h3>
-                  <div class="bento-meta" style="margin-top:12px;">
-                    <strong>Official PR &amp; Inquiries</strong><br/>
-                    royalsisterpr@gmail.com<br/>
-                    Instagram: @treasure.in.books
-                  </div>
+                  <h3>HAVE ANY QUESTIONS?<br/>CONTACT US</h3>
+                  <p style="font-size:12.5px;color:#5C524A;margin-bottom:6px;">Official PR &amp; Publishing Inquiries</p>
+                  <p style="font-size:13px;font-weight:700;">royalsisterpr@gmail.com</p>
+                  <p style="font-size:12px;color:#5C524A;margin-top:2px;">Instagram: @treasure.in.books</p>
                 </div>
-                <div>
-                  <button class="btn btn-ink btn-sm" type="button" onclick="window.enterPreviewAndGo('contact')">CONTACT US</button>
+                <div style="margin-top:16px;">
+                  <button class="btn btn-sm" style="background:#171311;color:#FAF7F2;" type="button" onclick="window.enterPortalAndGo('contact')">CONTACT US</button>
                 </div>
               </div>
 
-              <div class="bento-card bento-bronze">
+              <div class="bento-card bento-cream">
                 <div>
-                  <h3 class="bento-title">CONNECT WITH<br/>ROYAL SISTERS</h3>
-                  <p class="bento-meta" style="margin-top:8px;">Follow our official publishing, printing, and leadership channels.</p>
+                  <h3>CONNECT WITH<br/>ROYAL SISTERS</h3>
+                  <p style="font-size:12.5px;color:#5C524A;">Follow our official publishing house, printing studio, and founders.</p>
                 </div>
                 <div class="bento-social-row">
-                  <a class="bento-sq-btn" href="https://lswissmethios.com" target="_blank" rel="noopener" title="lswissmethios.com">${globeIco}</a>
-                  <a class="bento-sq-btn" href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" title="@treasure.in.books">${igIco}</a>
-                  <a class="bento-sq-btn" href="https://www.instagram.com/treasureinbookprinting?fqnt=MWE5eDJyODVmb3Bz" target="_blank" rel="noopener" title="@treasureinbookprinting">${igIco}</a>
-                  <a class="bento-sq-btn" href="https://www.instagram.com/jannat__0007?jplx=NnhlNGNmcm9qeWg0" target="_blank" rel="noopener" title="Founder @jannat__0007">${crownIco}</a>
-                  <a class="bento-sq-btn" href="https://www.instagram.com/author_iba?hvrq=NnZ0bWMzd2RoZmx6" target="_blank" rel="noopener" title="Co-Founder @author_iba">${crownIco}</a>
-                  <a class="bento-sq-btn" href="mailto:royalsisterpr@gmail.com" title="royalsisterpr@gmail.com">${mailIco}</a>
+                  <a class="bento-soc-btn" href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" title="@treasure.in.books">${igIco}</a>
+                  <a class="bento-soc-btn" href="https://www.instagram.com/treasureinbookprinting?fqnt=MWE5eDJyODVmb3Bz" target="_blank" rel="noopener" title="@treasureinbookprinting">${igIco}</a>
+                  <a class="bento-soc-btn" href="https://lswissmethios.com" target="_blank" rel="noopener" title="lswissmethios.com">${globeIco}</a>
+                  <a class="bento-soc-btn" href="mailto:royalsisterpr@gmail.com" title="royalsisterpr@gmail.com">${mailIco}</a>
                 </div>
               </div>
 
               <div class="bento-card bento-map">
-                <div>
-                  <span style="display:inline-block;padding:4px 10px;border-radius:99px;background:rgba(154,99,50,0.14);color:#9A6332;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">INDIA &amp; WORLDWIDE</span>
+                <div style="display:flex;justify-content:flex-end;">
+                  <span style="width:32px;height:32px;border-radius:50%;background:#9A6332;color:#FFFFFF;display:grid;place-items:center;font-weight:700;font-size:12px;">RS</span>
                 </div>
-                <div class="bento-map-bar">
+                <div class="map-overlay-box">
                   <div>
-                    <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#171311;">ROYAL SISTERS TREASURY</div>
-                    <div style="font-size:11px;color:#6E6259;">lswissmethios.com &middot; @treasure.in.books</div>
+                    <strong style="font-family:'Playfair Display',serif;font-size:16px;display:block;">ROYAL SISTERS TREASURY</strong>
+                    <span style="font-size:11.5px;color:#5C524A;">Publishing, Printables &amp; Author Management</span>
                   </div>
-                  <button class="btn btn-primary btn-sm" type="button" onclick="window.enterPreviewAndGo('catalog')">EXPLORE &rarr;</button>
+                  <button class="btn btn-bronze btn-sm" type="button" onclick="window.enterPortalAndGo('catalog')">GO &rarr;</button>
                 </div>
               </div>
             </div>
 
+            <div style="margin-bottom:14px;">
+              <p class="eyebrow" style="color:#D49B63;">Leadership</p>
+              <h2 style="font-family:'Playfair Display',serif;font-size:28px;color:#FAF7F2;">Meet The Founders</h2>
+            </div>
             <div class="founders-grid">
               <div class="founder-wrap">
                 <div class="founder-card" data-tilt>
@@ -1685,7 +1630,7 @@
                   <div class="f-role">Founder &middot; Royal Sisters</div>
                   <div class="f-name">Jannat</div>
                   <p class="f-bio">Curating aesthetic printables, author launches, PR hampers, and independent book communities at Royal Sisters.</p>
-                  <a class="btn btn-primary btn-sm" href="https://www.instagram.com/jannat__0007?jplx=NnhlNGNmcm9qeWg0" target="_blank" rel="noopener">Connect @jannat__0007 &#8599;</a>
+                  <a class="btn btn-sm" style="border:1px solid rgba(212,155,99,0.45);color:#FAF7F2;" href="https://www.instagram.com/jannat__0007?jplx=NnhlNGNmcm9qeWg0" target="_blank" rel="noopener">Connect @jannat__0007 &#8599;</a>
                 </div>
               </div>
               <div class="founder-wrap">
@@ -1695,67 +1640,78 @@
                   <div class="f-role">Co-Founder &middot; Royal Sisters</div>
                   <div class="f-name">Author Iba</div>
                   <p class="f-bio">Guiding editorial strategy, book tours, ARC management, and storytelling excellence for indie authors.</p>
-                  <a class="btn btn-primary btn-sm" href="https://www.instagram.com/author_iba?hvrq=NnZ0bWMzd2RoZmx6" target="_blank" rel="noopener">Connect @author_iba &#8599;</a>
+                  <a class="btn btn-sm" style="border:1px solid rgba(212,155,99,0.45);color:#FAF7F2;" href="https://www.instagram.com/author_iba?hvrq=NnZ0bWMzd2RoZmx6" target="_blank" rel="noopener">Connect @author_iba &#8599;</a>
                 </div>
               </div>
             </div>
 
-            <div class="dir-brand">ROYAL <span>SISTERS</span></div>
             <div class="dir-grid">
               <div class="dir-col">
-                <h4>For Authors &rarr;</h4>
-                <button type="button" onclick="window.enterPreviewAndGo('publish')">Publish Your Book</button>
-                <button type="button" onclick="window.enterPreviewAndGo('dashboard')">Author Dashboard</button>
-                <button type="button" onclick="window.enterPreviewAndGo('services')">Printing &amp; Printables</button>
-                <button type="button" onclick="window.enterPreviewAndGo('services')">ARC &amp; Street Team</button>
+                <h4>Publishing</h4>
+                <ul>
+                  <li><button type="button" onclick="window.enterPortalAndGo('catalog')">Published Catalog</button></li>
+                  <li><button type="button" onclick="window.enterPortalAndGo('publish')">Submit Manuscript</button></li>
+                  <li><button type="button" onclick="window.enterPortalAndGo('dashboard')">Author Dashboard</button></li>
+                </ul>
               </div>
               <div class="dir-col">
-                <h4>Publishing &amp; Catalog &rarr;</h4>
-                <button type="button" onclick="window.enterPreviewAndGo('catalog')">Published Catalog</button>
-                <button type="button" onclick="window.enterPreviewAndGo('catalog')">Book Reviews By Us</button>
-                <a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener">@treasure.in.books</a>
-                <a href="https://www.instagram.com/treasureinbookprinting?fqnt=MWE5eDJyODVmb3Bz" target="_blank" rel="noopener">@treasureinbookprinting</a>
+                <h4>Services</h4>
+                <ul>
+                  <li><button type="button" onclick="window.enterPortalAndGo('services')">Printing &amp; Printables</button></li>
+                  <li><button type="button" onclick="window.enterPortalAndGo('services')">Cover Design &amp; Editing</button></li>
+                  <li><button type="button" onclick="window.enterPortalAndGo('services')">PR &amp; Swag Boxes</button></li>
+                </ul>
               </div>
               <div class="dir-col">
-                <h4>Our Vision &rarr;</h4>
-                <button type="button" onclick="window.enterPreviewAndGo('about')">Who We Are</button>
-                <button type="button" onclick="window.enterPreviewAndGo('services')">Marketing &amp; PR Boxes</button>
-                <button type="button" onclick="window.enterPreviewAndGo('services')">Content Pull-Up</button>
+                <h4>Leadership</h4>
+                <ul>
+                  <li><a href="https://www.instagram.com/jannat__0007?jplx=NnhlNGNmcm9qeWg0" target="_blank" rel="noopener">Founder &middot; @jannat__0007</a></li>
+                  <li><a href="https://www.instagram.com/author_iba?hvrq=NnZ0bWMzd2RoZmx6" target="_blank" rel="noopener">Co-Founder &middot; @author_iba</a></li>
+                  <li><a href="https://lswissmethios.com" target="_blank" rel="noopener">lswissmethios.com</a></li>
+                </ul>
               </div>
               <div class="dir-col">
-                <h4>Official Links &rarr;</h4>
-                <a href="https://lswissmethios.com" target="_blank" rel="noopener">lswissmethios.com</a>
-                <a href="https://www.instagram.com/jannat__0007?jplx=NnhlNGNmcm9qeWg0" target="_blank" rel="noopener">Founder &middot; @jannat__0007</a>
-                <a href="https://www.instagram.com/author_iba?hvrq=NnZ0bWMzd2RoZmx6" target="_blank" rel="noopener">Co-Founder &middot; @author_iba</a>
-                <a href="mailto:royalsisterpr@gmail.com">royalsisterpr@gmail.com</a>
+                <h4>Official Desk</h4>
+                <ul>
+                  <li><a href="mailto:royalsisterpr@gmail.com">royalsisterpr@gmail.com</a></li>
+                  <li><a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener">@treasure.in.books</a></li>
+                  <li><button type="button" onclick="window.replayIntro()">Replay Brand Intro</button></li>
+                </ul>
               </div>
             </div>
 
-            <div class="dir-bottom">
-              <span>&copy; 2026 Royal Sisters &mdash; Books Treasury. All Rights Reserved.</span>
-              <span class="verified-badge">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D69F67" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-                Verified Indie Publishing House
-              </span>
+            <div class="docgo-bottom">
+              <span>&copy; 2026 Royal Sisters — Books Treasury. All rights reserved.</span>
+              <span>Independent Publishing &middot; Aesthetic Printables &middot; Curated Gift Hampers</span>
             </div>
           </div>
-        </footer>`;
+        </section>`;
 
       document.getElementById("entry-about-slot").innerHTML = docgoAboutHTML;
       document.getElementById("portal-about-slot").innerHTML = docgoAboutHTML;
+      document.getElementById("portal-footer-slot").innerHTML = `
+        <footer style="border-top:1px solid var(--border);background:var(--surface);padding:16px clamp(14px,3vw,28px);margin-top:auto;">
+          <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);">
+            <span><strong>Royal Sisters — Books Treasury</strong> &middot; Publishing, Printables &amp; Author Management</span>
+            <span>&copy; 2026 Royal Sisters &middot; <a href="mailto:royalsisterpr@gmail.com" style="color:var(--bronze);font-weight:600;">royalsisterpr@gmail.com</a></span>
+          </div>
+        </footer>`;
 
       /* 3D Tilt on Founder Cards */
-      document.querySelectorAll("[data-tilt]").forEach(card => {
-        card.addEventListener("pointermove", e => {
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width;
-          const y = (e.clientY - r.top) / r.height;
-          card.style.transform = `rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg)`;
-          card.style.setProperty("--mx", `${x * 100}%`);
-          card.style.setProperty("--my", `${y * 100}%`);
+      function bindFounderTilt() {
+        document.querySelectorAll("[data-tilt]").forEach(card => {
+          card.addEventListener("pointermove", e => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+            card.style.transform = `rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg)`;
+            card.style.setProperty("--mx", `${x * 100}%`);
+            card.style.setProperty("--my", `${y * 100}%`);
+          });
+          card.addEventListener("pointerleave", () => { card.style.transform = "rotateX(0deg) rotateY(0deg)"; });
         });
-        card.addEventListener("pointerleave", () => { card.style.transform = "rotateX(0deg) rotateY(0deg)"; });
-      });
+      }
+      bindFounderTilt();
 
       /* ================= HELPERS & STORAGE ================= */
       function showToast(msg) {
@@ -1769,17 +1725,23 @@
       window.copyText = (txt) => {
         try {
           const ta = document.createElement("textarea");
-          ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
-          document.body.appendChild(ta); ta.select();
-          document.execCommand("copy"); document.body.removeChild(ta);
+          ta.value = txt;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
           showToast("Copied to clipboard");
-        } catch { showToast("Copy ready"); }
+        } catch {
+          showToast("Copy ready");
+        }
       };
 
       function persistState(silent) {
         try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
         if (fbDb && fbSet && fbRef) {
-          fbSet(fbRef(fbDb, "royalSistersPortalV9"), state).catch(() => {});
+          fbSet(fbRef(fbDb, FB_DB_PATH), state).catch(() => {});
         }
         renderCatalog();
         renderReviewSpotlight();
@@ -1802,14 +1764,13 @@
         const t = getTier(s);
         const r = 42, c = 2 * Math.PI * r;
         const offset = c * (1 - s / 10);
-        const angle = (s / 10) * 360;
-        const rad = (angle * Math.PI) / 180;
+        const rad = ((s / 10) * 360 * Math.PI) / 180;
         const nx = 50 + r * Math.cos(rad), ny = 50 + r * Math.sin(rad);
         const fs = size > 100 ? 32 : 16;
         return `
           <div class="tire-ring" style="width:${size}px;height:${size}px;border:2px solid ${t.color}44;">
             <svg viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="8" stroke-dasharray="2 3.5"/>
+              <circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8" stroke-dasharray="2 3.5"/>
               <circle cx="50" cy="50" r="${r}" fill="none" stroke="${t.color}" stroke-width="8" stroke-linecap="round"
                 stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
                 style="filter:drop-shadow(0 0 5px ${t.glow});"/>
@@ -1822,7 +1783,68 @@
           </div>`;
       }
 
-      /* ================= NAVIGATION ================= */
+      /* ================= ENTRY <-> PORTAL NAVIGATION ================= */
+      function syncEntryAuthUI() {
+        const slot = document.getElementById("entry-auth-slot");
+        const heroLabel = document.getElementById("hero-google-label");
+        if (currentUser && currentUser.isGoogle) {
+          const initial = (currentUser.name || "A").charAt(0).toUpperCase();
+          const av = currentUser.photo ? `<img src="${currentUser.photo}" class="avatar" style="width:24px;height:24px;" alt="${currentUser.name}"/>` : `<span class="avatar" style="width:24px;height:24px;font-size:11px;">${initial}</span>`;
+          slot.innerHTML = `
+            <div class="entry-user-pill">${av}<span style="max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${currentUser.name}</span></div>
+            <button class="btn btn-sm" style="border:1px solid rgba(212,155,99,0.35);color:#FAF7F2;" type="button" onclick="window.signOutAll()">Sign Out</button>`;
+          heroLabel.textContent = "CONTINUE AS " + currentUser.name.toUpperCase();
+        } else {
+          slot.innerHTML = `<button class="btn btn-sm" style="border:1px solid rgba(212,155,99,0.35);color:#FAF7F2;" type="button" onclick="window.openAuthModal()">Log In</button>`;
+          heroLabel.textContent = "SIGN IN WITH GOOGLE";
+        }
+      }
+
+      window.openAuthModal = () => {
+        document.getElementById("auth-error").textContent = "";
+        document.getElementById("auth-modal").classList.remove("hidden");
+      };
+      window.closeAuthModal = () => document.getElementById("auth-modal").classList.add("hidden");
+      document.getElementById("auth-modal").addEventListener("click", window.closeAuthModal);
+
+      window.handleHeroGoogleBtn = () => {
+        if (currentUser && currentUser.isGoogle) {
+          window.enterPortalAndGo("catalog");
+        } else {
+          window.triggerGoogleLogin();
+        }
+      };
+
+      window.enterPortalAndGo = (page) => {
+        if (!currentUser) {
+          currentUser = { name: "Z A", photo: "", email: "za.author@gmail.com", isGoogle: false };
+        }
+        document.getElementById("user-name").textContent = currentUser.name;
+        const box = document.getElementById("user-avatar-box");
+        box.innerHTML = currentUser.photo ? `<img src="${currentUser.photo}" class="avatar" alt="${currentUser.name}"/>` : (currentUser.name || "A").charAt(0).toUpperCase();
+        if (currentUser.email) document.getElementById("as-email").value = currentUser.email;
+
+        document.getElementById("entry-view").classList.add("hidden");
+        document.getElementById("app-view").classList.remove("hidden");
+        renderCatalog(); renderReviewSpotlight(); renderAuthorDashboard(); renderAdminTables();
+        window.switchPage(page || "catalog");
+      };
+
+      window.returnToEntry = () => {
+        document.getElementById("app-view").classList.add("hidden");
+        document.getElementById("entry-view").classList.remove("hidden");
+        syncEntryAuthUI();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      window.signOutAll = () => {
+        currentUser = null;
+        if (window._fbSignOut) window._fbSignOut();
+        window.returnToEntry();
+        showToast("Signed out");
+      };
+      document.getElementById("logout-btn").onclick = window.signOutAll;
+
       window.switchPage = (page) => {
         ["catalog","publish","dashboard","services","about","contact","admin"].forEach(p => {
           document.getElementById("page-" + p).classList.toggle("hidden", p !== page);
@@ -1837,57 +1859,17 @@
         btn.onclick = () => window.switchPage(btn.dataset.page);
       });
 
-      window.openAuthModal = () => document.getElementById("auth-modal").classList.remove("hidden");
-      window.closeAuthModal = () => document.getElementById("auth-modal").classList.add("hidden");
-      document.getElementById("auth-modal").addEventListener("click", window.closeAuthModal);
-
-      function syncEntryAuthUI() {
-        const loggedIn = !!(currentUser && currentUser.isGoogle);
-        document.getElementById("entry-login-btn").classList.toggle("hidden", loggedIn);
-        document.getElementById("entry-user-pill").classList.toggle("hidden", !loggedIn);
-        document.getElementById("entry-signout-btn").classList.toggle("hidden", !loggedIn);
-        document.getElementById("hero-google-btn").classList.toggle("hidden", loggedIn);
-        document.getElementById("hero-continue-btn").classList.toggle("hidden", !loggedIn);
-        if (loggedIn) {
-          const first = (currentUser.name || "Author").split(" ")[0];
-          document.getElementById("entry-user-name").textContent = first;
-          document.getElementById("entry-user-avatar").innerHTML = currentUser.photo
-            ? `<img src="${currentUser.photo}" class="entry-user-avatar" alt="${first}"/>`
-            : first.charAt(0).toUpperCase();
-          document.getElementById("hero-continue-label").textContent = "Continue as " + first;
-        }
-      }
-
-      window.returnToEntry = () => {
-        document.getElementById("app-view").classList.add("hidden");
-        document.getElementById("login-view").classList.remove("hidden");
-        syncEntryAuthUI();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
-
-      window.enterPreviewAndGo = (page) => {
-        if (currentUser && currentUser.isGoogle) {
-          enterPortal(currentUser.name, currentUser.photo, currentUser.email, true);
-        } else {
-          enterPortal("Z A", "", "za.author@gmail.com", false);
-        }
-        window.switchPage(page || "catalog");
-      };
-
-      /* ================= VIEWPORT-OPTIMIZED 6-FACE 3D CATALOG ================= */
-      function observeVisibleBooks() {
+      /* ================= 15 GLITCH-FREE 6-FACE 3D BOOKS + OBSERVER ================= */
+      function observeBooks() {
         if (bookObserver) bookObserver.disconnect();
-        const cards = document.querySelectorAll("#books-grid .book-card");
-        if ("IntersectionObserver" in window) {
-          bookObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-              entry.target.classList.toggle("in-view", entry.isIntersecting);
-            });
-          }, { rootMargin: "60px 0px", threshold: 0.05 });
-          cards.forEach(c => bookObserver.observe(c));
-        } else {
-          cards.forEach(c => c.classList.add("in-view"));
+        if (typeof IntersectionObserver === "undefined") {
+          document.querySelectorAll(".book-3d").forEach(el => el.classList.add("in-view"));
+          return;
         }
+        bookObserver = new IntersectionObserver(entries => {
+          entries.forEach(en => en.target.classList.toggle("in-view", en.isIntersecting));
+        }, { threshold: 0.1 });
+        document.querySelectorAll(".book-3d").forEach(el => bookObserver.observe(el));
       }
 
       function renderCatalog() {
@@ -1898,7 +1880,7 @@
           return `
             <article class="book-card">
               <div class="book-stage">
-                <div class="book-3d" style="animation-delay:${-(i * 0.9)}s;">
+                <div class="book-3d" style="animation-delay:${-(i * 1.1)}s;">
                   <div class="b-face b-front" style="background:linear-gradient(145deg,${b.color1},${b.color2});">
                     <div class="b-front-pub">ROYAL SISTERS</div>
                     <div class="b-front-title">${b.title}</div>
@@ -1923,12 +1905,12 @@
               </div>
               <span class="tier-tag" style="color:${t.color};">${t.label}</span>
               <div class="book-actions">
-                <button class="btn btn-ink btn-sm" type="button" onclick="window.openBookModal(${b.id}, true)">Open Book</button>
+                <button class="btn btn-primary btn-sm" type="button" onclick="window.openBookModal(${b.id}, true)">Open Book</button>
                 <button class="btn btn-outline btn-sm" type="button" onclick="window.openBookModal(${b.id}, false)">Details</button>
               </div>
             </article>`;
         }).join("") || '<p style="color:var(--muted);">No books matched your search.</p>';
-        observeVisibleBooks();
+        observeBooks();
       }
       document.getElementById("catalog-search").oninput = renderCatalog;
 
@@ -1945,7 +1927,7 @@
         if (!b) return;
         const t = getTier(b.score);
         document.getElementById("review-spotlight").innerHTML = `
-          ${tireRingHTML(b.score, 140)}
+          ${tireRingHTML(b.score, 138)}
           <div style="flex:1;min-width:210px;">
             <span class="tier-tag" style="color:${t.color};margin-bottom:4px;">${t.label}</span>
             <h3 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:4px;">${b.title}</h3>
@@ -2029,7 +2011,9 @@
       window.resetModalAngle = () => { modalOpen = false; leafTurned = false; rotX = -8; rotY = -22; syncModalBookClasses(); };
 
       document.getElementById("book-modal").addEventListener("click", window.closeBookModal);
-      document.addEventListener("keydown", e => { if (e.key === "Escape") { window.closeBookModal(); window.closeAdminModal(); window.closeAuthModal(); } });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") { window.closeBookModal(); window.closeAdminModal(); window.closeAuthModal(); }
+      });
 
       const stage = document.getElementById("modal-3d-stage");
       stage.addEventListener("pointerdown", e => { if (modalOpen) return; dragging = true; lastX = e.clientX; lastY = e.clientY; stage.setPointerCapture(e.pointerId); });
@@ -2041,7 +2025,7 @@
       });
       stage.addEventListener("pointerup", () => { dragging = false; });
 
-      /* ================= WEB3FORMS ================= */
+      /* ================= WEB3FORMS: PUBLISH, SERVICES & CONTACT ================= */
       async function sendWeb3Form(subject, payload) {
         try {
           await fetch("https://api.web3forms.com/submit", {
@@ -2167,7 +2151,7 @@
         document.getElementById("ct-status").textContent = "Message sent to Royal Sisters (royalsisterpr@gmail.com).";
       };
 
-      /* ================= AUTHOR DASHBOARD (PIE + BAR + AREA) ================= */
+      /* ================= EXECUTIVE AUTHOR DASHBOARD (PIE + BAR + AREA CHARTS) ================= */
       document.getElementById("ag-tab-setup").onclick = () => {
         document.getElementById("ag-tab-setup").classList.add("active");
         document.getElementById("ag-tab-login").classList.remove("active");
@@ -2193,7 +2177,7 @@
         const newAuthor = {
           id: "auth_" + Date.now(), name, email, pass, royalties: 0, campaigns: 1, score: 8.5,
           reviewNote: "Welcome to Royal Sisters. Your editorial review will be updated by our Admins.",
-          monthly: [10, 15, 22, 30, 38, 45], platforms: [40, 28, 18, 14], books: []
+          monthly: [10, 15, 22, 30, 38, 45], books: []
         };
         state.authors.push(newAuthor);
         activeAuthorId = newAuthor.id;
@@ -2227,7 +2211,6 @@
         const totalSales = books.reduce((sum, b) => sum + Number(b.sales || 0), 0);
         document.getElementById("aw-name").textContent = a.name;
         document.getElementById("aw-email").textContent = a.email;
-        document.getElementById("aw-avg-badge").textContent = `Avg. Rating: ${Number(a.score).toFixed(1)} / 10`;
         document.getElementById("aw-k-books").textContent = books.length;
         document.getElementById("aw-k-sales").textContent = totalSales.toLocaleString();
         document.getElementById("aw-k-royalty").innerHTML = "&#8377;" + Number(a.royalties || 0).toLocaleString();
@@ -2241,34 +2224,28 @@
             <p style="font-size:13.5px;line-height:1.6;">&ldquo;${a.reviewNote}&rdquo;</p>
           </div>`;
 
-        /* 1. SVG Donut / Pie Chart (Bronze, Burgundy, Espresso, Warm Taupe) */
-        const platVals = (a.platforms && a.platforms.length === 4) ? a.platforms : [42, 26, 18, 14];
-        const platNames = ["Amazon / Kindle", "Direct Store", "Flipkart", "PR Boxes"];
-        const platColors = ["#9A6332", "#7A2426", "#2C221E", "#C9A57B"];
-        const sumP = platVals.reduce((x, y) => x + y, 0) || 100;
-        const r = 40, circ = 2 * Math.PI * r;
-        let cum = 0;
-        const slices = platVals.map((val, idx) => {
-          const frac = val / sumP;
-          const dash = frac * circ;
-          const offset = -cum * circ;
-          cum += frac;
-          return `<circle cx="55" cy="55" r="${r}" fill="none" stroke="${platColors[idx]}" stroke-width="16" stroke-dasharray="${dash.toFixed(1)} ${(circ - dash).toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" />`;
-        }).join("");
+        /* 1. Pie / Donut Chart (Bronze, Burgundy, Slate) */
+        const slices = [
+          { label: "Amazon / KU", pct: 48, color: "#9A6332" },
+          { label: "Direct Store", pct: 32, color: "#7A2426" },
+          { label: "PR & Printables", pct: 20, color: "#475569" }
+        ];
+        let acc = 0;
+        const r = 36, circ = 2 * Math.PI * r;
         document.getElementById("aw-pie-chart").innerHTML = `
-          <svg width="110" height="110" viewBox="0 0 110 110" style="transform:rotate(-90deg);flex-shrink:0;">
-            ${slices}
-            <circle cx="55" cy="55" r="24" fill="var(--surface-solid)" />
+          <svg width="112" height="112" viewBox="0 0 100 100" style="transform:rotate(-90deg);">
+            ${slices.map(s => {
+              const dash = (s.pct / 100) * circ;
+              const seg = `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${s.color}" stroke-width="14" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-acc).toFixed(1)}"/>`;
+              acc += dash;
+              return seg;
+            }).join("")}
           </svg>
           <div class="pie-legend">
-            ${platNames.map((n, i) => `
-              <div class="pie-leg-item">
-                <span style="display:inline-flex;align-items:center;gap:6px;"><span class="pie-dot" style="background:${platColors[i]};"></span>${n}</span>
-                <strong>${Math.round((platVals[i] / sumP) * 100)}%</strong>
-              </div>`).join("")}
+            ${slices.map(s => `<div class="pie-leg-item"><span class="pie-dot" style="background:${s.color};"></span><span>${s.label} <strong>${s.pct}%</strong></span></div>`).join("")}
           </div>`;
 
-        /* 2. Horizontal Bar Chart */
+        /* 2. Sales Per Book Bar Chart */
         const maxSale = Math.max(1, ...books.map(b => Number(b.sales || 0)));
         document.getElementById("aw-bar-chart").innerHTML = books.length ? books.map(b => `
           <div class="bar-row">
@@ -2276,75 +2253,64 @@
             <div class="bar-track"><div class="bar-fill" style="width:${Math.round((b.sales / maxSale) * 100)}%;"></div></div>
           </div>`).join("") : '<p style="font-size:13px;color:var(--muted);">No books assigned yet.</p>';
 
-        /* 3. Smooth Area / Line Chart */
+        /* 3. 6-Month Area/Line Chart */
         const m = (a.monthly && a.monthly.length === 6) ? a.monthly : [10,20,30,40,50,60];
         const maxM = Math.max(1, ...m);
-        const coords = m.map((v, i) => ({ x: 18 + i * 50, y: 105 - (v / maxM) * 82 }));
-        const linePts = coords.map(c => `${c.x},${c.y}`).join(" ");
-        const areaPts = `18,105 ${linePts} ${coords[coords.length - 1].x},105`;
+        const coords = m.map((v, i) => [20 + i * 52, 108 - (v / maxM) * 82]);
+        const pts = coords.map(c => c.join(",")).join(" ");
+        const areaPts = `20,108 ${pts} 280,108`;
         const months = ["Jul","Aug","Sep","Oct","Nov","Dec"];
         document.getElementById("aw-line-chart").innerHTML = `
-          <svg viewBox="0 0 290 126" width="100%" style="overflow:visible;">
-            <defs>
-              <linearGradient id="bronzeArea" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#9A6332" stop-opacity="0.34"/>
-                <stop offset="100%" stop-color="#9A6332" stop-opacity="0.02"/>
-              </linearGradient>
-            </defs>
-            <polygon points="${areaPts}" fill="url(#bronzeArea)" />
-            <polyline fill="none" stroke="var(--bronze)" stroke-width="2.5" points="${linePts}" />
-            ${coords.map((c, i) => `<circle cx="${c.x}" cy="${c.y}" r="3.8" fill="var(--burgundy)" stroke="var(--bronze)" stroke-width="2"/><text x="${c.x}" y="122" text-anchor="middle" font-size="9" fill="var(--muted)">${months[i]}</text>`).join("")}
+          <svg viewBox="0 0 300 130" width="100%" style="overflow:visible;">
+            <polygon points="${areaPts}" fill="var(--bronze-soft)" />
+            <polyline fill="none" stroke="var(--bronze)" stroke-width="2.5" points="${pts}" />
+            ${coords.map(([x,y], i) => `<circle cx="${x}" cy="${y}" r="4" fill="var(--burgundy)"/><text x="${x}" y="126" text-anchor="middle" font-size="9" fill="var(--muted)">${months[i]}</text>`).join("")}
           </svg>`;
 
-        /* 4. Books & Revenue Table */
-        document.getElementById("aw-books-tbody").innerHTML = books.map(b => {
-          const share = totalSales ? Math.round((Number(b.sales) / totalSales) * 100) : 0;
-          return `
-            <tr>
-              <td><strong>${b.title}</strong></td>
-              <td><strong>${Number(b.sales).toLocaleString()}</strong></td>
-              <td><strong>${share}%</strong></td>
-              <td>${(b.channels || []).map(c => `<span class="chip">${c}</span>`).join("")}</td>
-              <td><span class="chip">${b.status}</span></td>
-            </tr>`;
-        }).join("") || '<tr><td colspan="5" style="color:var(--muted);">No published books recorded yet.</td></tr>';
+        document.getElementById("aw-books-tbody").innerHTML = books.map(b => `
+          <tr>
+            <td><strong>${b.title}</strong></td>
+            <td><strong>${Number(b.sales).toLocaleString()}</strong></td>
+            <td>${(b.channels || []).map(c => `<span class="chip">${c}</span>`).join("")}</td>
+            <td><span class="chip">${b.status}</span></td>
+          </tr>`).join("") || '<tr><td colspan="4" style="color:var(--muted);">No published books recorded yet.</td></tr>';
       }
 
-      /* ================= 4-TAB ADMIN PANEL ================= */
+      /* ================= OPTION 1: ZERO-PASSWORD GOOGLE-VERIFIED ADMIN PANEL ================= */
       window.closeAdminModal = () => document.getElementById("admin-modal").classList.add("hidden");
       document.getElementById("admin-modal").addEventListener("click", window.closeAdminModal);
 
       document.getElementById("admin-trigger").onclick = () => {
-        if (adminUnlocked) { window.switchPage(document.getElementById("page-admin").classList.contains("hidden") ? "admin" : "catalog"); return; }
-        document.getElementById("adm-login-box").classList.remove("hidden");
-        document.getElementById("adm-reset-box").classList.add("hidden");
+        if (isAuthorizedAdmin()) {
+          renderAdminTables();
+          window.switchPage(document.getElementById("page-admin").classList.contains("hidden") ? "admin" : "catalog");
+          return;
+        }
+        const sessEl = document.getElementById("adm-current-session");
+        sessEl.textContent = (currentUser && currentUser.isGoogle) ? `${currentUser.email} (Not Authorized)` : "Preview Mode (Not Signed In)";
         document.getElementById("adm-err").textContent = "";
         document.getElementById("admin-modal").classList.remove("hidden");
       };
-      document.getElementById("open-reset-btn").onclick = () => { document.getElementById("adm-login-box").classList.add("hidden"); document.getElementById("adm-reset-box").classList.remove("hidden"); };
-      document.getElementById("back-adm-login").onclick = () => { document.getElementById("adm-reset-box").classList.add("hidden"); document.getElementById("adm-login-box").classList.remove("hidden"); };
-      document.getElementById("admin-lock-btn").onclick = () => { adminUnlocked = false; window.switchPage("catalog"); showToast("Admin Panel locked"); };
 
-      document.getElementById("adm-login-form").onsubmit = (e) => {
-        e.preventDefault();
-        const u = document.getElementById("adm-u").value.trim().toUpperCase();
-        const p = document.getElementById("adm-p").value.trim();
-        if (u === ADMIN_USER && p === state.adminPass) {
-          adminUnlocked = true; e.target.reset(); window.closeAdminModal(); renderAdminTables(); window.switchPage("admin");
-        } else { document.getElementById("adm-err").textContent = "Invalid admin username or password."; }
+      document.getElementById("admin-lock-btn").onclick = () => {
+        window.switchPage("catalog");
+        showToast("Admin Panel closed");
       };
 
-      document.getElementById("adm-reset-form").onsubmit = (e) => {
-        e.preventDefault();
-        if (document.getElementById("rst-code").value.trim() !== RESET_CODE) {
-          document.getElementById("rst-err").textContent = "Invalid master reset code."; return;
+      window.adminGoogleSignIn = () => {
+        if (window._fbAdminGoogle) {
+          window._fbAdminGoogle();
+        } else {
+          document.getElementById("adm-err").textContent = "Firebase Google Sign-In is unavailable in this preview environment.";
         }
-        state.adminPass = document.getElementById("rst-pass").value.trim();
-        persistState(true); e.target.reset();
-        document.getElementById("adm-reset-box").classList.add("hidden");
-        document.getElementById("adm-login-box").classList.remove("hidden");
-        document.getElementById("adm-err").textContent = "Password reset. Sign in now.";
       };
+
+      window.copyAdminUid = () => {
+        const uid = (fbAuth && fbAuth.currentUser && fbAuth.currentUser.uid) || "";
+        if (uid) window.copyText(uid);
+        else showToast("No Google UID available");
+      };
+      window.copyFirebaseRules = () => window.copyText(FIREBASE_RULES_JSON);
 
       document.querySelectorAll("[data-atab]").forEach(btn => {
         btn.onclick = () => {
@@ -2365,7 +2331,7 @@
           handle: "@treasure.in.books", genre: "Royal Sisters Edition",
           sales: Number(document.getElementById("ab-sales").value) || 0,
           score: Number(document.getElementById("ab-score").value) || 9.0,
-          color1: "#2C1810", color2: "#9A6332", status: "Published",
+          color1: "#3E2723", color2: "#9A6332", status: "Published",
           channels: document.getElementById("ab-avail").value.split(",").map(s => s.trim()).filter(Boolean),
           blurb: "Published by Royal Sisters — Books Treasury.",
           review: "Official Royal Sisters curated release."
@@ -2404,6 +2370,11 @@
             <td><span class="chip">${o.status}</span></td>
             <td><button class="btn btn-outline btn-sm" type="button" onclick="window.cycleOrder('${o.id}')">Next Status</button></td>
           </tr>`).join("");
+
+        const u = fbAuth && fbAuth.currentUser;
+        document.getElementById("sec-admin-email").textContent = (u && u.email) ? u.email + " (Verified)" : "Not signed in";
+        document.getElementById("sec-admin-uid").textContent = (u && u.uid) ? u.uid : "—";
+        document.getElementById("sec-firebase-rules").textContent = FIREBASE_RULES_JSON;
       }
 
       function loadAdminAuthorEditor() {
@@ -2417,7 +2388,6 @@
         document.getElementById("aa-score").value = a.score || 9.0;
         document.getElementById("aa-note").value = a.reviewNote || "";
         document.getElementById("aa-monthly").value = (a.monthly || [10,20,30,40,50,60]).join(", ");
-        document.getElementById("aa-platforms").value = (a.platforms || [42,26,18,14]).join(", ");
         document.getElementById("aa-books-list").innerHTML = (a.books || []).map(b => `
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;">
             <strong>${b.title}</strong>
@@ -2461,8 +2431,6 @@
         a.reviewNote = document.getElementById("aa-note").value.trim();
         const m = document.getElementById("aa-monthly").value.split(",").map(n => Math.max(0, Number(n.trim()) || 0));
         if (m.length === 6) a.monthly = m;
-        const p = document.getElementById("aa-platforms").value.split(",").map(n => Math.max(0, Number(n.trim()) || 0));
-        if (p.length === 4) a.platforms = p;
         persistState();
       };
       window.cycleOrder = (id) => {
@@ -2471,39 +2439,14 @@
         if (o) { o.status = seq[(seq.indexOf(o.status) + 1) % seq.length]; persistState(true); }
       };
       window.saveAllAdmin = () => { window.saveAuthorProfileAdmin(); showToast("All Admin changes saved"); };
-      document.getElementById("adm-sec-form").onsubmit = (e) => {
-        e.preventDefault();
-        state.adminPass = document.getElementById("adm-new-pass").value.trim();
-        e.target.reset(); persistState();
-      };
 
-      /* ================= AUTH & FIREBASE SAFE LOAD ================= */
-      function enterPortal(name, photo, email, isGoogle) {
-        currentUser = { name, photo, email, isGoogle: !!isGoogle };
-        syncEntryAuthUI();
-        document.getElementById("user-name").textContent = name;
-        const box = document.getElementById("user-avatar-box");
-        box.innerHTML = photo ? `<img src="${photo}" class="avatar" alt="${name}"/>` : (name || "A").charAt(0).toUpperCase();
-        if (email) document.getElementById("as-email").value = email;
-        document.getElementById("login-view").classList.add("hidden");
-        document.getElementById("app-view").classList.remove("hidden");
-        renderCatalog(); renderReviewSpotlight(); renderAuthorDashboard(); renderAdminTables();
-      }
-
-      window.handleGlobalSignOut = () => {
-        currentUser = null; adminUnlocked = false;
-        if (window._fbSignOut) window._fbSignOut();
-        syncEntryAuthUI();
-        document.getElementById("app-view").classList.add("hidden");
-        document.getElementById("login-view").classList.remove("hidden");
-        showToast("Signed out");
-      };
-      document.getElementById("logout-btn").onclick = window.handleGlobalSignOut;
-
-      window.triggerGoogleSignIn = () => {
+      /* ================= FIREBASE v11 SAFE DYNAMIC LOAD ================= */
+      window.triggerGoogleLogin = () => {
         if (window._fbGoogle) window._fbGoogle();
-        else { window.openAuthModal(); document.getElementById("auth-error").textContent = "Google Sign-In unavailable in preview. Tap Enter Preview Mode."; }
+        else { window.openAuthModal(); document.getElementById("auth-error").textContent = "Google Sign-In unavailable in this preview. Tap Enter Preview Mode."; }
       };
+
+      syncEntryAuthUI();
 
       (async function initFirebase(){
         try {
@@ -2524,14 +2467,17 @@
           });
           const auth = getAuth(app);
           const provider = new GoogleAuthProvider();
-          fbDb = getDatabase(app); fbRef = ref; fbSet = set;
+          fbAuth = auth; fbDb = getDatabase(app); fbRef = ref; fbSet = set;
           window._fbSignOut = () => signOut(auth).catch(() => {});
 
-          get(ref(fbDb, "royalSistersPortalV9")).then(snap => {
-            if (snap.exists() && snap.val().books) { state = { ...state, ...snap.val() }; renderCatalog(); renderReviewSpotlight(); renderAuthorDashboard(); renderAdminTables(); }
+          get(ref(fbDb, FB_DB_PATH)).then(snap => {
+            if (snap.exists() && snap.val().books) {
+              state = { ...state, ...snap.val() };
+              renderCatalog(); renderReviewSpotlight(); renderAuthorDashboard(); renderAdminTables();
+            }
           }).catch(() => {});
 
-          /* NEVER auto-skip the Boutique Entry Screen on page load */
+          /* NEVER auto-hide #entry-view or auto-enter #app-view */
           onAuthStateChanged(auth, u => {
             if (u) {
               currentUser = { name: u.displayName || u.email, photo: u.photoURL || "", email: u.email || "", isGoogle: true };
@@ -2546,15 +2492,37 @@
             try {
               const res = await signInWithPopup(auth, provider);
               if (res && res.user) {
+                currentUser = { name: res.user.displayName || res.user.email, photo: res.user.photoURL || "", email: res.user.email || "", isGoogle: true };
+                syncEntryAuthUI();
                 window.closeAuthModal();
-                enterPortal(res.user.displayName || res.user.email, res.user.photoURL || "", res.user.email || "", true);
+                window.enterPortalAndGo("catalog");
               }
-            }
-            catch (err) {
+            } catch (err) {
               window.openAuthModal();
               document.getElementById("auth-error").textContent = err.code === "auth/unauthorized-domain"
                 ? "Add this domain in Firebase Auth → Authorized domains, or tap Enter Preview Mode."
                 : "Google Sign-In blocked or cancelled. Tap Enter Preview Mode.";
+            }
+          };
+
+          window._fbAdminGoogle = async () => {
+            document.getElementById("adm-err").textContent = "";
+            try {
+              const res = await signInWithPopup(auth, provider);
+              const u = res && res.user;
+              if (u && u.emailVerified && ADMIN_EMAILS.includes((u.email || "").toLowerCase())) {
+                currentUser = { name: u.displayName || u.email, photo: u.photoURL || "", email: u.email || "", isGoogle: true };
+                syncEntryAuthUI();
+                window.closeAdminModal();
+                window.enterPortalAndGo("admin");
+                showToast("Admin Verified: " + u.email);
+              } else {
+                document.getElementById("adm-err").textContent = "Unauthorized Google Account: " + ((u && u.email) || "Unknown");
+              }
+            } catch (err) {
+              document.getElementById("adm-err").textContent = err.code === "auth/unauthorized-domain"
+                ? "Add this domain in Firebase Auth → Authorized domains."
+                : "Google Sign-In cancelled or blocked.";
             }
           };
         } catch {}
