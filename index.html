@@ -13,39 +13,39 @@
        ========================================================================= */
     :root {
       --bg: #FAF7F2;
-      --bg-soft: #F3EDE4;
-      --surface: rgba(255, 255, 255, 0.86);
+      --bg-soft: #F2ECE2;
+      --surface: rgba(255, 255, 255, 0.88);
       --surface-solid: #FFFFFF;
       --ink: #171311;
-      --muted: #665C55;
+      --muted: #6A5F57;
       --bronze: #9A6332;
       --bronze-light: #C68E53;
       --bronze-soft: rgba(154, 99, 50, 0.12);
       --burgundy: #7A2426;
       --burgundy-soft: rgba(122, 36, 38, 0.12);
       --espresso: #171311;
-      --border: rgba(154, 99, 50, 0.2);
+      --border: rgba(154, 99, 50, 0.18);
       --shadow: 0 12px 34px rgba(23, 19, 17, 0.06);
       --radius: 16px;
-      --mb-w: 150px;
-      --mb-h: 218px;
+      --mb-w: 148px;
+      --mb-h: 214px;
       --mb-d: 26px;
     }
 
     [data-theme="dark"] {
-      --bg: #110F0E;
-      --bg-soft: #1B1715;
-      --surface: rgba(29, 25, 23, 0.88);
-      --surface-solid: #1D1917;
+      --bg: #110E0D;
+      --bg-soft: #1A1614;
+      --surface: rgba(26, 22, 20, 0.9);
+      --surface-solid: #1A1614;
       --ink: #F5EFE6;
-      --muted: #A99F94;
+      --muted: #A89D93;
       --bronze: #D49B63;
       --bronze-light: #E7BA87;
       --bronze-soft: rgba(212, 155, 99, 0.16);
       --burgundy: #D46A6A;
       --burgundy-soft: rgba(212, 106, 106, 0.16);
-      --espresso: #0D0B0A;
-      --border: rgba(212, 155, 99, 0.22);
+      --espresso: #0C0A09;
+      --border: rgba(212, 155, 99, 0.2);
       --shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
     }
 
@@ -58,6 +58,7 @@
       min-height: 100dvh;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom);
       transition: background 0.3s ease, color 0.3s ease;
     }
     body.modal-open { overflow: hidden; }
@@ -65,10 +66,15 @@
     .hidden { display: none !important; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
     a { color: inherit; text-decoration: none; }
+    svg.ico { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    svg.ico-sm { width: 14px; height: 14px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    svg.ico-lg { width: 18px; height: 18px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+
     input, select, textarea {
       width: 100%; padding: 11px 13px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--surface-solid);
       color: var(--ink); font: 400 14px 'Outfit', sans-serif;
+      min-height: 42px;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     input:focus, select:focus, textarea:focus {
@@ -153,10 +159,11 @@
       animation: barFill 2.35s cubic-bezier(0.4,0,0.2,1) 0.5s forwards;
     }
     .skip-btn {
-      position: absolute; bottom: 26px; right: 26px;
-      padding: 8px 18px; border-radius: 99px; border: 1px solid var(--border);
+      position: absolute; bottom: calc(24px + env(safe-area-inset-bottom)); right: 24px;
+      min-height: 40px; padding: 8px 18px; border-radius: 99px; border: 1px solid var(--border);
       background: var(--surface); color: var(--muted); font-size: 11px;
       letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .skip-btn:hover { border-color: var(--bronze); color: var(--ink); }
     @keyframes cornerIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 0.6; transform: scale(1); } }
@@ -175,10 +182,12 @@
       text-transform: uppercase; color: var(--bronze); margin-bottom: 6px;
     }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      transition: 0.2s; min-height: 42px; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+      min-height: 42px; white-space: nowrap;
     }
+    .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--ink); color: var(--bg); }
     .btn-primary:hover { background: var(--bronze); color: #FFFFFF; }
     .btn-bronze { background: var(--bronze); color: #FFFFFF; }
@@ -187,12 +196,17 @@
     .btn-outline:hover { border-color: var(--bronze); color: var(--bronze); }
     .btn-soft { background: var(--bg-soft); color: var(--ink); border: 1px solid transparent; }
     .btn-soft:hover { border-color: var(--border); }
-    .btn-sm { padding: 7px 12px; min-height: 34px; font-size: 12px; border-radius: 9px; }
+    .btn-sm { padding: 8px 13px; min-height: 40px; font-size: 12px; border-radius: 9px; }
     .btn-danger { color: var(--burgundy); border: 1px solid rgba(122,36,38,0.35); background: transparent; }
     .btn-danger:hover { background: var(--burgundy-soft); }
     .w-full { width: 100%; }
     .err-msg { margin-top: 10px; font-size: 12.5px; color: var(--burgundy); min-height: 18px; }
-    .chip { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 6px; background: var(--bg-soft); color: var(--ink); border: 1px solid var(--border); margin: 2px 4px 2px 0; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; padding: 4px 10px; border-radius: 6px;
+      background: var(--bg-soft); color: var(--ink); border: 1px solid var(--border);
+      margin: 2px 4px 2px 0;
+    }
 
     .channels-bar {
       width: 100%; background: var(--surface); backdrop-filter: blur(12px);
@@ -212,12 +226,13 @@
     .ch-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--bronze); }
     .ch-pill {
       flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 11px; border-radius: 99px; border: 1px solid var(--border);
+      padding: 6px 12px; min-height: 34px; border-radius: 99px; border: 1px solid var(--border);
       background: var(--surface-solid); font-size: 11.5px; font-weight: 500;
       white-space: nowrap; transition: border-color 0.2s, transform 0.15s;
     }
     .ch-pill:hover { border-color: var(--bronze); transform: translateY(-1px); }
-    .ch-pill svg { width: 13px; height: 13px; color: var(--bronze); flex-shrink: 0; }
+    .ch-pill .ch-ico { color: var(--bronze); }
+    .ch-pill .ch-ext { color: var(--muted); opacity: 0.7; }
 
     /* =========================================================================
        4. 100% GUARANTEED BOUTIQUE ENTRY SCREEN (#entry-view)
@@ -227,11 +242,11 @@
       position: sticky; top: 0; z-index: 50;
       background: #171311; color: #FAF7F2;
       border-bottom: 1px solid rgba(212, 155, 99, 0.22);
-      padding: 12px clamp(14px, 3.5vw, 32px);
+      padding: 10px clamp(14px, 3.5vw, 32px);
     }
     .entry-topbar-inner {
       max-width: 1180px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
     .entry-logo-box {
       border: 1px solid #D49B63; padding: 6px 14px; border-radius: 4px;
@@ -240,26 +255,27 @@
     .entry-logo-box strong { font-family: 'Playfair Display', serif; font-size: 13px; letter-spacing: 0.14em; color: #FAF7F2; }
     .entry-logo-box span { font-size: 8px; letter-spacing: 0.22em; color: #D49B63; margin-top: 2px; }
     .entry-nav { display: flex; align-items: center; gap: 18px; }
-    .entry-nav button { font-size: 12.5px; font-weight: 500; color: rgba(250,247,242,0.82); transition: color 0.2s; }
+    .entry-nav button { font-size: 12.5px; font-weight: 500; color: rgba(250,247,242,0.82); padding: 6px 2px; transition: color 0.2s; }
     .entry-nav button:hover { color: #D49B63; }
     .entry-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .entry-icon-btn {
-      width: 34px; height: 34px; border-radius: 8px;
+      width: 40px; height: 40px; border-radius: 10px;
       border: 1px solid rgba(212,155,99,0.3); color: #D49B63;
-      display: grid; place-items: center;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
     }
-    .entry-icon-btn:hover { background: rgba(212,155,99,0.12); }
+    .entry-icon-btn:hover { background: rgba(212,155,99,0.14); border-color: #D49B63; }
     .entry-user-pill {
       display: inline-flex; align-items: center; gap: 7px;
-      padding: 4px 10px 4px 4px; border-radius: 99px;
+      padding: 4px 11px 4px 5px; min-height: 36px; border-radius: 99px;
       border: 1px solid rgba(212,155,99,0.35); background: rgba(255,255,255,0.06);
       font-size: 12px; color: #FAF7F2;
     }
 
     .entry-hero {
-      position: relative; width: 100%; min-height: clamp(490px, 76dvh, 660px);
+      position: relative; width: 100%; min-height: clamp(480px, 74dvh, 650px);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 56px 20px; color: #FAF7F2; overflow: hidden;
+      text-align: center; padding: 52px 20px; color: #FAF7F2; overflow: hidden;
       background:
         radial-gradient(circle at 22% 24%, rgba(154, 99, 50, 0.34), transparent 52%),
         radial-gradient(circle at 80% 78%, rgba(122, 36, 38, 0.42), transparent 54%),
@@ -278,7 +294,7 @@
       color: #D49B63; margin-bottom: 14px;
     }
     .hero-title {
-      font-family: 'Playfair Display', serif; font-size: clamp(40px, 9vw, 76px);
+      font-family: 'Playfair Display', serif; font-size: clamp(38px, 9vw, 76px);
       font-weight: 700; letter-spacing: 0.06em; line-height: 1.02; color: #FAF7F2;
     }
     .hero-script {
@@ -291,16 +307,17 @@
     }
     .hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
     .hero-btn-primary {
-      background: #9A6332; color: #FFFFFF; padding: 13px 26px; border-radius: 8px;
+      background: #9A6332; color: #FFFFFF; padding: 13px 26px; min-height: 46px; border-radius: 9px;
       font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-      box-shadow: 0 10px 28px rgba(154,99,50,0.42); transition: 0.2s;
+      box-shadow: 0 10px 28px rgba(154,99,50,0.42);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s;
     }
     .hero-btn-primary:hover { background: #B87B44; transform: translateY(-1px); }
     .hero-btn-outline {
-      background: rgba(255,255,255,0.06); color: #FAF7F2; padding: 13px 24px; border-radius: 8px;
+      background: rgba(255,255,255,0.06); color: #FAF7F2; padding: 13px 24px; min-height: 46px; border-radius: 9px;
       border: 1px solid rgba(212,155,99,0.45); font-size: 12.5px; font-weight: 600;
-      letter-spacing: 0.1em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 9px;
-      transition: 0.2s;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px; transition: 0.2s;
     }
     .hero-btn-outline:hover { background: rgba(212,155,99,0.16); border-color: #D49B63; }
 
@@ -313,13 +330,11 @@
       border-top: 1px solid rgba(212,155,99,0.2);
     }
     .docgo-inner { max-width: 1180px; margin: 0 auto; }
-    .bento-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 38px;
-    }
+    .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 38px; }
     .bento-card {
       border-radius: 16px; padding: 26px 22px; min-height: 225px;
       display: flex; flex-direction: column; justify-content: space-between;
-      position: relative; overflow: hidden;
+      position: relative; overflow: hidden; min-width: 0;
     }
     .bento-ivory { background: #FAF7F2; color: #171311; }
     .bento-cream { background: #EFE6D8; color: #171311; }
@@ -336,8 +351,9 @@
     }
     .bento-social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .bento-soc-btn {
-      width: 40px; height: 40px; border-radius: 10px; background: #FFFFFF; color: #171311;
-      border: 1px solid rgba(23,19,17,0.12); display: grid; place-items: center; transition: 0.2s;
+      width: 42px; height: 42px; border-radius: 10px; background: #FFFFFF; color: #171311;
+      border: 1px solid rgba(23,19,17,0.12);
+      display: inline-flex; align-items: center; justify-content: center; transition: 0.2s;
     }
     .bento-soc-btn:hover { background: #9A6332; color: #FFFFFF; border-color: #9A6332; }
     .map-overlay-box {
@@ -400,7 +416,7 @@
     }
     .brand-mini { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .brand-crest {
-      width: 38px; height: 38px; border-radius: 10px;
+      width: 40px; height: 40px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--surface-solid);
       display: grid; place-items: center; font-family: 'Cormorant Garamond', serif;
       font-size: 18px; font-weight: 700; color: var(--bronze);
@@ -410,27 +426,30 @@
 
     .user-area { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; }
     .icon-btn {
-      width: 36px; height: 36px; border-radius: 10px;
+      width: 40px; height: 40px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--surface-solid);
-      color: var(--muted); display: grid; place-items: center; flex-shrink: 0; transition: 0.2s;
+      color: var(--muted); display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: 0.2s;
     }
     .icon-btn:hover, .icon-btn.on {
       border-color: var(--bronze); color: var(--bronze); background: var(--bronze-soft);
     }
     .profile-pill {
       display: flex; align-items: center; gap: 7px;
-      padding: 3px 10px 3px 3px; border-radius: 99px;
+      padding: 4px 10px 4px 4px; min-height: 40px; border-radius: 99px;
       border: 1px solid var(--border); background: var(--surface-solid);
     }
     .avatar {
-      width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
+      width: 30px; height: 30px; border-radius: 50%; object-fit: cover;
       background: var(--bronze); color: #FFFFFF; font-size: 12px; font-weight: 700;
       display: grid; place-items: center; flex-shrink: 0;
     }
     .user-name { font-size: 12px; font-weight: 600; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .out-btn {
-      padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-solid); font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap;
+      min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-solid); font-size: 12px; font-weight: 600; color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+      transition: 0.2s;
     }
     .out-btn:hover { border-color: var(--burgundy); color: var(--burgundy); }
 
@@ -442,7 +461,7 @@
     }
     .nav-seg::-webkit-scrollbar { display: none; }
     .nav-tab {
-      flex: 0 0 auto; padding: 8px 14px; border-radius: 9px;
+      flex: 0 0 auto; padding: 9px 14px; min-height: 38px; border-radius: 9px;
       font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; transition: 0.2s;
     }
     .nav-tab.active { background: var(--surface-solid); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
@@ -450,7 +469,9 @@
     .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 24px clamp(14px, 3.5vw, 28px) 48px; min-width: 0; }
     .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
     .sec-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(25px, 4.5vw, 36px); font-weight: 600; line-height: 1.15; }
-    .search-box { width: 100%; max-width: 300px; }
+    .search-wrap { position: relative; width: 100%; max-width: 300px; }
+    .search-wrap .search-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .search-wrap input { padding-left: 36px; }
     .back-bar { margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .card {
       background: var(--surface); backdrop-filter: blur(14px);
@@ -510,16 +531,8 @@
       transform: rotateY(90deg) translateZ(10px);
       background: repeating-linear-gradient(90deg, #F5EFE6 0 2px, #DDD3C4 2px 3px);
     }
-    .b-top {
-      width: 120px; height: 20px; left: 2px; top: 0;
-      transform: rotateX(90deg) translateZ(10px);
-      background: #EFE7DA;
-    }
-    .b-bottom {
-      width: 120px; height: 20px; left: 2px; bottom: 0;
-      transform: rotateX(-90deg) translateZ(10px);
-      background: #DFD5C5;
-    }
+    .b-top { width: 120px; height: 20px; left: 2px; top: 0; transform: rotateX(90deg) translateZ(10px); background: #EFE7DA; }
+    .b-bottom { width: 120px; height: 20px; left: 2px; bottom: 0; transform: rotateX(-90deg) translateZ(10px); background: #DFD5C5; }
 
     .book-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
     .book-info { min-width: 0; }
@@ -542,7 +555,7 @@
     .review-shell { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: stretch; }
     .review-list { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
     .rev-item {
-      text-align: left; padding: 10px 12px; border-radius: 11px;
+      text-align: left; padding: 10px 12px; min-height: 44px; border-radius: 11px;
       border: 1px solid var(--border); background: var(--surface-solid);
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
@@ -567,7 +580,10 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
     }
-    .srv-icon { width: 40px; height: 40px; border-radius: 11px; background: var(--bronze-soft); color: var(--bronze); display: grid; place-items: center; }
+    .srv-icon {
+      width: 42px; height: 42px; border-radius: 11px; background: var(--bronze-soft);
+      color: var(--bronze); display: inline-flex; align-items: center; justify-content: center;
+    }
     .srv-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; }
     .srv-card p { font-size: 13px; color: var(--muted); flex: 1; }
 
@@ -576,8 +592,9 @@
     .field label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
     .radio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .radio-card {
-      padding: 10px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-solid); text-align: center; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      padding: 11px 10px; min-height: 42px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-solid); text-align: center; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
     .radio-card input { display: none; }
     .radio-card.selected { border-color: var(--bronze); background: var(--bronze-soft); color: var(--bronze); }
@@ -623,7 +640,7 @@
     }
     .viewer-sticky-bar {
       position: relative; z-index: 9999; transform: translateZ(300px); pointer-events: auto;
-      padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface-solid);
+      padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface-solid);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .viewer-body { overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; flex: 1; }
@@ -632,7 +649,7 @@
       display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 14px;
     }
     .modal-3d-stage {
-      width: 100%; height: 270px; display: grid; place-items: center;
+      width: 100%; height: 266px; display: grid; place-items: center;
       perspective: 1100px; touch-action: none; position: relative; z-index: 1;
     }
     .m-book-pivot {
@@ -702,7 +719,7 @@
     }
     .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     .a-tab {
-      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      padding: 8px 14px; min-height: 40px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--surface-solid); font-size: 12.5px; font-weight: 600; color: var(--muted);
     }
     .a-tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
@@ -712,7 +729,8 @@
       box-shadow: 0 24px 60px rgba(0,0,0,0.38);
     }
     .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+      position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%;
+      transform: translateX(-50%) translateY(90px);
       z-index: 6500; background: #171311; color: #FAF7F2; padding: 10px 18px;
       border-radius: 99px; font-size: 12.5px; font-weight: 600;
       border: 1px solid rgba(212,155,99,0.35);
@@ -730,12 +748,13 @@
       .entry-nav { display: none; }
     }
     @media (max-width: 560px) {
-      :root { --mb-w: 118px; --mb-h: 172px; --mb-d: 22px; }
-      .user-name { display: none; }
+      :root { --mb-w: 112px; --mb-h: 164px; --mb-d: 22px; }
+      .user-name, .out-label { display: none; }
+      .out-btn { width: 40px; padding: 0; }
       .form-2col, .radio-grid { grid-template-columns: 1fr; }
       .books-grid { grid-template-columns: 1fr; }
       .dir-grid { grid-template-columns: 1fr; }
-      .modal-3d-stage { height: 220px; }
+      .modal-3d-stage { height: 215px; }
     }
   </style>
 </head>
@@ -762,7 +781,10 @@
       <div class="i-tagline">AESTHETIC PRINTABLES | DESIGNED STICKERS | CURATED GIFT HAMPERS</div>
       <div class="i-bar"><span></span></div>
     </div>
-    <button class="skip-btn" id="skip-intro" type="button">Skip</button>
+    <button class="skip-btn" id="skip-intro" type="button">
+      <span>Skip</span>
+      <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
   </section>
   <script>
     (function(){
@@ -802,7 +824,10 @@
         <div class="entry-actions">
           <button class="entry-icon-btn" data-theme-toggle type="button" title="Toggle Theme" aria-label="Toggle Theme"></button>
           <div id="entry-auth-slot"></div>
-          <button class="btn btn-sm" style="background:#FAF7F2;color:#171311;font-weight:700;" type="button" onclick="window.enterPortalAndGo('catalog')">ENTER PORTAL</button>
+          <button class="btn btn-sm" style="background:#FAF7F2;color:#171311;font-weight:700;" type="button" onclick="window.enterPortalAndGo('catalog')">
+            <span>Enter Portal</span>
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </button>
         </div>
       </div>
     </header>
@@ -814,7 +839,10 @@
         <div class="hero-script">Books Treasury</div>
         <p class="hero-tagline">AESTHETIC PRINTABLES &middot; DESIGNED STICKERS &middot; CURATED GIFT HAMPERS</p>
         <div class="hero-cta-row">
-          <button class="hero-btn-primary" type="button" onclick="window.enterPortalAndGo('catalog')">ENTER BOOKS TREASURY</button>
+          <button class="hero-btn-primary" type="button" onclick="window.enterPortalAndGo('catalog')">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>ENTER BOOKS TREASURY</span>
+          </button>
           <button id="hero-google-btn" class="hero-btn-outline" type="button" onclick="window.handleHeroGoogleBtn()">
             <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.01 24.01 0 0 0 0 21.56l7.98-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
             <span id="hero-google-label">SIGN IN WITH GOOGLE</span>
@@ -851,7 +879,7 @@
           </div>
           <!-- Dedicated 4-panel Author Dashboard Quick-Access Icon -->
           <button id="dash-icon-trigger" class="icon-btn" type="button" title="Author Dashboard" aria-label="Author Dashboard" onclick="window.switchPage('dashboard')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="7" height="9" rx="1.5"/>
               <rect x="14" y="3" width="7" height="5" rx="1.5"/>
               <rect x="14" y="12" width="7" height="9" rx="1.5"/>
@@ -860,11 +888,16 @@
           </button>
           <!-- Zero-Password Google-Verified Admin Shield Icon -->
           <button id="admin-trigger" class="icon-btn" type="button" title="Admin Panel" aria-label="Admin Panel">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
             </svg>
           </button>
-          <button id="logout-btn" class="out-btn" type="button">Sign out</button>
+          <button id="logout-btn" class="out-btn" type="button" title="Sign Out" aria-label="Sign Out">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span class="out-label">Sign out</span>
+          </button>
         </div>
       </header>
 
@@ -874,8 +907,8 @@
           <button class="nav-tab" data-page="publish" type="button">Publish Your Book</button>
           <button class="nav-tab" data-page="dashboard" type="button">Author Dashboard</button>
           <button class="nav-tab" data-page="services" type="button">Services</button>
-          <button class="nav-tab" data-page="about" type="button">About Us</button>
           <button class="nav-tab" data-page="contact" type="button">Contact Us</button>
+          <button class="nav-tab" data-page="about" type="button">About Us</button>
         </div>
       </nav>
     </div>
@@ -887,7 +920,8 @@
           <p class="eyebrow">Royal Sisters Catalog</p>
           <h2>Some Published Books By Us</h2>
         </div>
-        <div class="search-box">
+        <div class="search-wrap">
+          <svg class="ico-sm search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input id="catalog-search" type="search" placeholder="Search by title or author..." />
         </div>
       </div>
@@ -920,7 +954,10 @@
     <!-- PAGE 2: PUBLISH YOUR BOOK (WEB3FORMS) -->
     <main id="page-publish" class="container hidden">
       <div class="back-bar">
-        <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">&larr; Back to Catalog</button>
+        <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Back to Catalog</span>
+        </button>
         <span class="eyebrow" style="margin:0;">Publishing Submission Desk</span>
       </div>
       <div class="card">
@@ -968,8 +1005,14 @@
           <h3 id="pub-order-id" style="font-family:'Playfair Display',serif;font-size:24px;"></h3>
           <pre id="pub-receipt-text" class="receipt-pre"></pre>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
-            <button id="pub-copy-btn" class="btn btn-primary btn-sm" type="button">Copy All Credentials</button>
-            <a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" class="btn btn-outline btn-sm">DM @treasure.in.books</a>
+            <button id="pub-copy-btn" class="btn btn-primary btn-sm" type="button">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy All Credentials</span>
+            </button>
+            <a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+              <span>DM @treasure.in.books</span>
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -978,7 +1021,10 @@
     <!-- PAGE 3: EXECUTIVE AUTHOR DASHBOARD -->
     <main id="page-dashboard" class="container hidden">
       <div class="back-bar">
-        <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">&larr; Back to Catalog</button>
+        <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Back to Catalog</span>
+        </button>
         <button id="dash-signout-author" class="btn btn-outline btn-sm hidden" type="button">Switch Author Profile</button>
       </div>
 
@@ -1068,8 +1114,14 @@
     <!-- PAGE 4: SERVICES HUB + 5 DEDICATED FORMS + CONTENT PULL-UP DIRECT CONTACT -->
     <main id="page-services" class="container hidden">
       <div class="back-bar">
-        <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">&larr; Back to Catalog</button>
-        <button id="srv-back-hub" class="btn btn-soft btn-sm hidden" type="button" onclick="window.openServiceHub()">&larr; All Services</button>
+        <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Back to Catalog</span>
+        </button>
+        <button id="srv-back-hub" class="btn btn-soft btn-sm hidden" type="button" onclick="window.openServiceHub()">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>All Services</span>
+        </button>
       </div>
 
       <div id="services-hub">
@@ -1081,37 +1133,37 @@
         </div>
         <div class="services-grid">
           <div class="srv-card">
-            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
+            <div class="srv-icon"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
             <h3>Printing &amp; Printables</h3>
             <p>Paperback and hardcover book printing, aesthetic printables, designed stickers, bookmarks, and curated gift hampers.</p>
             <button class="btn btn-outline btn-sm w-full" type="button" onclick="window.openServiceForm('printing')">Request Service</button>
           </div>
           <div class="srv-card">
-            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+            <div class="srv-icon"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
             <h3>Cover Design &amp; Editing</h3>
             <p>Bespoke book cover art, developmental editing, copyediting, proofreading, and clean interior typesetting.</p>
             <button class="btn btn-outline btn-sm w-full" type="button" onclick="window.openServiceForm('editing')">Request Service</button>
           </div>
           <div class="srv-card">
-            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="srv-icon"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
             <h3>Publishing &amp; Distribution</h3>
             <p>Complete publishing setup, ISBN guidance, and distribution across Kindle Unlimited, Amazon, Flipkart, and direct stores.</p>
             <button class="btn btn-outline btn-sm w-full" type="button" onclick="window.switchPage('publish')">Request Service</button>
           </div>
           <div class="srv-card">
-            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+            <div class="srv-icon"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
             <h3>Marketing &amp; PR/Swag Boxes</h3>
             <p>Paperback and eBook tours, curated PR boxes, custom swag boxes, book promotions, and verified reader reviews.</p>
             <button class="btn btn-outline btn-sm w-full" type="button" onclick="window.openServiceForm('marketing')">Request Service</button>
           </div>
           <div class="srv-card">
-            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="srv-icon"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             <h3>ARC &amp; Street Team</h3>
             <p>Advance Reader Copy distribution, dedicated street team coordination, launch countdowns, and community buzz.</p>
             <button class="btn btn-outline btn-sm w-full" type="button" onclick="window.openServiceForm('arc')">Request Service</button>
           </div>
           <div class="srv-card">
-            <div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <div class="srv-icon"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
             <h3>Content Pull-Up</h3>
             <p>Aesthetic reels, tropes reveals, blurb teasers, quote templates, and coordinated social media pull-ups.</p>
             <button class="btn btn-primary btn-sm w-full" type="button" onclick="window.openContentDirect()">Direct Contact</button>
@@ -1140,8 +1192,14 @@
           <h3 id="sf-ref-id" style="font-family:'Playfair Display',serif;font-size:22px;"></h3>
           <pre id="sf-receipt-text" class="receipt-pre"></pre>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
-            <button id="sf-copy-btn" class="btn btn-primary btn-sm" type="button">Copy Credentials</button>
-            <a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" class="btn btn-outline btn-sm">DM @treasure.in.books</a>
+            <button id="sf-copy-btn" class="btn btn-primary btn-sm" type="button">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Credentials</span>
+            </button>
+            <a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+              <span>DM @treasure.in.books</span>
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -1153,39 +1211,43 @@
         <div class="form-2col">
           <div class="buy-box">
             <p class="eyebrow">Official PR Email</p>
-            <h3 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px;">royalsisterpr@gmail.com</h3>
+            <h3 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:10px;">royalsisterpr@gmail.com</h3>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="mailto:royalsisterpr@gmail.com?subject=Content%20Pull-Up%20Inquiry" class="btn btn-primary btn-sm">Send Email</a>
-              <button class="btn btn-outline btn-sm" type="button" onclick="window.copyText('royalsisterpr@gmail.com')">Copy Email</button>
+              <a href="mailto:royalsisterpr@gmail.com?subject=Content%20Pull-Up%20Inquiry" class="btn btn-primary btn-sm">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>Send Email</span>
+              </a>
+              <button class="btn btn-outline btn-sm" type="button" onclick="window.copyText('royalsisterpr@gmail.com')">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy Email</span>
+              </button>
             </div>
           </div>
           <div class="buy-box">
             <p class="eyebrow">Instagram Direct</p>
-            <h3 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px;">@treasure.in.books</h3>
+            <h3 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:10px;">@treasure.in.books</h3>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" class="btn btn-primary btn-sm">DM on Instagram</a>
-              <a href="https://www.instagram.com/treasureinbookprinting?fqnt=MWE5eDJyODVmb3Bz" target="_blank" rel="noopener" class="btn btn-outline btn-sm">@treasureinbookprinting</a>
+              <a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                <span>DM on Instagram</span>
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+              <a href="https://www.instagram.com/treasureinbookprinting?fqnt=MWE5eDJyODVmb3Bz" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+                <span>@treasureinbookprinting</span>
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
             </div>
           </div>
         </div>
       </div>
     </main>
 
-    <!-- PAGE 5: ABOUT US -->
-    <main id="page-about" class="hidden">
-      <div class="container" style="padding-bottom:10px;">
-        <div class="back-bar" style="margin-bottom:0;">
-          <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">&larr; Back to Catalog</button>
-          <span class="eyebrow" style="margin:0;">Royal Sisters Publishing House</span>
-        </div>
-      </div>
-      <div id="portal-about-slot"></div>
-    </main>
-
-    <!-- PAGE 6: CONTACT US -->
+    <!-- PAGE 5: CONTACT US -->
     <main id="page-contact" class="container hidden">
       <div class="back-bar">
-        <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">&larr; Back to Catalog</button>
+        <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Back to Catalog</span>
+        </button>
       </div>
       <div class="card">
         <p class="eyebrow">Get In Touch</p>
@@ -1196,12 +1258,18 @@
           <div class="buy-box">
             <p class="eyebrow">Email Desk</p>
             <p style="font-weight:600;margin-bottom:10px;">royalsisterpr@gmail.com</p>
-            <a href="mailto:royalsisterpr@gmail.com" class="btn btn-outline btn-sm">Open Mail App</a>
+            <a href="mailto:royalsisterpr@gmail.com" class="btn btn-outline btn-sm">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>Open Mail App</span>
+            </a>
           </div>
           <div class="buy-box">
             <p class="eyebrow">Official Instagram</p>
             <p style="font-weight:600;margin-bottom:10px;">@treasure.in.books</p>
-            <a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Message on Instagram</a>
+            <a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+              <span>Message on Instagram</span>
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
           </div>
         </div>
 
@@ -1217,6 +1285,20 @@
       </div>
     </main>
 
+    <!-- PAGE 6: ABOUT US -->
+    <main id="page-about" class="hidden">
+      <div class="container" style="padding-bottom:10px;">
+        <div class="back-bar" style="margin-bottom:0;">
+          <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span>Back to Catalog</span>
+          </button>
+          <span class="eyebrow" style="margin:0;">Royal Sisters Publishing House</span>
+        </div>
+      </div>
+      <div id="portal-about-slot"></div>
+    </main>
+
     <!-- PAGE 7: 4-TAB ZERO-PASSWORD GOOGLE-VERIFIED ADMIN PANEL -->
     <main id="page-admin" class="container hidden">
       <div class="admin-bar">
@@ -1226,7 +1308,10 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-sm" style="background:#D49B63;color:#110F0E;" type="button" onclick="window.saveAllAdmin()">Save All Changes</button>
-          <button class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#FFFFFF;" type="button" onclick="window.switchPage('catalog')">&larr; Back</button>
+          <button class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#FFFFFF;" type="button" onclick="window.switchPage('catalog')">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span>Back</span>
+          </button>
           <button class="btn btn-sm" style="background:rgba(212,106,106,0.2);color:#FCA5A5;" id="admin-lock-btn" type="button">Close Admin</button>
         </div>
       </div>
@@ -1247,7 +1332,7 @@
           <input id="ab-sales" type="number" min="0" value="100" placeholder="Sales" required />
           <input id="ab-score" type="number" min="0" max="10" step="0.1" value="9.2" placeholder="Score (0-10)" required />
           <input id="ab-avail" placeholder="Kindle Unlimited, Amazon, Direct" required />
-          <button class="btn btn-primary" type="submit">+ Add Book &amp; Save</button>
+          <button class="btn btn-primary" type="submit">Add Book &amp; Save</button>
         </form>
         <div class="table-wrap">
           <table>
@@ -1285,7 +1370,7 @@
           <form id="aa-add-book" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
             <input id="aab-title" placeholder="New book title for this author" style="flex:1;min-width:160px;" required />
             <input id="aab-sales" type="number" min="0" value="0" style="width:90px;" />
-            <button class="btn btn-outline btn-sm" type="submit">+ Add Book</button>
+            <button class="btn btn-outline btn-sm" type="submit">Add Book</button>
           </form>
         </div>
         <button class="btn btn-primary" type="button" onclick="window.saveAuthorProfileAdmin()">Save Author Profile Data</button>
@@ -1313,7 +1398,10 @@
             <p class="eyebrow">Verified Admin Session</p>
             <p id="sec-admin-email" style="font-weight:600;font-size:14px;margin-bottom:6px;">Not verified</p>
             <p style="font-size:12px;color:var(--muted);word-break:break-all;margin-bottom:10px;">Google UID: <strong id="sec-admin-uid">&mdash;</strong></p>
-            <button class="btn btn-outline btn-sm" type="button" onclick="window.copyAdminUid()">Copy Google UID</button>
+            <button class="btn btn-outline btn-sm" type="button" onclick="window.copyAdminUid()">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Google UID</span>
+            </button>
           </div>
           <div class="buy-box">
             <p class="eyebrow">Authorized Admin Emails</p>
@@ -1327,7 +1415,10 @@
         <div class="receipt-box">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <p class="eyebrow" style="margin:0;">Firebase Realtime Database Security Rules (royalSistersPortalV6)</p>
-            <button class="btn btn-primary btn-sm" type="button" onclick="window.copyFirebaseRules()">Copy Rules JSON</button>
+            <button class="btn btn-primary btn-sm" type="button" onclick="window.copyFirebaseRules()">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Rules JSON</span>
+            </button>
           </div>
           <pre id="sec-firebase-rules" class="receipt-pre" style="font-size:12px;"></pre>
         </div>
@@ -1343,9 +1434,14 @@
   <div id="book-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="book-modal" onclick="event.stopPropagation()">
       <div class="viewer-sticky-bar">
-        <button class="btn btn-outline btn-sm" type="button" onclick="window.closeBookModal()">&larr; Back</button>
+        <button class="btn btn-outline btn-sm" type="button" onclick="window.closeBookModal()">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Back</span>
+        </button>
         <strong id="bm-bar-title" style="font-family:'Playfair Display',serif;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></strong>
-        <button class="icon-btn" type="button" onclick="window.closeBookModal()" aria-label="Close">&times;</button>
+        <button class="icon-btn" type="button" onclick="window.closeBookModal()" aria-label="Close">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div class="viewer-body">
         <div class="viewer-left">
@@ -1445,7 +1541,10 @@
 
   <div id="admin-modal" class="modal-overlay hidden">
     <div class="small-modal" onclick="event.stopPropagation()">
-      <p class="eyebrow">Google-Verified Control</p>
+      <div style="display:flex;align-items:center;gap:8px;color:var(--bronze);margin-bottom:6px;">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <p class="eyebrow" style="margin:0;">Google-Verified Control</p>
+      </div>
       <h3 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px;">Admin Access Restricted</h3>
       <p style="font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.55;">
         Admin Panel access requires verified Firebase Google Sign-In with an authorized Royal Sisters Admin email.
@@ -1468,10 +1567,24 @@
 
   <script>
     (function(){
+      /* ================= UNIFIED 1.6px MONOCHROME SVG ICON SET ================= */
+      const ICO = {
+        ext: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>',
+        arrowRight: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+        globe: '<svg class="ico-sm ch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+        ig: '<svg class="ico-sm ch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
+        crown: '<svg class="ico-sm ch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>',
+        mail: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
+        sun: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+        moon: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+        bookOpen: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+        sliders: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>'
+      };
+
       /* ================= CONSTANTS & ZERO-PASSWORD ADMIN CONFIG ================= */
       const WEB3_KEY = "faf7f435-2bbe-4bee-9ac4-290c28072d62";
       const ADMIN_EMAILS = ["c7849521@gmail.com", "royalsisterpr@gmail.com"];
-      const STORE_KEY = "rs_treasury_brand_v10";
+      const STORE_KEY = "rs_treasury_brand_v11";
       const FB_DB_PATH = "royalSistersPortalV6";
 
       const FIREBASE_RULES_JSON = JSON.stringify({
@@ -1541,14 +1654,11 @@
       }
 
       /* ================= THEME & SHARED SHELLS ================= */
-      const sunSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-      const moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-
       function applyTheme(theme) {
         document.documentElement.setAttribute("data-theme", theme);
         try { localStorage.setItem("rs_theme", theme); } catch {}
         document.querySelectorAll("[data-theme-toggle]").forEach(btn => {
-          btn.innerHTML = theme === "dark" ? sunSvg : moonSvg;
+          btn.innerHTML = theme === "dark" ? ICO.sun : ICO.moon;
         });
       }
       applyTheme((function(){ try { return localStorage.getItem("rs_theme") || "light"; } catch { return "light"; } })());
@@ -1556,20 +1666,15 @@
         btn.onclick = () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
 
-      const globeIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
-      const igIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>';
-      const crownIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>';
-      const mailIco = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>';
-
       const channelsHTML = `
         <div class="channels-bar">
           <div class="channels-inner">
             <span class="ch-label"><span class="ch-dot"></span>Official Channels</span>
-            <a class="ch-pill" href="https://lswissmethios.com" target="_blank" rel="noopener">${globeIco}<span>lswissmethios.com &#8599;</span></a>
-            <a class="ch-pill" href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener">${igIco}<span>@treasure.in.books &#8599;</span></a>
-            <a class="ch-pill" href="https://www.instagram.com/treasureinbookprinting?fqnt=MWE5eDJyODVmb3Bz" target="_blank" rel="noopener">${igIco}<span>@treasureinbookprinting &#8599;</span></a>
-            <a class="ch-pill" href="https://www.instagram.com/jannat__0007?jplx=NnhlNGNmcm9qeWg0" target="_blank" rel="noopener">${crownIco}<span>Founder &middot; @jannat__0007 &#8599;</span></a>
-            <a class="ch-pill" href="https://www.instagram.com/author_iba?hvrq=NnZ0bWMzd2RoZmx6" target="_blank" rel="noopener">${crownIco}<span>Co-Founder &middot; @author_iba &#8599;</span></a>
+            <a class="ch-pill" href="https://lswissmethios.com" target="_blank" rel="noopener">${ICO.globe}<span>lswissmethios.com</span><span class="ch-ext">${ICO.ext}</span></a>
+            <a class="ch-pill" href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener">${ICO.ig}<span>@treasure.in.books</span><span class="ch-ext">${ICO.ext}</span></a>
+            <a class="ch-pill" href="https://www.instagram.com/treasureinbookprinting?fqnt=MWE5eDJyODVmb3Bz" target="_blank" rel="noopener">${ICO.ig}<span>@treasureinbookprinting</span><span class="ch-ext">${ICO.ext}</span></a>
+            <a class="ch-pill" href="https://www.instagram.com/jannat__0007?jplx=NnhlNGNmcm9qeWg0" target="_blank" rel="noopener">${ICO.crown}<span>Founder &middot; @jannat__0007</span><span class="ch-ext">${ICO.ext}</span></a>
+            <a class="ch-pill" href="https://www.instagram.com/author_iba?hvrq=NnZ0bWMzd2RoZmx6" target="_blank" rel="noopener">${ICO.crown}<span>Co-Founder &middot; @author_iba</span><span class="ch-ext">${ICO.ext}</span></a>
           </div>
         </div>`;
       document.getElementById("entry-channels-slot").innerHTML = channelsHTML;
@@ -1587,7 +1692,9 @@
                   <p style="font-size:12px;color:#5C524A;margin-top:2px;">Instagram: @treasure.in.books</p>
                 </div>
                 <div style="margin-top:16px;">
-                  <button class="btn btn-sm" style="background:#171311;color:#FAF7F2;" type="button" onclick="window.enterPortalAndGo('contact')">CONTACT US</button>
+                  <button class="btn btn-sm" style="background:#171311;color:#FAF7F2;" type="button" onclick="window.enterPortalAndGo('contact')">
+                    <span>CONTACT US</span>${ICO.arrowRight}
+                  </button>
                 </div>
               </div>
 
@@ -1597,23 +1704,25 @@
                   <p style="font-size:12.5px;color:#5C524A;">Follow our official publishing house, printing studio, and founders.</p>
                 </div>
                 <div class="bento-social-row">
-                  <a class="bento-soc-btn" href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" title="@treasure.in.books">${igIco}</a>
-                  <a class="bento-soc-btn" href="https://www.instagram.com/treasureinbookprinting?fqnt=MWE5eDJyODVmb3Bz" target="_blank" rel="noopener" title="@treasureinbookprinting">${igIco}</a>
-                  <a class="bento-soc-btn" href="https://lswissmethios.com" target="_blank" rel="noopener" title="lswissmethios.com">${globeIco}</a>
-                  <a class="bento-soc-btn" href="mailto:royalsisterpr@gmail.com" title="royalsisterpr@gmail.com">${mailIco}</a>
+                  <a class="bento-soc-btn" href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" title="@treasure.in.books">${ICO.ig}</a>
+                  <a class="bento-soc-btn" href="https://www.instagram.com/treasureinbookprinting?fqnt=MWE5eDJyODVmb3Bz" target="_blank" rel="noopener" title="@treasureinbookprinting">${ICO.ig}</a>
+                  <a class="bento-soc-btn" href="https://lswissmethios.com" target="_blank" rel="noopener" title="lswissmethios.com">${ICO.globe}</a>
+                  <a class="bento-soc-btn" href="mailto:royalsisterpr@gmail.com" title="royalsisterpr@gmail.com">${ICO.mail}</a>
                 </div>
               </div>
 
               <div class="bento-card bento-map">
                 <div style="display:flex;justify-content:flex-end;">
-                  <span style="width:32px;height:32px;border-radius:50%;background:#9A6332;color:#FFFFFF;display:grid;place-items:center;font-weight:700;font-size:12px;">RS</span>
+                  <span style="width:34px;height:34px;border-radius:50%;background:#9A6332;color:#FFFFFF;display:grid;place-items:center;font-weight:700;font-size:12px;">RS</span>
                 </div>
                 <div class="map-overlay-box">
                   <div>
                     <strong style="font-family:'Playfair Display',serif;font-size:16px;display:block;">ROYAL SISTERS TREASURY</strong>
                     <span style="font-size:11.5px;color:#5C524A;">Publishing, Printables &amp; Author Management</span>
                   </div>
-                  <button class="btn btn-bronze btn-sm" type="button" onclick="window.enterPortalAndGo('catalog')">GO &rarr;</button>
+                  <button class="btn btn-bronze btn-sm" type="button" onclick="window.enterPortalAndGo('catalog')">
+                    <span>GO</span>${ICO.arrowRight}
+                  </button>
                 </div>
               </div>
             </div>
@@ -1630,7 +1739,9 @@
                   <div class="f-role">Founder &middot; Royal Sisters</div>
                   <div class="f-name">Jannat</div>
                   <p class="f-bio">Curating aesthetic printables, author launches, PR hampers, and independent book communities at Royal Sisters.</p>
-                  <a class="btn btn-sm" style="border:1px solid rgba(212,155,99,0.45);color:#FAF7F2;" href="https://www.instagram.com/jannat__0007?jplx=NnhlNGNmcm9qeWg0" target="_blank" rel="noopener">Connect @jannat__0007 &#8599;</a>
+                  <a class="btn btn-sm" style="border:1px solid rgba(212,155,99,0.45);color:#FAF7F2;" href="https://www.instagram.com/jannat__0007?jplx=NnhlNGNmcm9qeWg0" target="_blank" rel="noopener">
+                    <span>Connect @jannat__0007</span>${ICO.ext}
+                  </a>
                 </div>
               </div>
               <div class="founder-wrap">
@@ -1640,7 +1751,9 @@
                   <div class="f-role">Co-Founder &middot; Royal Sisters</div>
                   <div class="f-name">Author Iba</div>
                   <p class="f-bio">Guiding editorial strategy, book tours, ARC management, and storytelling excellence for indie authors.</p>
-                  <a class="btn btn-sm" style="border:1px solid rgba(212,155,99,0.45);color:#FAF7F2;" href="https://www.instagram.com/author_iba?hvrq=NnZ0bWMzd2RoZmx6" target="_blank" rel="noopener">Connect @author_iba &#8599;</a>
+                  <a class="btn btn-sm" style="border:1px solid rgba(212,155,99,0.45);color:#FAF7F2;" href="https://www.instagram.com/author_iba?hvrq=NnZ0bWMzd2RoZmx6" target="_blank" rel="noopener">
+                    <span>Connect @author_iba</span>${ICO.ext}
+                  </a>
                 </div>
               </div>
             </div>
@@ -1698,20 +1811,17 @@
         </footer>`;
 
       /* 3D Tilt on Founder Cards */
-      function bindFounderTilt() {
-        document.querySelectorAll("[data-tilt]").forEach(card => {
-          card.addEventListener("pointermove", e => {
-            const r = card.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width;
-            const y = (e.clientY - r.top) / r.height;
-            card.style.transform = `rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg)`;
-            card.style.setProperty("--mx", `${x * 100}%`);
-            card.style.setProperty("--my", `${y * 100}%`);
-          });
-          card.addEventListener("pointerleave", () => { card.style.transform = "rotateX(0deg) rotateY(0deg)"; });
+      document.querySelectorAll("[data-tilt]").forEach(card => {
+        card.addEventListener("pointermove", e => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width;
+          const y = (e.clientY - r.top) / r.height;
+          card.style.transform = `rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg)`;
+          card.style.setProperty("--mx", `${x * 100}%`);
+          card.style.setProperty("--my", `${y * 100}%`);
         });
-      }
-      bindFounderTilt();
+        card.addEventListener("pointerleave", () => { card.style.transform = "rotateX(0deg) rotateY(0deg)"; });
+      });
 
       /* ================= HELPERS & STORAGE ================= */
       function showToast(msg) {
@@ -1846,7 +1956,7 @@
       document.getElementById("logout-btn").onclick = window.signOutAll;
 
       window.switchPage = (page) => {
-        ["catalog","publish","dashboard","services","about","contact","admin"].forEach(p => {
+        ["catalog","publish","dashboard","services","contact","about","admin"].forEach(p => {
           document.getElementById("page-" + p).classList.toggle("hidden", p !== page);
         });
         document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.page === page));
@@ -1905,8 +2015,8 @@
               </div>
               <span class="tier-tag" style="color:${t.color};">${t.label}</span>
               <div class="book-actions">
-                <button class="btn btn-primary btn-sm" type="button" onclick="window.openBookModal(${b.id}, true)">Open Book</button>
-                <button class="btn btn-outline btn-sm" type="button" onclick="window.openBookModal(${b.id}, false)">Details</button>
+                <button class="btn btn-primary btn-sm" type="button" onclick="window.openBookModal(${b.id}, true)">${ICO.bookOpen}<span>Open Book</span></button>
+                <button class="btn btn-outline btn-sm" type="button" onclick="window.openBookModal(${b.id}, false)">${ICO.sliders}<span>Details</span></button>
               </div>
             </article>`;
         }).join("") || '<p style="color:var(--muted);">No books matched your search.</p>';
@@ -1927,7 +2037,7 @@
         if (!b) return;
         const t = getTier(b.score);
         document.getElementById("review-spotlight").innerHTML = `
-          ${tireRingHTML(b.score, 138)}
+          ${tireRingHTML(b.score, 140)}
           <div style="flex:1;min-width:210px;">
             <span class="tier-tag" style="color:${t.color};margin-bottom:4px;">${t.label}</span>
             <h3 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:4px;">${b.title}</h3>
@@ -1980,8 +2090,8 @@
 
         const qTitle = encodeURIComponent(`${b.title} ${b.author}`);
         document.getElementById("bm-buy-links").innerHTML = `
-          <a class="btn btn-primary btn-sm" href="https://www.amazon.in/s?k=${qTitle}" target="_blank" rel="noopener">Amazon / Kindle &#8599;</a>
-          <a class="btn btn-outline btn-sm" href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener">Order Direct DM &#8599;</a>
+          <a class="btn btn-primary btn-sm" href="https://www.amazon.in/s?k=${qTitle}" target="_blank" rel="noopener"><span>Amazon / Kindle</span>${ICO.ext}</a>
+          <a class="btn btn-outline btn-sm" href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener"><span>Order Direct DM</span>${ICO.ext}</a>
           ${(b.channels || []).map(c => `<span class="chip">${c}</span>`).join("")}`;
 
         syncModalBookClasses();
@@ -2218,13 +2328,12 @@
 
         const t = getTier(a.score);
         document.getElementById("aw-review-box").innerHTML = `
-          ${tireRingHTML(a.score, 118)}
+          ${tireRingHTML(a.score, 116)}
           <div style="flex:1;min-width:190px;">
             <span class="tier-tag" style="color:${t.color};margin-bottom:4px;">${t.label}</span>
             <p style="font-size:13.5px;line-height:1.6;">&ldquo;${a.reviewNote}&rdquo;</p>
           </div>`;
 
-        /* 1. Pie / Donut Chart (Bronze, Burgundy, Slate) */
         const slices = [
           { label: "Amazon / KU", pct: 48, color: "#9A6332" },
           { label: "Direct Store", pct: 32, color: "#7A2426" },
@@ -2245,7 +2354,6 @@
             ${slices.map(s => `<div class="pie-leg-item"><span class="pie-dot" style="background:${s.color};"></span><span>${s.label} <strong>${s.pct}%</strong></span></div>`).join("")}
           </div>`;
 
-        /* 2. Sales Per Book Bar Chart */
         const maxSale = Math.max(1, ...books.map(b => Number(b.sales || 0)));
         document.getElementById("aw-bar-chart").innerHTML = books.length ? books.map(b => `
           <div class="bar-row">
@@ -2253,7 +2361,6 @@
             <div class="bar-track"><div class="bar-fill" style="width:${Math.round((b.sales / maxSale) * 100)}%;"></div></div>
           </div>`).join("") : '<p style="font-size:13px;color:var(--muted);">No books assigned yet.</p>';
 
-        /* 3. 6-Month Area/Line Chart */
         const m = (a.monthly && a.monthly.length === 6) ? a.monthly : [10,20,30,40,50,60];
         const maxM = Math.max(1, ...m);
         const coords = m.map((v, i) => [20 + i * 52, 108 - (v / maxM) * 82]);
