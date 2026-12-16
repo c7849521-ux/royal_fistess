@@ -1,1 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Sisters — Books Treasury</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --ink: #1C1917;
+      --muted: #6E655E;
+      --bronze: #9A6332;
+      --burgundy: #752B2B;
+      --line: #E6DFD5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
+    /* 1. Editorial Intro Screen */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro-logo {
+      width: min(260px, 68vw);
+      height: auto;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+      animation: logoReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .intro-bar {
+      width: 110px;
+      height: 1.5px;
+      background: var(--line);
+      margin-top: 28px;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeOnly 0.5s ease 0.5s forwards;
+    }
+    .intro-bar span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--bronze);
+      animation: loadBar 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
+    }
+    @keyframes logoReveal { to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes fadeOnly { to { opacity: 1; } }
+    @keyframes loadBar { to { width: 100%; } }
+
+    /* 2. Login View */
+    .view {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .view.active { opacity: 1; }
+    .hidden { display: none !important; }
+
+    .auth-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(28, 25, 23, 0.04);
+    }
+    .card-logo {
+      width: 150px;
+      height: auto;
+      mix-blend-mode: multiply;
+      margin: 0 auto 20px;
+      display: block;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(28px, 5vw, 34px);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .sub {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .google-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 13px 18px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid #D8CFC4;
+      border-radius: 10px;
+      font: 500 14.5px 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .google-btn:hover { background: #FAF7F2; border-color: var(--bronze); }
+    .google-btn:active { transform: scale(0.99); }
+    .google-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .divider {
+      height: 1px;
+      background: var(--line);
+      margin: 26px 0 18px;
+    }
+    .tags {
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      line-height: 1.6;
+    }
+    .error-msg {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--burgundy);
+      min-height: 18px;
+    }
+
+    /* 3. Signed-In Shell (Ready for Dashboard / Portal) */
+    #app-view { flex-direction: column; justify-content: flex-start; padding: 0; }
+    .topbar {
+      width: 100%;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 12px clamp(16px, 4vw, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-mini { display: flex; align-items: center; gap: 10px; }
+    .brand-mini img { height: 42px; width: auto; mix-blend-mode: multiply; }
+    .user-box { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      object-fit: cover; border: 1px solid var(--line);
+    }
+    .user-name { font-size: 13.5px; font-weight: 500; }
+    .out-btn {
+      padding: 7px 13px; border-radius: 8px;
+      border: 1px solid var(--line); background: transparent;
+      font: 500 12.5px inherit; color: var(--muted); cursor: pointer;
+    }
+    .out-btn:hover { border-color: var(--burgundy); color: var(--burgundy); }
+    .welcome-wrap {
+      width: 100%; max-width: 960px; margin: 56px auto; padding: 0 20px; text-align: center;
+    }
+    .welcome-wrap h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(30px, 5vw, 42px); font-weight: 600; margin-bottom: 10px;
+    }
+    .welcome-wrap p { color: var(--muted); font-size: 15px; }
+
+    @media (max-width: 480px) {
+      .auth-card { padding: 32px 22px; }
+      .user-name { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro Splash -->
+  <section id="intro" aria-label="Loading Royal Sisters">
+    <img src="logo.jpg" alt="Royal Sisters Books Treasury" class="intro-logo" />
+    <div class="intro-bar"><span></span></div>
+  </section>
+
+  <!-- Google Login Screen -->
+  <main id="login-view" class="view hidden">
+    <div class="auth-card">
+      <img src="logo.jpg" alt="Royal Sisters Logo" class="card-logo" />
+      <p class="eyebrow">Author &amp; Publishing Portal</p>
+      <h1>Welcome Back</h1>
+      <p class="sub">Sign in to access your Royal Sisters publishing workspace, services, and author dashboard.</p>
+
+      <button id="google-login-btn" class="google-btn" type="button">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.01 24.01 0 0 0 0 21.56l7.98-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span id="btn-text">Continue with Google</span>
+      </button>
+
+      <p id="auth-error" class="error-msg"></p>
+      <div class="divider"></div>
+      <p class="tags">Publishing &middot; Editing &middot; Printables &middot; PR &amp; ARC Management</p>
+    </div>
+  </main>
+
+  <!-- Authenticated Portal Shell -->
+  <section id="app-view" class="view hidden">
+    <header class="topbar">
+      <div class="brand-mini">
+        <img src="logo.jpg" alt="Royal Sisters" />
+      </div>
+      <div class="user-box">
+        <img id="user-avatar" class="avatar" src="" alt="User" />
+        <span id="user-name" class="user-name"></span>
+        <button id="logout-btn" class="out-btn" type="button">Sign out</button>
+      </div>
+    </header>
+    <div class="welcome-wrap">
+      <p class="eyebrow">Signed In Successfully</p>
+      <h2 id="welcome-title">Welcome to Royal Sisters</h2>
+      <p>Your publishing hub &amp; author dashboard will load here next.</p>
+    </div>
+  </section>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA0VQwVVH02-oC1KnzIxMvWHGJEVQJe2to",
+      authDomain: "royal-fitness-ce778.firebaseapp.com",
+      databaseURL: "https://royal-fitness-ce778-default-rtdb.firebaseio.com",
+      projectId: "royal-fitness-ce778",
+      storageBucket: "royal-fitness-ce778.firebasestorage.app",
+      messagingSenderId: "746112641999",
+      appId: "1:746112641999:web:8035fccd8bf8e1a3e3c0ba",
+      measurementId: "G-YCG2SLDYZE"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    const intro = document.getElementById("intro");
+    const loginView = document.getElementById("login-view");
+    const appView = document.getElementById("app-view");
+    const loginBtn = document.getElementById("google-login-btn");
+    const btnText = document.getElementById("btn-text");
+    const errEl = document.getElementById("auth-error");
+
+    const showView = (target) => {
+      [loginView, appView].forEach(v => {
+        v.classList.toggle("hidden", v !== target);
+        v.classList.remove("active");
+      });
+      requestAnimationFrame(() => target.classList.add("active"));
+    };
+
+    // Smooth 2.3s brand intro before revealing active screen
+    setTimeout(() => intro.classList.add("hide"), 2300);
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("user-avatar").src = user.photoURL || "";
+        document.getElementById("user-name").textContent = user.displayName || user.email;
+        document.getElementById("welcome-title").textContent = `Welcome, ${user.displayName?.split(" ")[0] || "Author"}`;
+        showView(appView);
+      } else {
+        showView(loginView);
+      }
+    });
+
+    loginBtn.addEventListener("click", async () => {
+      errEl.textContent = "";
+      loginBtn.disabled = true;
+      btnText.textContent = "Signing in...";
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        errEl.textContent = err.code === "auth/unauthorized-domain"
+          ? "Add this site's domain in Firebase Console → Auth → Settings → Authorized domains."
+          : "Sign-in cancelled or failed. Please try again.";
+      } finally {
+        loginBtn.disabled = false;
+        btnText.textContent = "Continue with Google";
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => signOut(auth));
+  </script>
+</body>
+</html>
