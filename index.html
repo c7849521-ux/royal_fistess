@@ -1,41 +1,128 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Royal Sisters — Books Treasury</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #FAF8F4;
-      --surface: #FFFFFF;
-      --soft: #F3EFE8;
-      --ink: #1C1917;
-      --muted: #6E655E;
+    /* ================= DESIGN TOKENS: LIGHT & DARK GLASSMORPHISM ================= */
+    :root,
+    html[data-theme="light"] {
+      --bg: #F8F4EE;
+      --bg-deep: #EFE8DD;
+      --glass: rgba(255, 255, 255, 0.68);
+      --glass-strong: rgba(255, 255, 255, 0.84);
+      --glass-soft: rgba(255, 252, 247, 0.52);
+      --glass-border: rgba(154, 99, 50, 0.16);
+      --glass-specular: rgba(255, 255, 255, 0.88);
+      --glass-shadow: 0 18px 46px rgba(34, 24, 16, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --glass-shadow-hover: 0 24px 56px rgba(34, 24, 16, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --ink: #1A1614;
+      --muted: #6C625A;
       --bronze: #9A6332;
-      --bronze-soft: #E5D4C0;
-      --burgundy: #752B2B;
-      --line: #E6DFD5;
-      --ok: #22C55E;
-      --radius: 16px;
+      --bronze-glow: rgba(154, 99, 50, 0.24);
+      --burgundy: #7A2828;
+      --line: rgba(154, 99, 50, 0.15);
+      --input-bg: rgba(255, 255, 255, 0.78);
+      --chip-bg: rgba(154, 99, 50, 0.09);
+      --btn-primary-bg: linear-gradient(135deg, #241D19 0%, #3A2C23 100%);
+      --btn-primary-text: #FFFDF9;
+      --orb-1: rgba(235, 198, 152, 0.52);
+      --orb-2: rgba(232, 185, 188, 0.42);
+      --orb-3: rgba(255, 246, 230, 0.72);
+      --logo-monogram: #9A6332;
+      --logo-script: #7A2828;
+      --logo-ink: #1A1614;
+      --logo-muted: #6C625A;
+      --stage-bg: radial-gradient(circle at 50% 45%, rgba(255, 253, 249, 0.9) 0%, rgba(239, 230, 217, 0.7) 100%);
+      --radius: 20px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0D0B0A;
+      --bg-deep: #15110F;
+      --glass: rgba(26, 22, 19, 0.72);
+      --glass-strong: rgba(32, 27, 23, 0.86);
+      --glass-soft: rgba(255, 245, 230, 0.05);
+      --glass-border: rgba(224, 176, 120, 0.18);
+      --glass-specular: rgba(224, 176, 120, 0.28);
+      --glass-shadow: 0 20px 54px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(224, 176, 120, 0.16);
+      --glass-shadow-hover: 0 28px 66px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(224, 176, 120, 0.28);
+      --ink: #F5EFE6;
+      --muted: #B0A498;
+      --bronze: #E0B078;
+      --bronze-glow: rgba(224, 176, 120, 0.3);
+      --burgundy: #D96B6B;
+      --line: rgba(224, 176, 120, 0.14);
+      --input-bg: rgba(18, 15, 13, 0.78);
+      --chip-bg: rgba(224, 176, 120, 0.12);
+      --btn-primary-bg: linear-gradient(135deg, #D9A66A 0%, #B47B42 100%);
+      --btn-primary-text: #16110D;
+      --orb-1: rgba(164, 98, 46, 0.28);
+      --orb-2: rgba(138, 36, 48, 0.26);
+      --orb-3: rgba(94, 62, 34, 0.22);
+      --logo-monogram: #E0B078;
+      --logo-script: #E07A7A;
+      --logo-ink: #F5EFE6;
+      --logo-muted: #B0A498;
+      --stage-bg: radial-gradient(circle at 50% 45%, rgba(44, 36, 30, 0.85) 0%, rgba(16, 13, 11, 0.92) 100%);
+      --radius: 20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--ink);
       min-height: 100dvh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.35s ease, color 0.35s ease;
     }
     .hidden { display: none !important; }
     a { color: inherit; text-decoration: none; }
 
-    /* ================= TACTILE BUTTONS ================= */
+    /* Custom Smooth Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--bronze); }
+
+    /* ================= AMBIENT ATMOSPHERIC CANVAS ================= */
+    .ambient-canvas {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+      background: var(--bg);
+      transition: background 0.4s ease;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px);
+      will-change: transform; opacity: 0.9;
+      animation: orbFloat 18s ease-in-out infinite alternate;
+    }
+    .orb-a { width: 52vmax; height: 52vmax; top: -18vmax; left: -12vmax; background: radial-gradient(circle, var(--orb-1), transparent 70%); }
+    .orb-b { width: 46vmax; height: 46vmax; bottom: -16vmax; right: -10vmax; background: radial-gradient(circle, var(--orb-2), transparent 70%); animation-delay: -6s; }
+    .orb-c { width: 38vmax; height: 38vmax; top: 36%; left: 42%; background: radial-gradient(circle, var(--orb-3), transparent 70%); animation-delay: -11s; }
+    @keyframes orbFloat {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(3vw, 2.5vh, 0) scale(1.06); }
+    }
+
+    /* ================= GLASS SURFACE PRIMITIVE ================= */
+    .glass-panel {
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: background 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    /* ================= TACTILE 60FPS BUTTONS ================= */
     button, .btn {
       font-family: inherit;
       cursor: pointer;
@@ -43,57 +130,75 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-weight: 600;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+      letter-spacing: 0.01em;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
-    button:active, .btn:active { transform: scale(0.98); }
+    button:active, .btn:active { transform: scale(0.97); }
 
     .btn-primary {
-      min-height: 40px; padding: 0 16px;
-      background: var(--ink); color: #FFFDF9;
-      border: 1px solid var(--ink); font-size: 13px;
+      min-height: 42px; padding: 0 18px;
+      background: var(--btn-primary-bg); color: var(--btn-primary-text);
+      border: 1px solid transparent; font-size: 13px;
+      box-shadow: 0 8px 22px var(--bronze-glow);
     }
-    .btn-primary:hover { background: var(--bronze); border-color: var(--bronze); }
+    .btn-primary::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
+      transform: translateX(-120%); transition: transform 0.55s ease;
+    }
+    .btn-primary:hover::after { transform: translateX(120%); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px var(--bronze-glow); }
 
     .btn-outline {
-      min-height: 40px; padding: 0 15px;
-      background: var(--surface); color: var(--ink);
-      border: 1px solid #D8CFC4; font-size: 13px;
+      min-height: 42px; padding: 0 16px;
+      background: var(--glass-soft); color: var(--ink);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border); font-size: 13px;
     }
-    .btn-outline:hover { border-color: var(--bronze); color: var(--bronze); background: #FDF9F4; }
+    .btn-outline:hover { border-color: var(--bronze); color: var(--bronze); background: var(--glass-strong); }
 
     .btn-soft {
-      min-height: 40px; padding: 0 15px;
-      background: var(--soft); color: var(--ink);
+      min-height: 42px; padding: 0 16px;
+      background: var(--chip-bg); color: var(--ink);
       border: 1px solid transparent; font-size: 13px;
     }
-    .btn-soft:hover { background: #EBE4D8; border-color: var(--bronze-soft); }
+    .btn-soft:hover { border-color: var(--glass-border); background: var(--glass-strong); }
 
     .btn-sm {
-      min-height: 34px; padding: 0 11px;
-      background: var(--surface); color: var(--ink);
-      border: 1px solid var(--line); font-size: 12px; border-radius: 8px;
+      min-height: 36px; padding: 0 12px;
+      background: var(--glass-soft); color: var(--ink);
+      border: 1px solid var(--glass-border); font-size: 12px; border-radius: 10px;
     }
     .btn-sm:hover { border-color: var(--bronze); color: var(--bronze); }
     .btn-danger { color: var(--burgundy); }
-    .btn-danger:hover { border-color: var(--burgundy); background: #FDF2F2; color: var(--burgundy); }
+    .btn-danger:hover { border-color: var(--burgundy); background: rgba(217, 107, 107, 0.12); color: var(--burgundy); }
+
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 11px; padding: 0;
+      border: 1px solid var(--glass-border); background: var(--glass-soft);
+      color: var(--muted); flex-shrink: 0;
+    }
+    .icon-btn:hover, .icon-btn.on {
+      border-color: var(--bronze); color: var(--bronze); background: var(--glass-strong);
+      box-shadow: 0 0 14px var(--bronze-glow);
+    }
 
     .text-btn {
-      background: none; border: none; min-height: 34px; padding: 0 6px;
+      background: none; border: none; min-height: 36px; padding: 0 8px;
       color: var(--bronze); font-size: 12.5px; font-weight: 600;
     }
     .text-btn:hover { color: var(--burgundy); }
 
-    /* ================= 1. EDITORIAL INTRO (2.4s) ================= */
+    /* ================= 1. EDITORIAL INTRO SPLASH (2.4s) ================= */
     #intro {
-      position: fixed; inset: 0; z-index: 200;
-      background:
-        radial-gradient(ellipse at 20% 18%, rgba(255, 255, 255, 0.96) 0%, transparent 52%),
-        radial-gradient(ellipse at 82% 84%, rgba(229, 212, 192, 0.38) 0%, transparent 56%),
-        radial-gradient(circle at 50% 45%, #FFFDF9 0%, var(--bg) 68%, #F1EAE0 100%);
+      position: fixed; inset: 0; z-index: 250;
+      background: var(--bg);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 28px;
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
@@ -101,36 +206,46 @@
     #intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 
     .corner {
-      position: absolute; width: 30px; height: 30px;
-      border-color: rgba(154, 99, 50, 0.38); border-style: solid;
+      position: absolute; width: 32px; height: 32px;
+      border-color: var(--bronze); opacity: 0.45; border-style: solid;
     }
-    .c-tl { top: 24px; left: 24px; border-width: 1px 0 0 1px; }
-    .c-tr { top: 24px; right: 24px; border-width: 1px 1px 0 0; }
-    .c-bl { bottom: 24px; left: 24px; border-width: 0 0 1px 1px; }
-    .c-br { bottom: 24px; right: 24px; border-width: 0 1px 1px 0; }
+    .c-tl { top: 24px; left: 24px; border-width: 1.5px 0 0 1.5px; }
+    .c-tr { top: 24px; right: 24px; border-width: 1.5px 1.5px 0 0; }
+    .c-bl { bottom: 24px; left: 24px; border-width: 0 0 1.5px 1.5px; }
+    .c-br { bottom: 24px; right: 24px; border-width: 0 1.5px 1.5px 0; }
 
-    .intro-stage {
-      position: relative; width: min(320px, 84vw); overflow: hidden;
-      opacity: 0; transform: translateY(14px) scale(0.96);
-      animation: logoScaleIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+    .intro-emblem {
+      position: relative;
+      width: min(350px, 88vw);
+      padding: 26px 22px 20px;
+      border-radius: 28px;
+      background: var(--glass);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+      opacity: 0; transform: translateY(16px) scale(0.95);
+      animation: logoScaleIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
     }
-    .intro-stage::after {
-      content: ""; position: absolute; inset: -10%;
-      background: linear-gradient(112deg, transparent 34%, rgba(255, 249, 235, 0.85) 49%, rgba(196, 154, 108, 0.28) 54%, transparent 66%);
+    .intro-emblem::after {
+      content: ""; position: absolute; inset: -15%;
+      background: linear-gradient(112deg, transparent 35%, rgba(255, 249, 235, 0.75) 50%, rgba(224, 176, 120, 0.26) 55%, transparent 66%);
       transform: translateX(-130%);
-      animation: goldSheen 1.25s ease 0.55s forwards;
+      animation: goldSheen 1.25s ease 0.5s forwards;
       pointer-events: none;
     }
     .intro-stamp {
-      margin-top: 10px; padding: 5px 14px; border-radius: 99px;
-      border: 1px solid var(--bronze-soft); background: rgba(255,255,255,0.82);
-      font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted); font-weight: 500;
+      margin-top: 16px; padding: 6px 16px; border-radius: 99px;
+      border: 1px solid var(--glass-border); background: var(--glass);
+      backdrop-filter: blur(14px);
+      font-size: 12px; letter-spacing: 0.1em; color: var(--muted); font-weight: 500;
       opacity: 0; transform: translateY(6px);
-      animation: slideUp 0.55s ease 0.7s forwards;
+      animation: slideUp 0.55s ease 0.65s forwards;
     }
     .intro-bar {
-      width: 132px; height: 2px; background: var(--line);
-      margin-top: 18px; overflow: hidden; border-radius: 2px;
+      width: 140px; height: 2.5px; background: var(--line);
+      margin-top: 18px; overflow: hidden; border-radius: 99px;
     }
     .intro-bar span {
       display: block; height: 100%; width: 0;
@@ -139,8 +254,9 @@
     }
     .skip-btn {
       position: absolute; bottom: 26px; right: 26px;
-      min-height: 36px; padding: 0 16px; border-radius: 99px;
-      background: rgba(255,255,255,0.88); border: 1px solid var(--line);
+      min-height: 38px; padding: 0 18px; border-radius: 99px;
+      background: var(--glass); backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
       color: var(--muted); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase;
     }
     .skip-btn:hover { border-color: var(--bronze); color: var(--ink); }
@@ -154,201 +270,188 @@
     #login-view {
       min-height: 100dvh;
       display: flex; align-items: center; justify-content: center; padding: 24px;
-      background: radial-gradient(circle at 50% 0%, #FFFDF9 0%, var(--bg) 72%);
     }
     .auth-card {
-      width: 100%; max-width: 420px;
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 20px; padding: 34px 28px; text-align: center;
-      box-shadow: 0 18px 48px rgba(28, 25, 23, 0.05);
+      position: relative;
+      width: 100%; max-width: 430px;
+      border-radius: 26px; padding: 38px 30px 28px; text-align: center;
     }
-    .auth-logo { width: 215px; margin: 0 auto 12px; }
+    .auth-theme-pos { position: absolute; top: 16px; right: 16px; }
+    .auth-logo { width: 224px; margin: 0 auto 12px; }
     .eyebrow {
-      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
       color: var(--bronze); font-weight: 700; margin-bottom: 6px;
     }
     .auth-card h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 34px; font-weight: 600; margin-bottom: 8px; line-height: 1.1;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 34px; font-weight: 600; margin-bottom: 8px; line-height: 1.12;
     }
-    .auth-sub { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 22px; }
+    .auth-sub { font-size: 13.5px; color: var(--muted); line-height: 1.6; margin-bottom: 24px; }
     .google-btn {
-      width: 100%; min-height: 44px; padding: 0 18px;
-      background: var(--surface); color: var(--ink);
-      border: 1px solid #D8CFC4; border-radius: 11px; font-size: 14px; font-weight: 600;
+      width: 100%; min-height: 46px; padding: 0 18px;
+      background: var(--glass-strong); color: var(--ink);
+      border: 1px solid var(--glass-border); border-radius: 13px; font-size: 14px; font-weight: 600;
     }
-    .google-btn:hover { background: var(--bg); border-color: var(--bronze); }
-    .preview-btn { width: 100%; min-height: 42px; margin-top: 10px; }
+    .google-btn:hover { border-color: var(--bronze); transform: translateY(-1px); }
+    .preview-btn { width: 100%; min-height: 44px; margin-top: 10px; }
     .err-msg { margin-top: 10px; font-size: 12.5px; color: var(--burgundy); min-height: 18px; }
     .auth-foot {
-      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
       display: flex; align-items: center; justify-content: space-between;
       font-size: 12px; color: var(--muted);
     }
 
-    /* ================= 3. PORTAL TOPBAR ================= */
+    /* ================= 3. STICKY GLASS TOPBAR & NAV ================= */
     #app-view { min-height: 100dvh; }
     .topbar {
-      position: sticky; top: 0; z-index: 60;
-      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-      padding: 10px clamp(14px, 3vw, 30px);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      position: sticky; top: 0; z-index: 80;
+      background: var(--glass-strong);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 10px clamp(14px, 3vw, 32px);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
       flex-wrap: wrap;
     }
     .brand-mini { display: flex; align-items: center; gap: 10px; }
-    .brand-mini svg { width: 38px; height: 38px; flex-shrink: 0; }
-    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 700; line-height: 1.05; }
-    .brand-sub { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bronze); }
+    .brand-mini svg { width: 40px; height: 40px; flex-shrink: 0; }
+    .brand-title { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; line-height: 1.05; }
+    .brand-sub { font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bronze); font-weight: 600; }
 
     .nav-pills {
       display: flex; align-items: center; gap: 4px; overflow-x: auto; max-width: 100%;
-      background: var(--bg); padding: 4px; border-radius: 99px; border: 1px solid var(--line);
+      background: var(--glass-soft); padding: 4px; border-radius: 99px;
+      border: 1px solid var(--glass-border);
       scrollbar-width: none;
     }
     .nav-pills::-webkit-scrollbar { display: none; }
     .nav-pill {
-      min-height: 34px; padding: 0 13px; border-radius: 99px; border: none;
-      background: transparent; font-size: 12px; font-weight: 600; color: var(--muted);
+      min-height: 36px; padding: 0 15px; border-radius: 99px; border: 1px solid transparent;
+      background: transparent; font-size: 12.5px; font-weight: 600; color: var(--muted);
       white-space: nowrap;
     }
     .nav-pill:hover { color: var(--ink); }
-    .nav-pill.active { background: var(--ink); color: #FFFDF9; }
-    .nav-pill.nav-cta {
-      color: var(--bronze); background: rgba(154, 99, 50, 0.12);
-      border: 1px solid rgba(154, 99, 50, 0.3);
+    .nav-pill.active {
+      background: var(--btn-primary-bg); color: var(--btn-primary-text);
+      box-shadow: 0 4px 14px var(--bronze-glow);
     }
-    .nav-pill.nav-cta:hover { background: rgba(154, 99, 50, 0.2); color: var(--ink); }
-    .nav-pill.nav-cta.active { background: var(--bronze); color: #FFFDF9; border-color: var(--bronze); }
+    .nav-pill.nav-cta {
+      color: var(--bronze); background: var(--chip-bg);
+      border-color: var(--glass-border);
+    }
+    .nav-pill.nav-cta.active {
+      background: linear-gradient(135deg, var(--bronze), var(--burgundy));
+      color: #FFFDF9; border-color: transparent;
+    }
 
-    .user-area { display: flex; align-items: center; gap: 7px; }
+    .user-area { display: flex; align-items: center; gap: 8px; }
     .profile-pill {
-      display: flex; align-items: center; gap: 7px;
-      padding: 3px 10px 3px 3px; border: 1px solid var(--line);
-      border-radius: 99px; background: var(--bg); min-height: 32px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 3px 11px 3px 4px; border: 1px solid var(--glass-border);
+      border-radius: 99px; background: var(--glass-soft); min-height: 36px;
     }
     .avatar {
-      width: 26px; height: 26px; border-radius: 50%; object-fit: cover;
-      background: var(--bronze); color: #fff; font-size: 11.5px; font-weight: 600;
+      width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
+      background: var(--bronze); color: #fff; font-size: 12px; font-weight: 700;
       display: grid; place-items: center; flex-shrink: 0;
     }
     .user-name {
-      font-size: 12px; font-weight: 600; max-width: 105px;
+      font-size: 12.5px; font-weight: 600; max-width: 110px;
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
 
-    /* Subtle 32x32 Admin Shield Icon right next to Google Profile */
-    .admin-icon-btn {
-      width: 32px; height: 32px; border-radius: 9px; padding: 0;
-      border: 1px solid var(--line); background: var(--surface);
-      color: var(--muted); flex-shrink: 0;
-    }
-    .admin-icon-btn:hover, .admin-icon-btn.on {
-      border-color: var(--bronze); color: var(--bronze); background: #FDF8F1;
-    }
-
-    /* ================= 4. SHARED CONTAINER & FILTERS ================= */
-    .container { max-width: 1180px; margin: 0 auto; padding: 26px clamp(16px, 3.5vw, 32px) 64px; }
+    /* ================= 4. LAYOUT & HEADINGS ================= */
+    .container { max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 3.5vw, 32px) 72px; }
     .section-head {
       display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-      gap: 14px; margin-bottom: 20px;
+      gap: 14px; margin-bottom: 22px;
     }
     .section-head h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(30px, 4.4vw, 42px); font-weight: 600; line-height: 1.06;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 4.2vw, 42px); font-weight: 600; line-height: 1.08;
     }
     .ig-link {
-      min-height: 36px; padding: 0 14px; border-radius: 99px;
-      border: 1px solid var(--line); background: var(--surface);
-      font-size: 12px; font-weight: 600; color: var(--muted);
+      min-height: 38px; padding: 0 15px; border-radius: 99px;
+      border: 1px solid var(--glass-border); background: var(--glass);
+      backdrop-filter: blur(14px);
+      font-size: 12.5px; font-weight: 600; color: var(--muted);
       display: inline-flex; align-items: center; gap: 7px; transition: 0.2s;
     }
     .ig-link:hover { border-color: var(--bronze); color: var(--bronze); }
 
     .publish-cta-banner {
-      background: linear-gradient(135deg, #FFFDF9 0%, #F5EDE2 100%);
-      border: 1px solid var(--bronze-soft);
-      border-radius: 18px;
-      padding: 18px 22px;
-      margin-bottom: 20px;
+      border-radius: 22px; padding: 20px 24px; margin-bottom: 22px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
     }
-    .publish-cta-banner h3 { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 700; line-height: 1.1; }
-    .publish-cta-banner p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .publish-cta-banner h3 { font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 700; line-height: 1.1; }
+    .publish-cta-banner p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
 
     .controls-row {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 22px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 24px;
     }
-    .search-box {
-      flex: 0 1 250px; min-width: 200px;
-    }
+    .search-box { flex: 0 1 260px; min-width: 210px; }
     .filter-bar {
-      flex: 1; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
-      scrollbar-width: none;
+      flex: 1; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
     }
     .filter-bar::-webkit-scrollbar { display: none; }
     .filter-pill {
-      min-height: 36px; padding: 0 14px; border-radius: 99px;
-      border: 1px solid var(--line); background: var(--surface);
-      color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap;
+      min-height: 38px; padding: 0 16px; border-radius: 99px;
+      border: 1px solid var(--glass-border); background: var(--glass);
+      backdrop-filter: blur(12px);
+      color: var(--muted); font-size: 12.5px; font-weight: 600; white-space: nowrap;
     }
     .filter-pill:hover { border-color: var(--bronze); color: var(--ink); }
-    .filter-pill.active { background: var(--bronze); color: #FFF; border-color: var(--bronze); }
+    .filter-pill.active {
+      background: var(--bronze); color: #FFFDF9; border-color: var(--bronze);
+      box-shadow: 0 6px 18px var(--bronze-glow);
+    }
 
     /* ================= 5. 3D BOOKS GRID & HARDCOVER MODEL ================= */
     .books-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
       gap: 22px;
     }
     .book-card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 18px; padding: 18px 16px 16px;
+      border-radius: 22px; padding: 18px 16px 18px;
       display: flex; flex-direction: column; align-items: center; text-align: center;
       position: relative;
-      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
     }
     .book-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--bronze-soft);
-      box-shadow: 0 16px 38px rgba(28, 25, 23, 0.06);
+      transform: translateY(-5px);
+      border-color: var(--glass-specular);
+      box-shadow: var(--glass-shadow-hover);
     }
-    .card-ring-wrap { position: absolute; top: 12px; right: 12px; z-index: 5; }
+    .card-ring-wrap { position: absolute; top: 14px; right: 14px; z-index: 5; }
 
     .card-book-stage {
-      width: 100%; height: 242px;
+      width: 100%; height: 244px;
       display: flex; align-items: center; justify-content: center;
       perspective: 1100px; position: relative; margin: 10px 0 10px;
       cursor: pointer;
     }
     .book-shadow {
-      position: absolute; bottom: 8px; width: 130px; height: 18px;
-      background: radial-gradient(ellipse at center, rgba(28, 25, 23, 0.22) 0%, transparent 72%);
-      filter: blur(4px); pointer-events: none;
+      position: absolute; bottom: 8px; width: 132px; height: 18px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.28) 0%, transparent 72%);
+      filter: blur(5px); pointer-events: none;
     }
 
-    /* CSS 3D Hardcover Assembly */
     .book3d {
       --bw: 140px; --bh: 202px; --bd: 26px;
       width: var(--bw); height: var(--bh);
       position: relative;
       transform-style: preserve-3d;
+      will-change: transform;
       transform: rotateX(-6deg) rotateY(-24deg);
     }
-    .card-book-stage .book3d {
-      animation: spinBook3D 16s linear infinite;
-    }
-    .card-book-stage:hover .book3d {
-      animation-play-state: paused;
-    }
+    .card-book-stage .book3d { animation: spinBook3D 16s linear infinite; }
+    .card-book-stage:hover .book3d { animation-play-state: paused; }
     @keyframes spinBook3D {
       0%   { transform: rotateX(-6deg) rotateY(0deg); }
       100% { transform: rotateX(-6deg) rotateY(360deg); }
     }
 
-    .b-back, .b-spine, .b-pages-right, .b-pages-top, .b-pages-bottom, .b-inside-right {
-      position: absolute;
-    }
+    .b-back, .b-spine, .b-pages-right, .b-pages-top, .b-pages-bottom, .b-inside-right { position: absolute; }
 
     /* Hinged Front Cover (Swings open 155deg in 3D) */
     .b-cover-hinge {
@@ -359,76 +462,67 @@
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 4;
     }
-    .book3d.is-open .b-cover-hinge {
-      transform: translateZ(calc(var(--bd) / 2)) rotateY(-155deg);
-    }
+    .book3d.is-open .b-cover-hinge { transform: translateZ(calc(var(--bd) / 2)) rotateY(-155deg); }
 
     .b-front-outer, .b-front-inner {
-      position: absolute; inset: 0;
-      backface-visibility: hidden;
-      border-radius: 2px 6px 6px 2px;
+      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 2px 6px 6px 2px;
     }
     .b-front-outer {
       background: linear-gradient(155deg, var(--c1), var(--c2));
       color: var(--tc, #FFF9F0);
       padding: 15px 12px 13px;
       display: flex; flex-direction: column; justify-content: space-between; text-align: center;
-      box-shadow: inset 5px 0 10px rgba(0,0,0,0.22), inset -1px 0 2px rgba(255,255,255,0.22);
+      box-shadow: inset 5px 0 10px rgba(0,0,0,0.24), inset -1px 0 2px rgba(255,255,255,0.24);
       overflow: hidden;
     }
     .b-front-outer::before {
       content: ""; position: absolute; inset: 7px;
-      border: 1px solid rgba(255, 245, 228, 0.28); border-radius: 2px 4px 4px 2px;
-      pointer-events: none;
+      border: 1px solid rgba(255, 245, 228, 0.28); border-radius: 2px 4px 4px 2px; pointer-events: none;
     }
     .b-front-outer::after {
       content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 2px;
-      background: rgba(0, 0, 0, 0.16); pointer-events: none;
+      background: rgba(0, 0, 0, 0.18); pointer-events: none;
     }
     .bf-series { font-size: 7px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.86; line-height: 1.3; position: relative; z-index: 1; }
     .bf-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 19px; font-weight: 700; line-height: 1.08;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.28);
-      position: relative; z-index: 1; padding: 0 2px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3); position: relative; z-index: 1; padding: 0 2px;
     }
     .bf-orn { width: 24px; height: 1px; background: currentColor; opacity: 0.45; margin: 6px auto; }
     .bf-author { font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; opacity: 0.92; position: relative; z-index: 1; }
     .bf-imprint { font-size: 6px; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.65; margin-top: 3px; }
 
-    /* Inner Front Cover Lining */
     .b-front-inner {
       transform: rotateY(180deg);
       background: linear-gradient(90deg, #EFE7D9 0%, #FAF5EC 18%, #F6EFE2 100%);
-      color: var(--ink);
+      color: #1A1614;
       padding: 16px 13px;
       display: flex; flex-direction: column; justify-content: space-between; text-align: center;
       border-radius: 6px 2px 2px 6px;
-      box-shadow: inset -6px 0 14px rgba(28,25,23,0.09);
+      box-shadow: inset -6px 0 14px rgba(28,25,23,0.1);
     }
-    .bi-exlibris { font-size: 7px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bronze); font-weight: 700; }
+    .bi-exlibris { font-size: 7px; letter-spacing: 0.16em; text-transform: uppercase; color: #9A6332; font-weight: 700; }
     .bi-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; line-height: 1.4; color: #3D3630; }
-    .bi-tropes { font-size: 8.5px; color: var(--muted); line-height: 1.5; }
+    .bi-tropes { font-size: 8.5px; color: #6C625A; line-height: 1.5; }
 
-    /* Inside Right Cream Paper Page */
     .b-inside-right {
       inset: 3px 3px 3px 1px;
       transform: translateZ(calc(var(--bd) / 2 - 1px));
       background: linear-gradient(90deg, #E8DEC9 0%, #FBF7F0 12%, #FAF5EC 100%);
-      color: var(--ink);
+      color: #1A1614;
       border-radius: 1px 4px 4px 1px;
       padding: 15px 13px 13px 16px;
       display: flex; flex-direction: column; justify-content: space-between; text-align: left;
       box-shadow: inset 8px 0 14px rgba(28, 25, 23, 0.08);
       backface-visibility: hidden;
     }
-    .pg-kicker { font-size: 6.8px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bronze); font-weight: 700; }
+    .pg-kicker { font-size: 6.8px; letter-spacing: 0.14em; text-transform: uppercase; color: #9A6332; font-weight: 700; }
     .pg-title { font-family: 'Cormorant Garamond', serif; font-size: 15.5px; font-weight: 700; line-height: 1.1; margin-top: 2px; }
-    .pg-author { font-size: 8.5px; color: var(--muted); margin-top: 2px; }
+    .pg-author { font-size: 8.5px; color: #6C625A; margin-top: 2px; }
     .pg-excerpt { font-family: 'Cormorant Garamond', serif; font-size: 11.5px; line-height: 1.45; color: #2E2925; margin: 7px 0; overflow: hidden; }
-    .pg-num { font-size: 7.5px; color: var(--muted); text-align: right; letter-spacing: 0.1em; }
+    .pg-num { font-size: 7.5px; color: #6C625A; text-align: right; letter-spacing: 0.1em; }
 
-    /* Back Cover */
     .b-back {
       inset: 0;
       transform: rotateY(180deg) translateZ(calc(var(--bd) / 2));
@@ -449,7 +543,6 @@
       background-image: repeating-linear-gradient(90deg, #1C1917 0 2px, #FFF 2px 3.5px, #1C1917 3.5px 4.5px, #FFF 4.5px 6px);
     }
 
-    /* Spine & Cream Page Edges */
     .b-spine {
       width: var(--bd); height: var(--bh);
       left: calc((var(--bw) - var(--bd)) / 2);
@@ -462,8 +555,7 @@
     .bs-text {
       writing-mode: vertical-rl; transform: rotate(180deg);
       font-family: 'Cormorant Garamond', serif; font-size: 10px; font-weight: 600;
-      letter-spacing: 0.08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      max-height: 140px;
+      letter-spacing: 0.08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 140px;
     }
     .bs-rs { font-family: 'Cormorant Garamond', serif; font-size: 8.5px; font-weight: 700; opacity: 0.85; }
 
@@ -486,15 +578,15 @@
       background: repeating-linear-gradient(0deg, #EFE6D6 0 1.5px, #DDD0B9 1.5px 3px);
     }
 
-    .card-title-txt { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; line-height: 1.15; }
+    .card-title-txt { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; line-height: 1.15; }
     .card-author-txt { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .card-genre-txt { font-size: 11px; color: var(--bronze); font-weight: 600; margin-top: 4px; letter-spacing: 0.04em; }
     .card-tier-wrap { margin-top: 8px; display: flex; justify-content: center; }
     .card-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
 
     /* ================= 6. LUXURY GLOWING TIRE-RING SCORE METER ================= */
     .tire-gauge {
-      position: relative; display: inline-grid; place-items: center;
-      flex-shrink: 0; border-radius: 50%;
+      position: relative; display: inline-grid; place-items: center; flex-shrink: 0; border-radius: 50%;
     }
     .tire-gauge svg { display: block; overflow: visible; }
     .tire-center {
@@ -506,77 +598,74 @@
 
     .tier-badge {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 10px; border-radius: 99px;
+      padding: 4px 11px; border-radius: 99px;
       font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
       border: 1px solid currentColor; white-space: nowrap;
     }
     .tier-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 
-    /* ================= 7. BOOK REVIEW BY US SPOTLIGHT ================= */
+    /* ================= 7. BOOK REVIEW BY US GLASS SPOTLIGHT ================= */
     .review-spotlight {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-      padding: 24px; margin-bottom: 20px;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 24px;
-      box-shadow: 0 10px 30px rgba(28, 25, 23, 0.04);
+      border-radius: 24px; padding: 26px; margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 26px;
     }
     .rs-copy { flex: 1; min-width: 240px; }
-    .rs-copy h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; line-height: 1.1; }
-    .rs-copy .rc-author { font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
-    .rs-copy .rc-note { font-size: 14px; color: var(--ink); line-height: 1.6; margin: 12px 0 16px; }
+    .rs-copy h3 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 3vw, 32px); font-weight: 600; line-height: 1.12; }
+    .rs-copy .rc-author { font-size: 13px; color: var(--muted); margin: 5px 0 12px; }
+    .rs-copy .rc-note { font-size: 14.5px; color: var(--ink); line-height: 1.65; margin: 14px 0 18px; }
 
     .reviews-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px;
     }
     .review-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      padding: 16px; display: flex; gap: 14px; align-items: center;
-      transition: transform 0.2s ease, border-color 0.2s ease; cursor: pointer;
+      border-radius: 18px; padding: 16px; display: flex; gap: 14px; align-items: center; cursor: pointer;
     }
-    .review-card:hover { transform: translateY(-2px); border-color: var(--bronze-soft); }
-    .review-card.selected { border-color: var(--bronze); background: #FDF9F3; }
+    .review-card:hover { transform: translateY(-2px); border-color: var(--bronze); }
+    .review-card.selected { border-color: var(--bronze); box-shadow: 0 0 0 1px var(--bronze), var(--glass-shadow); }
     .rc-body { flex: 1; min-width: 0; }
     .rc-title { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; line-height: 1.12; }
     .rc-author { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
-    .rc-note { font-size: 12px; color: var(--muted); line-height: 1.45; margin-top: 6px; }
+    .rc-note { font-size: 12.5px; color: var(--muted); line-height: 1.48; margin-top: 6px; }
 
-    /* ================= 8. PUBLISH YOUR BOOK FORM & RECEIPT ================= */
-    .pub-wrap { max-width: 820px; margin: 0 auto; }
-    .pub-card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 20px; padding: clamp(20px, 4vw, 34px);
-      box-shadow: 0 14px 40px rgba(28, 25, 23, 0.04);
-    }
+    /* ================= 8. PUBLISH YOUR BOOK (WEB3FORMS) ================= */
+    .pub-wrap { max-width: 840px; margin: 0 auto; }
+    .pub-card { border-radius: 24px; padding: clamp(22px, 4vw, 36px); }
     .pub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .pub-full { grid-column: 1 / -1; }
     .pub-field label {
-      display: block; font-size: 11.5px; font-weight: 700;
-      letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+      display: block; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px;
     }
-    textarea {
-      width: 100%; min-height: 112px; padding: 12px;
-      border: 1px solid #D8CFC4; border-radius: 10px; resize: vertical;
-      font: 400 13.5px/1.55 inherit; background: var(--surface); color: var(--ink);
+    input, select, textarea {
+      width: 100%; min-height: 44px; padding: 0 14px;
+      border: 1px solid var(--glass-border); border-radius: 12px;
+      font: 400 13.5px inherit; background: var(--input-bg); color: var(--ink);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    textarea:focus { outline: none; border-color: var(--bronze); }
+    textarea { min-height: 118px; padding: 12px 14px; resize: vertical; line-height: 1.55; }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--bronze); box-shadow: 0 0 0 3px var(--bronze-glow);
+    }
 
     .radio-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .radio-card {
       position: relative; display: flex; align-items: center; justify-content: center;
-      text-align: center; min-height: 44px; padding: 8px 10px;
-      border: 1px solid #D8CFC4; border-radius: 11px; background: var(--bg);
+      text-align: center; min-height: 46px; padding: 8px 12px;
+      border: 1px solid var(--glass-border); border-radius: 12px; background: var(--input-bg);
       font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; transition: 0.18s;
     }
     .radio-card input { position: absolute; opacity: 0; pointer-events: none; }
     .radio-card:has(input:checked) {
-      border-color: var(--bronze); background: #FDF6EC; color: var(--bronze);
-      box-shadow: 0 0 0 2px rgba(154, 99, 50, 0.16);
+      border-color: var(--bronze); background: var(--chip-bg); color: var(--bronze);
+      box-shadow: 0 0 0 2px var(--bronze-glow);
     }
 
     .pdf-drop {
-      border: 1.5px dashed #CBBBA6; border-radius: 12px; background: var(--bg);
-      padding: 16px; text-align: center; cursor: pointer; transition: 0.2s; display: block;
+      border: 1.5px dashed var(--glass-border); border-radius: 14px; background: var(--input-bg);
+      padding: 18px; text-align: center; cursor: pointer; transition: 0.2s; display: block;
     }
-    .pdf-drop:hover { border-color: var(--bronze); background: #FDF9F3; }
+    .pdf-drop:hover { border-color: var(--bronze); }
     .pdf-drop input { display: none; }
     .pdf-meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
@@ -586,51 +675,48 @@
     }
     .order-id-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 16px; border-radius: 99px;
-      background: var(--ink); color: #FFFDF9;
-      font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+      padding: 9px 18px; border-radius: 99px;
+      background: var(--btn-primary-bg); color: var(--btn-primary-text);
+      font-size: 13px; font-weight: 700; letter-spacing: 0.08em; font-variant-numeric: tabular-nums;
     }
     .receipt-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px; margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px;
     }
     .receipt-item {
-      background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+      background: var(--glass-soft); border: 1px solid var(--glass-border); border-radius: 14px; padding: 13px 15px;
     }
     .receipt-item span { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
     .receipt-item strong { font-size: 13.5px; color: var(--ink); word-break: break-word; }
 
     .step-strip {
-      background: #FDF8F1; border: 1px solid var(--bronze-soft); border-radius: 12px;
-      padding: 12px 15px; font-size: 12.5px; color: var(--ink); line-height: 1.5; margin-bottom: 18px;
+      background: var(--chip-bg); border: 1px solid var(--glass-border); border-radius: 14px;
+      padding: 13px 16px; font-size: 13px; color: var(--ink); line-height: 1.55; margin-bottom: 18px;
     }
     .receipt-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn-ig {
-      min-height: 42px; padding: 0 18px; border-radius: 10px;
-      background: linear-gradient(135deg, #8A2B36, #9A6332); color: #FFFDF9;
+      min-height: 44px; padding: 0 20px; border-radius: 12px;
+      background: linear-gradient(135deg, #8A2B36, #B8743B); color: #FFFDF9;
       border: none; font-size: 13px; font-weight: 600;
     }
-    .btn-ig:hover { opacity: 0.94; }
+    .btn-ig:hover { opacity: 0.94; transform: translateY(-1px); }
 
-    /* ================= 9. 3D BOOK VIEWER MODAL ================= */
+    /* ================= 9. 3D BOOK INSPECTOR MODAL ================= */
     .modal-bg {
-      position: fixed; inset: 0; z-index: 120; background: rgba(28, 25, 23, 0.54);
-      backdrop-filter: blur(6px); display: grid; place-items: center; padding: 16px;
-      overflow-y: auto;
+      position: fixed; inset: 0; z-index: 160; background: rgba(10, 8, 7, 0.62);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      display: grid; place-items: center; padding: 16px; overflow-y: auto;
     }
     .viewer-modal {
-      width: 100%; max-width: 900px; background: var(--surface);
-      border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+      width: 100%; max-width: 920px; border-radius: 26px; overflow: hidden;
       display: grid; grid-template-columns: 1.12fr 1fr;
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.22);
     }
     .viewer-left {
-      background: radial-gradient(circle at 50% 45%, #FFFDF9 0%, #F1EAE0 100%);
-      padding: 22px 20px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      background: var(--stage-bg);
+      padding: 24px 20px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       border-right: 1px solid var(--line); user-select: none; touch-action: none;
     }
     .viewer-stage {
-      width: 100%; height: 320px;
+      width: 100%; height: 325px;
       display: flex; align-items: center; justify-content: center;
       perspective: 1400px; cursor: grab; position: relative;
     }
@@ -640,104 +726,96 @@
     .viewer-stage .bf-title { font-size: 24px; }
     .viewer-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; margin-top: 8px; }
 
-    .viewer-right { padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .viewer-right { padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
     .v-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .v-close {
-      width: 36px; height: 36px; border-radius: 50%; padding: 0;
-      border: 1px solid var(--line); background: var(--bg); font-size: 19px; color: var(--muted); flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 50%; padding: 0;
+      border: 1px solid var(--glass-border); background: var(--glass-soft); font-size: 20px; color: var(--muted); flex-shrink: 0;
     }
     .v-close:hover { border-color: var(--burgundy); color: var(--burgundy); }
-    .v-title { font-family: 'Cormorant Garamond', serif; font-size: 31px; font-weight: 700; line-height: 1.06; }
+    .v-title { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 600; line-height: 1.08; }
     .v-author { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
-    .review-panel { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
-    .review-panel-head { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--bronze); font-weight: 700; margin-bottom: 12px; }
+    .review-panel { background: var(--glass-soft); border: 1px solid var(--glass-border); border-radius: 18px; padding: 16px; }
+    .review-panel-head { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bronze); font-weight: 700; margin-bottom: 12px; }
     .review-body { display: flex; align-items: center; gap: 16px; }
     .review-copy { flex: 1; min-width: 0; }
-    .review-note { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 8px; }
+    .review-note { font-size: 13px; color: var(--muted); line-height: 1.55; margin-top: 8px; }
 
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .chip { display: inline-block; font-size: 11px; font-weight: 500; padding: 4px 9px; border-radius: 7px; background: var(--soft); color: var(--ink); }
+    .chip { display: inline-block; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: var(--chip-bg); color: var(--ink); }
     .meta-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; }
 
     /* ================= 10. DASHBOARD, SERVICES & ADMIN ================= */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 22px; }
-    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
-    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.09em; font-weight: 600; }
-    .kpi-val { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; margin-top: 4px; line-height: 1; }
-    .kpi-sub { font-size: 12px; color: var(--bronze); margin-top: 4px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .kpi { border-radius: 20px; padding: 20px 22px; }
+    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+    .kpi-val { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; margin-top: 6px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 12px; color: var(--bronze); margin-top: 6px; font-weight: 500; }
 
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 22px; }
+    .card { border-radius: 22px; padding: 22px; margin-bottom: 22px; }
     .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
-    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 25px; font-weight: 600; }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-    th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    th, td { text-align: left; padding: 13px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 700; }
     tr:last-child td { border-bottom: none; }
 
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .srv-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; transition: 0.2s; }
-    .srv-card:hover { border-color: var(--bronze-soft); transform: translateY(-2px); }
-    .srv-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bronze); font-weight: 700; margin-bottom: 8px; }
-    .srv-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; margin-bottom: 6px; }
-    .srv-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .srv-card { border-radius: 22px; padding: 24px; }
+    .srv-card:hover { transform: translateY(-4px); border-color: var(--bronze); }
+    .srv-tag { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bronze); font-weight: 700; margin-bottom: 8px; }
+    .srv-card h3 { font-family: 'Playfair Display', serif; font-size: 23px; margin-bottom: 8px; }
+    .srv-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
 
     .admin-banner {
-      background: var(--ink); color: #FAF8F4; border-radius: var(--radius);
-      padding: 18px 22px; margin-bottom: 20px;
+      background: linear-gradient(135deg, #1E1916 0%, #2D221B 100%);
+      color: #FAF8F4; border: 1px solid rgba(224, 176, 120, 0.25);
+      border-radius: 22px; padding: 20px 24px; margin-bottom: 20px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .admin-banner h2 { font-family: 'Cormorant Garamond', serif; font-size: 28px; }
+    .admin-banner h2 { font-family: 'Playfair Display', serif; font-size: 28px; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     .tab {
-      min-height: 38px; padding: 0 16px; border-radius: 10px;
-      border: 1px solid var(--line); background: var(--surface);
+      min-height: 40px; padding: 0 18px; border-radius: 12px;
+      border: 1px solid var(--glass-border); background: var(--glass);
       font-size: 13px; font-weight: 600; color: var(--muted);
     }
-    .tab.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+    .tab.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: transparent; }
 
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 18px; }
-    input, select {
-      width: 100%; min-height: 40px; padding: 0 12px;
-      border: 1px solid #D8CFC4; border-radius: 10px;
-      font: 400 13px inherit; background: var(--surface); color: var(--ink);
-    }
-    input:focus, select:focus { outline: none; border-color: var(--bronze); }
-
     .admin-book-list { display: flex; flex-direction: column; gap: 14px; }
-    .admin-book-item { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: var(--bg); display: grid; gap: 12px; }
+    .admin-book-item { border: 1px solid var(--glass-border); border-radius: 16px; padding: 16px; background: var(--glass-soft); display: grid; gap: 12px; }
     .abi-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .abi-rating-row {
       display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+      background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: 12px; padding: 10px 14px;
     }
-    .rating-slider { flex: 1; min-width: 140px; min-height: auto; padding: 0; border: none; accent-color: var(--bronze); cursor: pointer; }
-    .rating-num { width: 72px; text-align: center; font-weight: 700; min-height: 36px; }
+    .rating-slider { flex: 1; min-width: 140px; min-height: auto; padding: 0; border: none; background: transparent; accent-color: var(--bronze); cursor: pointer; }
+    .rating-num { width: 74px; text-align: center; font-weight: 700; min-height: 36px; font-variant-numeric: tabular-nums; }
 
     .modal {
-      width: 100%; max-width: 400px; background: var(--surface);
-      border: 1px solid var(--line); border-radius: 18px; padding: 26px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+      width: 100%; max-width: 410px; border-radius: 24px; padding: 28px 26px;
     }
-    .modal h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; margin-bottom: 4px; }
+    .modal h3 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 4px; }
     .modal .m-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     .modal-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 10px; flex-wrap: wrap; }
 
     .toast {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
-      z-index: 300; background: var(--ink); color: #FFFDF9;
-      padding: 10px 18px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
+      z-index: 320; background: var(--btn-primary-bg); color: var(--btn-primary-text);
+      padding: 11px 20px; border-radius: 99px; font-size: 13px; font-weight: 600;
       opacity: 0; pointer-events: none; transition: 0.25s ease;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.28);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 860px) {
-      .viewer-modal { grid-template-columns: 1fr; max-width: 470px; }
+    @media (max-width: 880px) {
+      .viewer-modal { grid-template-columns: 1fr; max-width: 480px; }
       .viewer-left { border-right: none; border-bottom: 1px solid var(--line); }
       .nav-pills { order: 3; width: 100%; justify-content: flex-start; }
     }
@@ -746,27 +824,34 @@
     }
     @media (max-width: 540px) {
       .user-name { display: none; }
-      .auth-card { padding: 28px 20px; }
+      .auth-card { padding: 32px 20px 24px; }
       .review-body, .review-spotlight { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. EDITORIAL INTRO (2.4s) -->
+  <!-- AMBIENT ATMOSPHERIC MESH -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+  </div>
+
+  <!-- 1. EDITORIAL INTRO SPLASH (2.4s) -->
   <section id="intro" aria-label="Royal Sisters Intro">
     <div class="corner c-tl"></div><div class="corner c-tr"></div>
     <div class="corner c-bl"></div><div class="corner c-br"></div>
-    <div class="intro-stage">
+    <div class="intro-emblem">
       <svg viewBox="0 0 360 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Royal Sisters Books Treasury">
         <g transform="translate(180,102)" text-anchor="middle">
-          <text x="-22" y="28" font-family="'Cormorant Garamond', Georgia, serif" font-size="112" font-weight="600" fill="#9A6332">R</text>
-          <text x="26" y="44" font-family="'Cormorant Garamond', Georgia, serif" font-size="112" font-weight="600" fill="#9A6332">S</text>
-          <path d="M0 64 C-5 56,-14 56,-14 63 C-14 70,0 78,0 78 C0 78,14 70,14 63 C14 56,5 56,0 64 Z" fill="#9A6332" transform="scale(0.62) translate(0,42)"/>
+          <text x="-22" y="28" font-family="'Cormorant Garamond', Georgia, serif" font-size="112" font-weight="600" fill="var(--logo-monogram)">R</text>
+          <text x="26" y="44" font-family="'Cormorant Garamond', Georgia, serif" font-size="112" font-weight="600" fill="var(--logo-monogram)">S</text>
+          <path d="M0 64 C-5 56,-14 56,-14 63 C-14 70,0 78,0 78 C0 78,14 70,14 63 C14 56,5 56,0 64 Z" fill="var(--logo-monogram)" transform="scale(0.62) translate(0,42)"/>
         </g>
-        <text x="180" y="226" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="56" fill="#752B2B">Royal Sisters</text>
-        <text x="180" y="266" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="24" font-weight="600" fill="#1C1917">Books Treasury</text>
-        <text x="180" y="294" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.4" letter-spacing="1.4" fill="#6E655E">AESTHETIC PRINTABLES | DESIGNED STICKERS | CURATED GIFT HAMPERS</text>
+        <text x="180" y="226" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="56" fill="var(--logo-script)">Royal Sisters</text>
+        <text x="180" y="266" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="24" font-weight="600" fill="var(--logo-ink)">Books Treasury</text>
+        <text x="180" y="294" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="8.4" letter-spacing="1.4" fill="var(--logo-muted)">AESTHETIC PRINTABLES | DESIGNED STICKERS | CURATED GIFT HAMPERS</text>
       </svg>
     </div>
     <div class="intro-stamp">@treasure.in.books</div>
@@ -774,9 +859,16 @@
     <button class="skip-btn" id="skip-intro" type="button">Skip</button>
   </section>
 
-  <!-- STANDALONE SYNCHRONOUS INTRO CONTROLLER (NEVER FREEZES) -->
+  <!-- STANDALONE SYNCHRONOUS INTRO & THEME BOOTSTRAPPER (NEVER FREEZES) -->
   <script>
     (function () {
+      try {
+        var savedTheme = localStorage.getItem("rs_theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (e) {}
+
       var introEl = document.getElementById("intro");
       var skipBtn = document.getElementById("skip-intro");
       var timer = null;
@@ -798,24 +890,25 @@
     })();
   </script>
 
-  <!-- 2. LOGIN VIEW (READY BENEATH INTRO) -->
+  <!-- 2. LOGIN SCREEN (READY BENEATH INTRO) -->
   <main id="login-view">
-    <div class="auth-card">
+    <div class="auth-card glass-panel">
+      <button class="icon-btn auth-theme-pos theme-toggle-btn" type="button" title="Toggle Dark / Light Mode" aria-label="Toggle Dark or Light Mode"></button>
       <div class="auth-logo">
         <svg viewBox="0 0 360 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Royal Sisters Books Treasury">
           <g transform="translate(180,102)" text-anchor="middle">
-            <text x="-22" y="28" font-family="'Cormorant Garamond', Georgia, serif" font-size="112" font-weight="600" fill="#9A6332">R</text>
-            <text x="26" y="44" font-family="'Cormorant Garamond', Georgia, serif" font-size="112" font-weight="600" fill="#9A6332">S</text>
-            <path d="M0 64 C-5 56,-14 56,-14 63 C-14 70,0 78,0 78 C0 78,14 70,14 63 C14 56,5 56,0 64 Z" fill="#9A6332" transform="scale(0.62) translate(0,42)"/>
+            <text x="-22" y="28" font-family="'Cormorant Garamond', Georgia, serif" font-size="112" font-weight="600" fill="var(--logo-monogram)">R</text>
+            <text x="26" y="44" font-family="'Cormorant Garamond', Georgia, serif" font-size="112" font-weight="600" fill="var(--logo-monogram)">S</text>
+            <path d="M0 64 C-5 56,-14 56,-14 63 C-14 70,0 78,0 78 C0 78,14 70,14 63 C14 56,5 56,0 64 Z" fill="var(--logo-monogram)" transform="scale(0.62) translate(0,42)"/>
           </g>
-          <text x="180" y="226" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="56" fill="#752B2B">Royal Sisters</text>
-          <text x="180" y="266" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="24" font-weight="600" fill="#1C1917">Books Treasury</text>
-          <text x="180" y="294" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.4" letter-spacing="1.4" fill="#6E655E">AESTHETIC PRINTABLES | DESIGNED STICKERS | CURATED GIFT HAMPERS</text>
+          <text x="180" y="226" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="56" fill="var(--logo-script)">Royal Sisters</text>
+          <text x="180" y="266" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="24" font-weight="600" fill="var(--logo-ink)">Books Treasury</text>
+          <text x="180" y="294" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="8.4" letter-spacing="1.4" fill="var(--logo-muted)">AESTHETIC PRINTABLES | DESIGNED STICKERS | CURATED GIFT HAMPERS</text>
         </svg>
       </div>
       <p class="eyebrow">Publishing &amp; Author Portal</p>
       <h1>Welcome Back</h1>
-      <p class="auth-sub">Sign in to browse our published books, editorial reviews, publishing desk, and author dashboard.</p>
+      <p class="auth-sub">Sign in to explore our published catalog, editorial verdicts, publishing desk, and author dashboard.</p>
 
       <button id="google-login-btn" class="google-btn" type="button">
         <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
@@ -842,9 +935,9 @@
     <header class="topbar">
       <div class="brand-mini">
         <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="80" height="80" rx="16" fill="#FAF8F4" stroke="#E6DFD5"/>
-          <text x="29" y="52" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="40" font-weight="700" fill="#9A6332">R</text>
-          <text x="51" y="58" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="40" font-weight="700" fill="#752B2B">S</text>
+          <rect width="80" height="80" rx="18" fill="var(--glass-soft)" stroke="var(--glass-border)" stroke-width="2"/>
+          <text x="29" y="52" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="40" font-weight="700" fill="var(--logo-monogram)">R</text>
+          <text x="51" y="58" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="40" font-weight="700" fill="var(--logo-script)">S</text>
         </svg>
         <div>
           <div class="brand-title">Royal Sisters</div>
@@ -860,12 +953,13 @@
       </nav>
 
       <div class="user-area">
+        <button class="icon-btn theme-toggle-btn" type="button" title="Toggle Dark / Light Mode" aria-label="Toggle Dark or Light Mode"></button>
         <div class="profile-pill">
           <div id="user-avatar-box" class="avatar">R</div>
           <span id="user-name" class="user-name">Author</span>
         </div>
-        <!-- Subtle 32x32 Admin Shield Icon right next to Google Profile -->
-        <button id="admin-trigger" class="admin-icon-btn" type="button" title="Admin Panel" aria-label="Admin Panel">
+        <!-- Subtle Admin Shield Icon right next to Google Profile -->
+        <button id="admin-trigger" class="icon-btn" type="button" title="Admin Panel" aria-label="Admin Panel">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             <path d="M9 12l2 2 4-4"/>
@@ -875,7 +969,7 @@
       </div>
     </header>
 
-    <!-- PAGE 1: SOME PUBLISHED BOOKS BY US & BOOK REVIEW BY US -->
+    <!-- TAB 1: SOME PUBLISHED BOOKS BY US & BOOK REVIEW BY US -->
     <div id="page-published" class="container">
       <div class="section-head">
         <div>
@@ -888,7 +982,7 @@
         </a>
       </div>
 
-      <div class="publish-cta-banner">
+      <div class="publish-cta-banner glass-panel">
         <div>
           <h3>Want to publish your own book?</h3>
           <p>Submit your manuscript details to receive your official Royal Sisters Order ID and connect directly on Instagram.</p>
@@ -900,37 +994,45 @@
         <div class="search-box">
           <input id="book-search" type="search" placeholder="Search title or author..." aria-label="Search books" />
         </div>
-        <div id="author-filter-bar" class="filter-bar"></div>
+        <div id="category-filter-bar" class="filter-bar">
+          <button class="filter-pill active" data-cat="All" type="button">All</button>
+          <button class="filter-pill" data-cat="Bestsellers" type="button">Bestsellers</button>
+          <button class="filter-pill" data-cat="Romance" type="button">Romance</button>
+          <button class="filter-pill" data-cat="Thriller/Mystery" type="button">Thriller / Mystery</button>
+        </div>
       </div>
 
       <div id="books-grid" class="books-grid"></div>
 
-      <!-- BOOK REVIEW BY US SPOTLIGHT SECTION -->
-      <div style="margin-top: 48px; padding-top: 34px; border-top: 1px solid var(--line);">
+      <!-- BOOK REVIEW BY US GLASS SPOTLIGHT SECTION -->
+      <div style="margin-top: 52px; padding-top: 36px; border-top: 1px solid var(--line);">
         <div class="section-head">
           <div>
             <p class="eyebrow">Editorial Ratings &amp; Verdicts</p>
             <h2>Book Review By Us</h2>
           </div>
+          <div style="min-width: 240px;">
+            <select id="review-book-select" aria-label="Select book for spotlight review"></select>
+          </div>
         </div>
 
         <div class="tier-legend">
-          <span class="tier-badge" style="color:#C99700; background:rgba(245,197,66,0.16);">9.5–10 PERFECT READ</span>
-          <span class="tier-badge" style="color:#15803D; background:rgba(34,197,94,0.13);">8.0–9.4 MUST READ · ROYAL SISTERS' CHOICE</span>
-          <span class="tier-badge" style="color:#2563EB; background:rgba(59,130,246,0.12);">7.0–7.9 CAN READ</span>
-          <span class="tier-badge" style="color:#DB2777; background:rgba(236,72,153,0.12);">6.0–6.9 AVERAGE</span>
-          <span class="tier-badge" style="color:#DC2626; background:rgba(239,68,68,0.12);">0–5.9 TRASH</span>
+          <span class="tier-badge" style="color:#E5A817; background:rgba(245,184,46,0.16);">9.5–10.0 PERFECT READ</span>
+          <span class="tier-badge" style="color:#22C55E; background:rgba(34,197,94,0.14);">8.0–9.4 MUST READ · ROYAL SISTERS' CHOICE</span>
+          <span class="tier-badge" style="color:#3B82F6; background:rgba(59,130,246,0.14);">7.0–7.9 CAN READ</span>
+          <span class="tier-badge" style="color:#EC4899; background:rgba(236,72,153,0.14);">6.0–6.9 AVERAGE</span>
+          <span class="tier-badge" style="color:#EF4444; background:rgba(239,68,68,0.14);">0.0–5.9 TRASH</span>
         </div>
 
-        <!-- 144px Featured Spotlight Meter -->
-        <div id="review-spotlight" class="review-spotlight"></div>
+        <!-- 148px Featured Spotlight Meter -->
+        <div id="review-spotlight" class="review-spotlight glass-panel"></div>
 
         <!-- All Books Review Cards -->
         <div id="reviews-grid" class="reviews-grid"></div>
       </div>
     </div>
 
-    <!-- PAGE 2: PUBLISH YOUR BOOK (CUSTOM WEB3FORMS PAGE) -->
+    <!-- TAB 2: PUBLISH YOUR BOOK (CUSTOM WEB3FORMS PAGE) -->
     <div id="page-publish" class="container hidden">
       <div class="pub-wrap">
         <div class="section-head">
@@ -941,11 +1043,11 @@
           </div>
         </div>
 
-        <div id="pub-form-card" class="pub-card">
+        <div id="pub-form-card" class="pub-card glass-panel">
           <form id="publish-book-form">
             <div class="pub-grid">
               <div class="pub-field">
-                <label for="pf-name">Name *</label>
+                <label for="pf-name">Your Name *</label>
                 <input id="pf-name" name="name" placeholder="Your Full Name" required />
               </div>
               <div class="pub-field">
@@ -959,42 +1061,30 @@
               <div class="pub-field">
                 <label for="pf-type">Book Type *</label>
                 <select id="pf-type" name="book_type" required>
-                  <option value="">Select Genre</option>
-                  <option value="Romance">Romance</option>
-                  <option value="Dark Romance">Dark Romance</option>
-                  <option value="Fantasy">Fantasy</option>
-                  <option value="Thriller & Mystery">Thriller &amp; Mystery</option>
-                  <option value="Fiction">Fiction</option>
-                  <option value="Poetry">Poetry</option>
-                  <option value="Non-Fiction">Non-Fiction</option>
-                  <option value="Other">Other</option>
+                  <option value="">Select Format</option>
+                  <option value="Paperback">Paperback</option>
+                  <option value="Hardcover">Hardcover</option>
+                  <option value="eBook / Kindle">eBook / Kindle</option>
+                  <option value="Complete Bundle">Complete Bundle</option>
                 </select>
               </div>
 
               <div class="pub-field pub-full">
-                <label>Hard Cover Edition? *</label>
+                <label>Hard Cover Option *</label>
                 <div class="radio-cards">
                   <label class="radio-card">
-                    <input type="radio" name="hard_cover" value="Yes - Hardcover" required />
-                    <span>Yes - Hardcover</span>
+                    <input type="radio" name="hard_cover" value="Yes - Premium Hardcover" required />
+                    <span>Yes - Premium Hardcover</span>
                   </label>
                   <label class="radio-card">
-                    <input type="radio" name="hard_cover" value="Paperback Only" checked />
-                    <span>Paperback Only</span>
-                  </label>
-                  <label class="radio-card">
-                    <input type="radio" name="hard_cover" value="Both Hardcover & Paperback" />
-                    <span>Both Hardcover &amp; Paperback</span>
-                  </label>
-                  <label class="radio-card">
-                    <input type="radio" name="hard_cover" value="eBook / Kindle Only" />
-                    <span>eBook / Kindle Only</span>
+                    <input type="radio" name="hard_cover" value="No - Paperback or Digital" checked />
+                    <span>No - Paperback or Digital</span>
                   </label>
                 </div>
               </div>
 
               <div class="pub-field pub-full">
-                <label>Book PDF (Upload or Drive Link)</label>
+                <label>Book PDF (Upload or Google Drive Link)</label>
                 <label class="pdf-drop" for="pf-pdf">
                   <input id="pf-pdf" type="file" accept=".pdf,application/pdf" />
                   <strong style="font-size:13.5px; color:var(--ink);">Click to select your Book PDF (.pdf)</strong>
@@ -1004,69 +1094,69 @@
               </div>
 
               <div class="pub-field pub-full">
-                <label for="pf-details">Book Details (Blurb, Page/Word Count &amp; Notes) *</label>
-                <textarea id="pf-details" name="book_details" placeholder="Share your book blurb, approximate page/word count, release timeline, or PR/swag box requests..." required></textarea>
+                <label for="pf-details">Book Details / Blurb *</label>
+                <textarea id="pf-details" name="book_details" placeholder="Share your book blurb, genre, approximate page/word count, release timeline, or PR/swag box requests..." required></textarea>
               </div>
             </div>
 
             <p id="pf-err" class="err-msg"></p>
             <div style="margin-top: 14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
               <span style="font-size:12px; color:var(--muted);">Official Order ID generated instantly upon submission.</span>
-              <button id="pf-submit-btn" class="btn-primary" type="submit" style="min-width:210px;">Submit Publishing Request</button>
+              <button id="pf-submit-btn" class="btn-primary" type="submit" style="min-width:220px;">Submit Publishing Request</button>
             </div>
           </form>
         </div>
 
-        <!-- Official Order Confirmation Receipt -->
-        <div id="pub-receipt-card" class="pub-card hidden">
+        <!-- Official Glass Receipt Card -->
+        <div id="pub-receipt-card" class="pub-card glass-panel hidden">
           <div class="receipt-head">
             <div>
-              <p class="eyebrow" style="color:#15803D;">Order Confirmed</p>
-              <h3 style="font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:700;">Official Publishing Receipt</h3>
+              <p class="eyebrow" style="color:#22C55E;">Order Confirmed</p>
+              <h3 style="font-family:'Playfair Display',serif; font-size:30px; font-weight:600;">Official Publishing Receipt</h3>
             </div>
             <div id="rcpt-order-id" class="order-id-pill">ORDER ID: RS-PUB-000000</div>
           </div>
 
           <div class="step-strip">
-            <strong>Next Steps:</strong> 1. Tap <strong>Copy All Credentials</strong> &rarr; 2. Tap <strong>DM @treasure.in.books</strong>, paste your credentials &amp; attach your Book PDF.
+            <strong>Next Steps:</strong> 1. Tap <strong>Copy All Credentials</strong> &rarr; 2. Tap <strong>DM @treasure.in.books on Instagram</strong>, paste your credentials &amp; attach your Book PDF.
           </div>
 
           <div id="rcpt-summary" class="receipt-grid"></div>
 
           <div class="receipt-actions">
             <button id="copy-creds-btn" class="btn-primary" type="button">Copy All Credentials</button>
-            <a class="btn btn-ig" href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener">DM @treasure.in.books</a>
+            <a class="btn btn-ig" href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener">DM @treasure.in.books on Instagram</a>
             <button id="submit-another-btn" class="btn-outline" type="button">Submit Another Book</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- PAGE 3: AUTHOR DASHBOARD -->
+    <!-- TAB 3: AUTHOR DASHBOARD -->
     <div id="page-dashboard" class="container hidden">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Author Analytics</p>
+          <p class="eyebrow">Author Profile · Z A &amp; Catalog Summary</p>
           <h2>Author Dashboard</h2>
         </div>
-        <div style="min-width: 220px;">
+        <div style="min-width: 230px;">
           <select id="dash-author-select" aria-label="Filter by Author"></select>
         </div>
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi"><div class="kpi-label">Books Published</div><div class="kpi-val" id="kpi-books">0</div><div class="kpi-sub">Active Catalog</div></div>
-        <div class="kpi"><div class="kpi-label">Total Sales</div><div class="kpi-val" id="kpi-sales">0</div><div class="kpi-sub">Copies Sold</div></div>
-        <div class="kpi"><div class="kpi-label">Live Channels</div><div class="kpi-val" id="kpi-channels">0</div><div class="kpi-sub">Storefronts</div></div>
-        <div class="kpi"><div class="kpi-label">Active Orders &amp; Campaigns</div><div class="kpi-val" id="kpi-campaigns">0</div><div class="kpi-sub">PR, Tours &amp; Orders</div></div>
+        <div class="kpi glass-panel"><div class="kpi-label">Books Published</div><div class="kpi-val" id="kpi-books">0</div><div class="kpi-sub">Active Catalog</div></div>
+        <div class="kpi glass-panel"><div class="kpi-label">Total Sales</div><div class="kpi-val" id="kpi-sales">0</div><div class="kpi-sub">Copies Sold</div></div>
+        <div class="kpi glass-panel"><div class="kpi-label">Distribution Channels</div><div class="kpi-val" id="kpi-channels">0</div><div class="kpi-sub">Live Platforms</div></div>
+        <div class="kpi glass-panel"><div class="kpi-label">Active Campaigns</div><div class="kpi-val" id="kpi-campaigns">0</div><div class="kpi-sub">PR, Tours &amp; Orders</div></div>
       </div>
 
-      <div class="card">
+      <div class="card glass-panel">
         <div class="card-head"><h3 class="card-title">Published Books &amp; Availability</h3></div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Book Title</th><th>Author</th><th>Rating</th><th>Sales</th><th>Availability</th><th>Status</th></tr>
+              <tr><th>Book Title</th><th>Author</th><th>Score</th><th>Sales</th><th>Availability</th><th>Status</th></tr>
             </thead>
             <tbody id="dash-books-body"></tbody>
           </table>
@@ -1074,7 +1164,7 @@
       </div>
     </div>
 
-    <!-- PAGE 4: SERVICES -->
+    <!-- TAB 4: SERVICES -->
     <div id="page-services" class="container hidden">
       <div class="section-head">
         <div>
@@ -1083,14 +1173,14 @@
         </div>
       </div>
       <div class="services-grid">
-        <div class="srv-card"><div class="srv-tag">Print Studio</div><h3>Book Printing &amp; Printables</h3><p>Paperback and hardcover book printing, aesthetic printables, designed stickers, and curated gift hampers.</p></div>
-        <div class="srv-card"><div class="srv-tag">Editorial</div><h3>Cover Design &amp; Editing</h3><p>Custom book cover design, developmental editing, copyediting, proofreading, and interior formatting.</p></div>
-        <div class="srv-card"><div class="srv-tag">Distribution</div><h3>Publishing &amp; Distribution</h3><p>Complete indie publishing setup across Kindle Unlimited, Amazon Paperback, and direct reader stores.</p></div>
-        <div class="srv-card"><div class="srv-tag">Marketing</div><h3>Marketing &amp; PR/Swag Boxes</h3><p>Book tours, release day promotions, verified book reviews, and bespoke PR &amp; swag box campaigns.</p></div>
-        <div class="srv-card"><div class="srv-tag">Community</div><h3>ARC &amp; Street Team Management</h3><p>Advance Reader Copy distribution, street team coordination, and launch-week reader engagement.</p></div>
-        <div class="srv-card"><div class="srv-tag">Social Media</div><h3>Content Pull-Up</h3><p>Tropes reveals, blurb cards, reels, and themed book marketing templates for indie authors.</p></div>
+        <div class="srv-card glass-panel"><div class="srv-tag">Print Studio</div><h3>Printing &amp; Printables</h3><p>Paperback and hardcover book printing, aesthetic printables, designed stickers, and curated gift hampers.</p></div>
+        <div class="srv-card glass-panel"><div class="srv-tag">Editorial</div><h3>Cover Design &amp; Editing</h3><p>Custom book cover design, developmental editing, copyediting, proofreading, and interior formatting.</p></div>
+        <div class="srv-card glass-panel"><div class="srv-tag">Distribution</div><h3>Publishing &amp; Distribution</h3><p>Complete indie publishing setup across Kindle Unlimited, Amazon Paperback, and direct reader stores.</p></div>
+        <div class="srv-card glass-panel"><div class="srv-tag">Marketing</div><h3>Marketing &amp; PR/Swag Boxes</h3><p>Book tours, release day promotions, verified book reviews, and bespoke PR &amp; swag box campaigns.</p></div>
+        <div class="srv-card glass-panel"><div class="srv-tag">Community</div><h3>ARC &amp; Street Team Management</h3><p>Advance Reader Copy distribution, street team coordination, and launch-week reader engagement.</p></div>
+        <div class="srv-card glass-panel"><div class="srv-tag">Social Media</div><h3>Content Pull-Up</h3><p>Tropes reveals, blurb cards, reels, and themed book marketing templates for indie authors.</p></div>
       </div>
-      <div class="publish-cta-banner" style="margin-top:24px;">
+      <div class="publish-cta-banner glass-panel" style="margin-top:24px;">
         <div>
           <h3>Ready to launch your book with Royal Sisters?</h3>
           <p>Fill out our publishing form to get your official Order ID and start your campaign.</p>
@@ -1099,28 +1189,28 @@
       </div>
     </div>
 
-    <!-- PAGE 5: ADMIN PANEL -->
+    <!-- TAB 5: ADMIN PANEL -->
     <div id="page-admin" class="container hidden">
       <div class="admin-banner">
         <div>
-          <p class="eyebrow" style="color:#E5C199;">Royal Sisters Control</p>
+          <p class="eyebrow" style="color:#E0B078;">Royal Sisters Control</p>
           <h2>Admin Panel</h2>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-sm" id="admin-back-btn" type="button">Back to Portal</button>
-          <button class="btn-sm btn-danger" id="admin-lock-btn" type="button">Lock Admin</button>
+          <button class="btn-sm" id="admin-back-btn" type="button" style="color:#FAF8F4; border-color:rgba(255,255,255,0.22);">Back to Portal</button>
+          <button class="btn-sm btn-danger" id="admin-lock-btn" type="button" style="border-color:rgba(217,107,107,0.4);">Lock Admin</button>
         </div>
       </div>
 
       <div class="tabs">
-        <button class="tab active" data-atab="atab-books" type="button">Books &amp; Ratings</button>
+        <button class="tab active" data-atab="atab-books" type="button">Authors &amp; Books</button>
         <button class="tab" data-atab="atab-queue" type="button">Publishing Orders &amp; Queue</button>
         <button class="tab" data-atab="atab-sec" type="button">Security</button>
       </div>
 
-      <!-- ADMIN TAB 1: BOOKS & RATINGS -->
-      <div id="atab-books" class="card">
-        <div class="card-head"><h3 class="card-title">Add New Book</h3></div>
+      <!-- ADMIN TAB 1: AUTHORS & BOOKS -->
+      <div id="atab-books" class="card glass-panel">
+        <div class="card-head"><h3 class="card-title">Add New 3D Book</h3></div>
         <form id="add-book-form">
           <div class="form-grid">
             <input id="f-title" placeholder="Book Title *" required />
@@ -1149,12 +1239,12 @@
           </div>
         </form>
 
-        <div class="card-head" style="margin-top:20px;"><h3 class="card-title">Manage Books, Sales &amp; Live Ratings</h3></div>
+        <div class="card-head" style="margin-top:22px;"><h3 class="card-title">Manage Books, Sales &amp; Live Ratings</h3></div>
         <div id="admin-book-list" class="admin-book-list"></div>
       </div>
 
       <!-- ADMIN TAB 2: PUBLISHING ORDERS & QUEUE -->
-      <div id="atab-queue" class="card hidden">
+      <div id="atab-queue" class="card glass-panel hidden">
         <div class="card-head"><h3 class="card-title">Incoming Publishing Orders</h3></div>
         <div class="table-wrap" style="margin-bottom:24px;">
           <table>
@@ -1172,21 +1262,21 @@
       </div>
 
       <!-- ADMIN TAB 3: SECURITY -->
-      <div id="atab-sec" class="card hidden">
+      <div id="atab-sec" class="card glass-panel hidden">
         <div class="card-head"><h3 class="card-title">Admin Security</h3></div>
         <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Admin Username: <strong>ROYAL</strong>. Update your admin password below.</p>
         <form id="sec-form" style="display:flex; gap:10px; max-width:460px; flex-wrap:wrap;">
           <input id="sec-new-pass" type="password" placeholder="New Admin Password (min 4 chars)" required style="flex:1; min-width:200px;" />
           <button class="btn-primary" type="submit">Update Password</button>
         </form>
-        <p id="sec-msg" style="font-size:12.5px; color:#15803D; margin-top:10px;"></p>
+        <p id="sec-msg" style="font-size:12.5px; color:#22C55E; margin-top:10px;"></p>
       </div>
     </div>
   </section>
 
   <!-- 4. 3D BOOK INSPECTOR MODAL -->
   <div id="viewer-modal" class="modal-bg hidden">
-    <div class="viewer-modal">
+    <div class="viewer-modal glass-panel">
       <div class="viewer-left">
         <div id="viewer-stage" class="viewer-stage"></div>
         <div class="viewer-controls">
@@ -1231,7 +1321,7 @@
           </div>
           <div style="text-align:right;">
             <span class="meta-label">Copies Sold</span>
-            <div id="v-sales" style="font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; line-height:1.1;"></div>
+            <div id="v-sales" style="font-family:'Playfair Display',serif; font-size:26px; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums;"></div>
           </div>
         </div>
       </div>
@@ -1240,7 +1330,7 @@
 
   <!-- 5. ADMIN LOGIN / RESET MODAL -->
   <div id="admin-modal" class="modal-bg hidden">
-    <div class="modal">
+    <div class="modal glass-panel">
       <div id="modal-login-box">
         <h3>Admin Access</h3>
         <p class="m-sub">Sign in with your Royal Sisters admin credentials.</p>
@@ -1277,10 +1367,32 @@
   <!-- TOAST -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- MAIN APPLICATION SCRIPT (STANDARD SCRIPT — ZERO MODULE/CORS ISSUES) -->
+  <!-- MAIN APPLICATION SCRIPT -->
   <script>
     (function () {
-      /* === 1. SAFE HTML ESCAPER & TOAST === */
+      /* === 1. THEME TOGGLE (LIGHT / DARK GLASS) === */
+      var sunSVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      var moonSVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+      function syncThemeIcons() {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        document.querySelectorAll(".theme-toggle-btn").forEach(function (btn) {
+          btn.innerHTML = isDark ? sunSVG : moonSVG;
+          btn.title = isDark ? "Switch to Light Mode" : "Switch to Dark Mode";
+        });
+      }
+      function toggleTheme() {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("rs_theme", next); } catch (e) {}
+        syncThemeIcons();
+      }
+      document.querySelectorAll(".theme-toggle-btn").forEach(function (btn) {
+        btn.addEventListener("click", toggleTheme);
+      });
+      syncThemeIcons();
+
+      /* === 2. SAFE HTML ESCAPER, TOAST & CLIPBOARD === */
       function esc(str) {
         return String(str == null ? "" : str)
           .replace(/&/g, "&amp;")
@@ -1299,7 +1411,7 @@
         t._timer = setTimeout(function () { t.classList.remove("show"); }, 2400);
       }
 
-      function copyText(text) {
+      function copyText(text, btnEl) {
         var ta = document.createElement("textarea");
         ta.value = text;
         ta.style.position = "fixed";
@@ -1312,25 +1424,26 @@
         document.body.removeChild(ta);
         if (copied) {
           showToast("Copied all credentials ✓");
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast("Copied all credentials ✓");
-          }).catch(function () {
-            showToast("Unable to copy — please select text manually.");
-          });
+          if (btnEl) {
+            var orig = btnEl.textContent;
+            btnEl.textContent = "Copied!";
+            setTimeout(function () { btnEl.textContent = orig; }, 1800);
+          }
+        } else {
+          showToast("Unable to copy — please select text manually.");
         }
       }
 
-      /* === 2. 5-TIER RATING SYSTEM & LUXURY GLOWING TIRE-RING METER === */
+      /* === 3. 5-TIER RATING SYSTEM & 148px/64px LUXURY TIRE-RING METER === */
       var gaugeUid = 0;
 
       function getRatingTier(score) {
         var s = Math.max(0, Math.min(10, Number(score) || 0));
-        if (s >= 9.5) return { label: "PERFECT READ", short: "PERFECT READ", color: "#F5C542", accent: "#C99700", glow: "rgba(245,197,66,0.68)", bg: "rgba(245,197,66,0.16)" };
-        if (s >= 8.0) return { label: "MUST READ · ROYAL SISTERS' CHOICE", short: "MUST READ", color: "#22C55E", accent: "#15803D", glow: "rgba(34,197,94,0.62)", bg: "rgba(34,197,94,0.13)" };
-        if (s >= 7.0) return { label: "CAN READ", short: "CAN READ", color: "#3B82F6", accent: "#2563EB", glow: "rgba(59,130,246,0.62)", bg: "rgba(59,130,246,0.12)" };
-        if (s >= 6.0) return { label: "AVERAGE", short: "AVERAGE", color: "#EC4899", accent: "#DB2777", glow: "rgba(236,72,153,0.62)", bg: "rgba(236,72,153,0.12)" };
-        return { label: "TRASH", short: "TRASH", color: "#EF4444", accent: "#DC2626", glow: "rgba(239,68,68,0.62)", bg: "rgba(239,68,68,0.12)" };
+        if (s >= 9.5) return { label: "PERFECT READ", short: "PERFECT READ", color: "#F5B82E", accent: "#E5A817", glow: "rgba(245,184,46,0.68)", bg: "rgba(245,184,46,0.16)" };
+        if (s >= 8.0) return { label: "MUST READ · ROYAL SISTERS' CHOICE", short: "MUST READ", color: "#22C55E", accent: "#22C55E", glow: "rgba(34,197,94,0.62)", bg: "rgba(34,197,94,0.14)" };
+        if (s >= 7.0) return { label: "CAN READ", short: "CAN READ", color: "#3B82F6", accent: "#3B82F6", glow: "rgba(59,130,246,0.62)", bg: "rgba(59,130,246,0.14)" };
+        if (s >= 6.0) return { label: "AVERAGE", short: "AVERAGE", color: "#EC4899", accent: "#EC4899", glow: "rgba(236,72,153,0.62)", bg: "rgba(236,72,153,0.14)" };
+        return { label: "TRASH", short: "TRASH", color: "#EF4444", accent: "#EF4444", glow: "rgba(239,68,68,0.62)", bg: "rgba(239,68,68,0.14)" };
       }
 
       function createTireGaugeSVG(score, size) {
@@ -1362,7 +1475,7 @@
         }
 
         return (
-          '<div class="tire-gauge" style="width:' + size + 'px; height:' + size + 'px; box-shadow: 0 10px 26px rgba(24,21,19,0.26), 0 0 ' + (compact ? 12 : 24) + 'px ' + tier.glow + ';">' +
+          '<div class="tire-gauge" style="width:' + size + 'px; height:' + size + 'px; box-shadow: 0 10px 28px rgba(0,0,0,0.34), 0 0 ' + (compact ? 12 : 26) + 'px ' + tier.glow + ';">' +
             '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
               '<defs>' +
                 '<radialGradient id="' + uid + '-dial" cx="35%" cy="30%" r="75%">' +
@@ -1383,14 +1496,14 @@
               '<circle cx="' + cx + '" cy="' + cx + '" r="' + innerR + '" fill="url(#' + uid + '-dial)" stroke="rgba(255,245,228,0.14)" stroke-width="1" />' +
             '</svg>' +
             '<div class="tire-center">' +
-              '<span class="tire-score" style="font-size:' + (compact ? "15.5px" : (size >= 130 ? "34px" : "24px")) + '; text-shadow: 0 0 12px ' + tier.glow + ';">' + s.toFixed(1) + '</span>' +
+              '<span class="tire-score" style="font-size:' + (compact ? "15.5px" : (size >= 130 ? "35px" : "24px")) + '; text-shadow: 0 0 12px ' + tier.glow + ';">' + s.toFixed(1) + '</span>' +
               '<span class="tire-sub" style="font-size:' + (compact ? "7px" : "10px") + ';">/ 10</span>' +
             '</div>' +
           '</div>'
         );
       }
 
-      /* === 3. COVER THEMES & 15 REAL @treasure.in.books TITLES === */
+      /* === 4. COVER THEMES & ALL 15 REAL @treasure.in.books TITLES === */
       var THEMES = {
         teal:      { c1: "#0B3F4C", c2: "#1A827C", tc: "#FFF9EE" },
         crimson:   { c1: "#7A141C", c2: "#C43B29", tc: "#FFF8F0" },
@@ -1411,26 +1524,26 @@
       var ADMIN_USER = "ROYAL";
       var RESET_CODE = "SISTERSROYAL786";
       var WEB3FORMS_KEY = "faf7f435-2bbe-4bee-9ac4-290c28072d62";
-      var STORAGE_KEY = "rs_treasury_v6";
+      var STORAGE_KEY = "rs_treasury_v7";
 
       var DEFAULT_STATE = {
         adminPass: "ROYAL_SIS786",
         books: [
-          { id: 1, title: "Before She Remembered", series: "The Myth of Us · Duology #1", author: "Adhiti Aravind", handle: "@adhiti_mywritings", theme: "teal", rating: 9.6, review: "A luminous romantic fantasy with unforgettable emotional depth—he waited a century for her, and every page glows.", excerpt: "Across lifetimes and forgotten promises, the ocean kept their secret. She only had to remember the voice that had waited a hundred years.", tropes: ["Modern Romantic Fantasy", "Second-Chance Love", "Reincarnation", "Slow Burn"], sales: 510, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 2, title: "Beyond The Vows", series: "The Silent Bride Duology · Book 2", author: "Dr. Supriya P.L.", handle: "@author_supriya83", theme: "crimson", rating: 9.5, review: "A richly woven bestseller that balances aching devotion with fiery resilience. Unputdownable from the first chapter.", excerpt: "The vows were spoken in silence, yet the truth between them echoed louder than every tradition meant to keep them apart.", tropes: ["Bestseller Romance", "Indian Drama", "Devotion", "Emotional"], sales: 780, channels: ["Kindle Unlimited", "Amazon"], status: "Bestseller" },
-          { id: 3, title: "Not My Little Sister", series: "Volume 1", author: "Zaria Khader", handle: "@zk_author", theme: "blush", rating: 9.1, review: "Sweet, witty, and brimming with slow-burn tension—a standout contemporary romance from our paperback book tour.", excerpt: "She was always his best friend's little sister—until one summer evening changed every rule he had sworn to live by.", tropes: ["Best Friend's Sister", "Contemporary Romance", "Paperback Book Tour"], sales: 440, channels: ["Kindle Unlimited", "Amazon", "Paperback"], status: "Published" },
-          { id: 4, title: "Sky Meets The Shore", series: "The Meets Trilogy · Book 3", author: "L. Swiss Methios", handle: "@l.swiss.methios", theme: "sunset", rating: 8.9, review: "A sweeping, cinematic trilogy finale where love and sacrifice collide against a divided nation.", excerpt: "He saved the widow by becoming her truth; she saved the world by standing beside him as the tide turned crimson.", tropes: ["Epic Romance", "Trilogy Finale", "Book Tour"], sales: 390, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 5, title: "Loving To Hate Him", series: "Standalone", author: "IV_Writer 2015", handle: "@iv_writer2015", theme: "lavender", rating: 8.7, review: "Sharp banter, desi romance charm, and high-stakes romantic suspense that keeps you turning pages late into the night.", excerpt: "An enemies-to-lovers clash wrapped in forced proximity—neither of them expected the rivalry to turn into their safest harbor.", tropes: ["Indian Desi Romance", "Romantic Suspense", "Enemies to Lovers", "Forced Proximity"], sales: 340, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 6, title: "Twisted Desires", series: "Forbidden Obsessions · Book 1", author: "Author Tara", handle: "@treasure.in.books", theme: "maroon", rating: 9.2, review: "Atmospheric, intense, and royally addictive—an unforgettable dark-edged romance that owned our book tour.", excerpt: "Behind velvet curtains and gilded promises lay an obsession neither of them could outrun—nor truly wished to escape.", tropes: ["Forbidden Obsession", "Royal Romance", "Book Tour"], sales: 470, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 7, title: "The Heart That Ran", series: "Hearts in Hiding · Book 3", author: "ShaBee", handle: "@shabee_novel_author", theme: "velvet", rating: 9.0, review: "Tender, fierce, and deeply moving—ShaBee delivers an emotional triumph that lingers long after the final page.", excerpt: "She ran from the only home her heart knew, only to discover that some loves wait patiently at the edge of every sunset.", tropes: ["Emotional Romance", "Hearts in Hiding", "Second Chances"], sales: 360, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 8, title: "An Unexpected Life Companion", series: "Standalone Romance", author: "IV_Writer 2015", handle: "@iv_writer2015", theme: "twilight", rating: 8.8, review: "Warm, heartfelt, and tender—a single-dad professor romance that balances quiet longing with undeniable chemistry.", excerpt: "Between lecture halls and lullabies, neither of them planned on finding a lifelong companion in the most unexpected heart.", tropes: ["Single Dad", "Professor × Student", "Slow Burn", "Found Family"], sales: 315, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 9, title: "Style and Spark", series: "Contemporary Seduction", author: "R.J. Naik", handle: "@r_j_naik_", theme: "coral", rating: 8.4, review: "Glamorous, bold, and crackling with magnetic chemistry—a fast-paced contemporary romance full of flair.", excerpt: "Under sunset city lights and high-fashion spotlights, one glance ignited a spark neither of them could pretend away.", tropes: ["Contemporary Romance", "Glamour", "Seduction", "High Chemistry"], sales: 295, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 10, title: "The Maladies of Life", series: "Bangalore Murder Mystery", author: "Sharath \"Da Saint\" Shivani", handle: "@sshivani_dasaint", theme: "noir", rating: 9.3, review: "Gripping, atmospheric, and razor-sharp—a deeply emotional murder mystery set against modern Bangalore.", excerpt: "Every clue hides a secret. Every secret hides a killer. In the neon rain of Bangalore, the truth comes at a fatal price.", tropes: ["Murder Mystery", "Modern Bangalore", "Noir Thriller", "Character-Driven"], sales: 410, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 11, title: "Hey, It's Cupid Calling", series: "Contemporary Rom-Com", author: "IV_Writer", handle: "@iv_writer2015", theme: "mocha", rating: 7.8, review: "Charming, witty, and cozy—Ira Rao's journey from guarded pessimist back to love is pure rom-com delight.", excerpt: "Ira Rao was a diehard romantic in the past, but a pessimist at heart—until Cupid dialed her number at the worst possible moment.", tropes: ["Rom-Com", "Witty Banter", "Grumpy × Sunshine", "Contemporary"], sales: 280, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
-          { id: 12, title: "The United Nations Conspiracy", series: "Geopolitical Thriller", author: "Sharath \"Da Saint\" Shivani", handle: "@sshivani_dasaint", theme: "thriller", rating: 8.6, review: "Relentless, high-octane, and cinematic—a ticking-clock thriller that refuses to let you catch your breath.", excerpt: "Twenty-four hours. One city. One bio-weapon. No second chances. The fate of nations rests on a single covert move.", tropes: ["Geopolitical Thriller", "High-Octane", "Ticking Clock", "Action"], sales: 465, channels: ["Amazon", "Kindle Unlimited"], status: "Published" },
-          { id: 13, title: "Fated Hearts", series: "Dublin Sisters · Book 4", author: "Hayat Khan", handle: "@hayatkhan_theauthor", theme: "maroon", rating: 9.4, review: "Poetic, healing, and deeply romantic—two broken souls bound by fate in a story that stays etched in your heart.", excerpt: "A tale of two broken souls, bound by fate, learning to heal their hearts and find love where they least expected it.", tropes: ["Fated Love", "Healing Romance", "Dublin Sisters", "PR Box Edition"], sales: 530, channels: ["Kindle Unlimited", "Amazon", "PR Box"], status: "Published" },
-          { id: 14, title: "The Promise For Forever", series: "The Silent Bride Duology · Book 1", author: "Dr. Supriya P.L.", handle: "@author_supriya83", theme: "obsidian", rating: 9.6, review: "Opulent, mysterious, and intensely emotional—an unforgettable opening to The Silent Bride Duology.", excerpt: "Behind the gilded masquerade lay a promise whispered for eternity—and a love powerful enough to rewrite destiny.", tropes: ["Silent Bride Duology", "Masquerade", "Intense Romance", "Royal Drama"], sales: 690, channels: ["Kindle Unlimited", "Amazon"], status: "Bestseller" },
-          { id: 15, title: "In The Stars", series: "Celestial Romance", author: "Zaria Khader", handle: "@zk_author", theme: "celestial", rating: 9.2, review: "Dreamy, star-crossed, and swoon-worthy—a luminous romance about two souls reunited in a different lifetime.", excerpt: "Reunited in a different lifetime, they looked up at the same constellation and remembered every promise written in the stars.", tropes: ["Celestial Romance", "Reincarnation", "Star-Crossed", "Emotional"], sales: 425, channels: ["Kindle Unlimited", "Amazon"], status: "Published" }
+          { id: 1, title: "Before She Remembered", series: "The Myth of Us · Duology #1", author: "Adhiti Aravind", handle: "@adhiti_mywritings", category: "Romance", theme: "teal", rating: 9.6, review: "A luminous romantic fantasy with unforgettable emotional depth—he waited a century for her, and every page glows.", excerpt: "Across lifetimes and forgotten promises, the ocean kept their secret. She only had to remember the voice that had waited a hundred years.", tropes: ["Modern Romantic Fantasy", "Second-Chance Love", "Reincarnation", "Slow Burn"], sales: 510, channels: ["Kindle Unlimited", "Amazon"], status: "Bestseller" },
+          { id: 2, title: "Beyond The Vows", series: "The Silent Bride Duology · Book 2", author: "Dr. Supriya P.L.", handle: "@author_supriya83", category: "Romance", theme: "crimson", rating: 9.5, review: "A richly woven bestseller that balances aching devotion with fiery resilience. Unputdownable from the first chapter.", excerpt: "The vows were spoken in silence, yet the truth between them echoed louder than every tradition meant to keep them apart.", tropes: ["Bestseller Romance", "Indian Drama", "Devotion", "Emotional"], sales: 780, channels: ["Kindle Unlimited", "Amazon"], status: "Bestseller" },
+          { id: 3, title: "Not My Little Sister", series: "Volume 1", author: "Zaria Khader", handle: "@zk_author", category: "Romance", theme: "blush", rating: 8.9, review: "Sweet, witty, and brimming with slow-burn tension—a standout contemporary romance from our paperback book tour.", excerpt: "She was always his best friend's little sister—until one summer evening changed every rule he had sworn to live by.", tropes: ["Best Friend's Sister", "Contemporary Romance", "Paperback Book Tour"], sales: 440, channels: ["Kindle Unlimited", "Amazon", "Paperback"], status: "Published" },
+          { id: 4, title: "Sky Meets The Shore", series: "The Meets Trilogy · Book 3", author: "L. Swiss Methios", handle: "@l.swiss.methios", category: "Romance", theme: "sunset", rating: 9.1, review: "A sweeping, cinematic trilogy finale where love and sacrifice collide against a divided nation.", excerpt: "He saved the widow by becoming her truth; she saved the world by standing beside him as the tide turned crimson.", tropes: ["Epic Romance", "Trilogy Finale", "Book Tour"], sales: 390, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
+          { id: 5, title: "Loving To Hate Him", series: "Standalone", author: "IV_Writer 2015", handle: "@iv_writer2015", category: "Romance", theme: "lavender", rating: 8.6, review: "Sharp banter, desi romance charm, and high-stakes romantic suspense that keeps you turning pages late into the night.", excerpt: "An enemies-to-lovers clash wrapped in forced proximity—neither of them expected the rivalry to turn into their safest harbor.", tropes: ["Indian Desi Romance", "Romantic Suspense", "Enemies to Lovers", "Forced Proximity"], sales: 340, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
+          { id: 6, title: "Twisted Desires", series: "Forbidden Obsessions · Book 1", author: "Author Tara", handle: "@treasure.in.books", category: "Romance", theme: "maroon", rating: 8.8, review: "Atmospheric, intense, and royally addictive—an unforgettable dark-edged romance that owned our book tour.", excerpt: "Behind velvet curtains and gilded promises lay an obsession neither of them could outrun—nor truly wished to escape.", tropes: ["Forbidden Obsession", "Royal Romance", "Book Tour"], sales: 470, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
+          { id: 7, title: "The Heart That Ran", series: "Hearts in Hiding · Book 3", author: "ShaBee", handle: "@shabee_novel_author", category: "Romance", theme: "velvet", rating: 9.2, review: "Tender, fierce, and deeply moving—ShaBee delivers an emotional triumph that lingers long after the final page.", excerpt: "She ran from the only home her heart knew, only to discover that some loves wait patiently at the edge of every sunset.", tropes: ["Emotional Romance", "Hearts in Hiding", "Second Chances"], sales: 360, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
+          { id: 8, title: "An Unexpected Life Companion", series: "Standalone Romance", author: "IV_Writer 2015", handle: "@iv_writer2015", category: "Romance", theme: "twilight", rating: 8.7, review: "Warm, heartfelt, and tender—a single-dad professor romance that balances quiet longing with undeniable chemistry.", excerpt: "Between lecture halls and lullabies, neither of them planned on finding a lifelong companion in the most unexpected heart.", tropes: ["Single Dad", "Professor × Student", "Slow Burn", "Found Family"], sales: 315, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
+          { id: 9, title: "Style and Spark", series: "Contemporary Seduction", author: "R.J. Naik", handle: "@r_j_naik_", category: "Romance", theme: "coral", rating: 7.8, review: "Glamorous, bold, and crackling with magnetic chemistry—a fast-paced contemporary romance full of flair.", excerpt: "Under sunset city lights and high-fashion spotlights, one glance ignited a spark neither of them could pretend away.", tropes: ["Contemporary Romance", "Glamour", "Seduction", "High Chemistry"], sales: 295, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
+          { id: 10, title: "The Maladies of Life", series: "Bangalore Murder Mystery", author: "Sharath \"Da Saint\" Shivani", handle: "@sshivani_dasaint", category: "Thriller/Mystery", theme: "noir", rating: 9.4, review: "Gripping, atmospheric, and razor-sharp—a deeply emotional murder mystery set against modern Bangalore.", excerpt: "Every clue hides a secret. Every secret hides a killer. In the neon rain of Bangalore, the truth comes at a fatal price.", tropes: ["Murder Mystery", "Modern Bangalore", "Noir Thriller", "Character-Driven"], sales: 410, channels: ["Kindle Unlimited", "Amazon"], status: "Bestseller" },
+          { id: 11, title: "Hey, It's Cupid Calling", series: "Contemporary Rom-Com", author: "IV_Writer", handle: "@iv_writer2015", category: "Romance", theme: "mocha", rating: 8.4, review: "Charming, witty, and cozy—Ira Rao's journey from guarded pessimist back to love is pure rom-com delight.", excerpt: "Ira Rao was a diehard romantic in the past, but a pessimist at heart—until Cupid dialed her number at the worst possible moment.", tropes: ["Rom-Com", "Witty Banter", "Grumpy × Sunshine", "Contemporary"], sales: 280, channels: ["Kindle Unlimited", "Amazon"], status: "Published" },
+          { id: 12, title: "The United Nations Conspiracy", series: "Geopolitical Thriller", author: "Sharath \"Da Saint\" Shivani", handle: "@sshivani_dasaint", category: "Thriller/Mystery", theme: "thriller", rating: 9.0, review: "Relentless, high-octane, and cinematic—a ticking-clock thriller that refuses to let you catch your breath.", excerpt: "Twenty-four hours. One city. One bio-weapon. No second chances. The fate of nations rests on a single covert move.", tropes: ["Geopolitical Thriller", "High-Octane", "Ticking Clock", "Action"], sales: 465, channels: ["Amazon", "Kindle Unlimited"], status: "Published" },
+          { id: 13, title: "Fated Hearts", series: "Dublin Sisters · Book 4", author: "Hayat Khan", handle: "@hayatkhan_theauthor", category: "Romance", theme: "maroon", rating: 9.3, review: "Poetic, healing, and deeply romantic—two broken souls bound by fate in a story that stays etched in your heart.", excerpt: "A tale of two broken souls, bound by fate, learning to heal their hearts and find love where they least expected it.", tropes: ["Fated Love", "Healing Romance", "Dublin Sisters", "PR Box Edition"], sales: 530, channels: ["Kindle Unlimited", "Amazon", "PR Box"], status: "Bestseller" },
+          { id: 14, title: "The Promise For Forever", series: "The Silent Bride Duology · Book 1", author: "Dr. Supriya P.L.", handle: "@author_supriya83", category: "Romance", theme: "obsidian", rating: 9.6, review: "Opulent, mysterious, and intensely emotional—an unforgettable opening to The Silent Bride Duology.", excerpt: "Behind the gilded masquerade lay a promise whispered for eternity—and a love powerful enough to rewrite destiny.", tropes: ["Silent Bride Duology", "Masquerade", "Intense Romance", "Royal Drama"], sales: 690, channels: ["Kindle Unlimited", "Amazon"], status: "Bestseller" },
+          { id: 15, title: "In The Stars", series: "Celestial Romance", author: "Zaria Khader", handle: "@zk_author", category: "Romance", theme: "celestial", rating: 8.9, review: "Dreamy, star-crossed, and swoon-worthy—a luminous romance about two souls reunited in a different lifetime.", excerpt: "Reunited in a different lifetime, they looked up at the same constellation and remembered every promise written in the stars.", tropes: ["Celestial Romance", "Reincarnation", "Star-Crossed", "Emotional"], sales: 425, channels: ["Kindle Unlimited", "Amazon"], status: "Published" }
         ],
         queue: [
           { id: 1, client: "Dr. Supriya P.L.", service: "Bestseller PR & Swag Box Campaign", status: "Active" },
@@ -1450,7 +1563,7 @@
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
 
-      var activeAuthorFilter = "All";
+      var activeCat = "All";
       var searchQuery = "";
       var spotlightBookId = state.books[0] ? state.books[0].id : 1;
       var adminUnlocked = false;
@@ -1462,12 +1575,12 @@
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         if (fbDb && fbRef && fbSet) {
-          fbSet(fbRef(fbDb, "royalSistersTreasuryV6"), state).catch(function () {});
+          fbSet(fbRef(fbDb, "royalSistersTreasuryV7"), state).catch(function () {});
         }
         renderAll();
       }
 
-      /* === 4. OPTIONAL NON-BLOCKING DYNAMIC FIREBASE === */
+      /* === 5. SAFE NON-BLOCKING DYNAMIC FIREBASE === */
       async function initFirebaseSafely() {
         try {
           var firebaseConfig = {
@@ -1502,7 +1615,7 @@
             }
           });
 
-          dbMod.get(dbMod.ref(fbDb, "royalSistersTreasuryV6")).then(function (snap) {
+          dbMod.get(dbMod.ref(fbDb, "royalSistersTreasuryV7")).then(function (snap) {
             if (snap.exists() && Array.isArray(snap.val().books)) {
               state = Object.assign({}, DEFAULT_STATE, snap.val());
               if (!Array.isArray(state.submissions)) state.submissions = [];
@@ -1515,7 +1628,7 @@
       }
       initFirebaseSafely();
 
-      /* === 5. VIEW & NAVIGATION === */
+      /* === 6. VIEW & NAVIGATION === */
       var loginView = document.getElementById("login-view");
       var appView = document.getElementById("app-view");
       var pages = {
@@ -1573,7 +1686,7 @@
 
       document.getElementById("preview-btn").addEventListener("click", function () {
         previewMode = true;
-        openPortal("Royal Preview", "");
+        openPortal("Z A (Preview)", "");
       });
 
       document.getElementById("logout-btn").addEventListener("click", function () {
@@ -1593,7 +1706,7 @@
         switchPage("publish"); window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
-      /* === 6. 3D HARDCOVER HTML BUILDER === */
+      /* === 7. 3D HARDCOVER HTML BUILDER === */
       function createBook3DHTML(b, delaySec) {
         var t = THEMES[b.theme] || THEMES.maroon;
         var delayStyle = delaySec != null ? "animation-delay:-" + delaySec + "s;" : "";
@@ -1647,31 +1760,27 @@
         );
       }
 
-      /* === 7. RENDER ALL SECTIONS === */
+      /* === 8. RENDER ALL SECTIONS === */
       function renderAll() {
         var books = state.books || [];
         var queue = state.queue || [];
         var orders = state.submissions || [];
         var authors = Array.from(new Set(books.map(function (b) { return b.author; })));
 
-        // Author Filter Pills
-        var filterBar = document.getElementById("author-filter-bar");
-        filterBar.innerHTML = ["All"].concat(authors).map(function (a) {
-          return '<button class="filter-pill ' + (activeAuthorFilter === a ? "active" : "") + '" data-author="' + esc(a) + '" type="button">' + (a === "All" ? "All Authors" : esc(a)) + '</button>';
-        }).join("");
-
         // Filtered Books Grid
         var q = searchQuery.trim().toLowerCase();
         var visibleBooks = books.filter(function (b) {
-          var matchAuthor = activeAuthorFilter === "All" || b.author === activeAuthorFilter;
+          var matchCat = activeCat === "All" ||
+            (activeCat === "Bestsellers" && (b.status === "Bestseller" || Number(b.rating) >= 9.3)) ||
+            (b.category === activeCat);
           var matchSearch = !q || b.title.toLowerCase().indexOf(q) !== -1 || b.author.toLowerCase().indexOf(q) !== -1;
-          return matchAuthor && matchSearch;
+          return matchCat && matchSearch;
         });
 
         document.getElementById("books-grid").innerHTML = visibleBooks.length ? visibleBooks.map(function (b, idx) {
           var tier = getRatingTier(b.rating);
           return (
-            '<article class="book-card">' +
+            '<article class="book-card glass-panel">' +
               '<div class="card-ring-wrap">' + createTireGaugeSVG(b.rating, 64) + '</div>' +
               '<div class="card-book-stage" data-open-id="' + b.id + '" data-mode="closed">' +
                 createBook3DHTML(b, (idx * 1.35).toFixed(2)) +
@@ -1679,8 +1788,9 @@
               '</div>' +
               '<h3 class="card-title-txt">' + esc(b.title) + '</h3>' +
               '<p class="card-author-txt">' + esc(b.author) + '</p>' +
+              '<p class="card-genre-txt">' + esc(b.category || "Romance") + ' · ' + esc(b.status || "Published") + '</p>' +
               '<div class="card-tier-wrap">' +
-                '<span class="tier-badge" style="color:' + tier.accent + '; background:' + tier.bg + '; box-shadow:0 0 10px ' + tier.glow + ';">' + esc(tier.short) + '</span>' +
+                '<span class="tier-badge" style="color:' + tier.accent + '; background:' + tier.bg + '; box-shadow:0 0 12px ' + tier.glow + ';">' + esc(tier.short) + '</span>' +
               '</div>' +
               '<div class="card-actions">' +
                 '<button class="btn-primary" data-open-id="' + b.id + '" data-mode="open" type="button">Open Book</button>' +
@@ -1690,20 +1800,26 @@
           );
         }).join("") : '<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:28px;">No matching books found.</p>';
 
-        // Book Review By Us — 144px Spotlight + Cards
+        // Book Review By Us — Dropdown + 148px Spotlight + Cards
+        var revSel = document.getElementById("review-book-select");
+        revSel.innerHTML = books.map(function (b) {
+          return '<option value="' + b.id + '">' + esc(b.title) + ' — ' + Number(b.rating).toFixed(1) + '</option>';
+        }).join("");
+
         var spotBook = books.find(function (b) { return b.id === spotlightBookId; }) || books[0];
         if (spotBook) {
           spotlightBookId = spotBook.id;
+          revSel.value = String(spotBook.id);
           var st = getRatingTier(spotBook.rating);
           document.getElementById("review-spotlight").innerHTML =
-            createTireGaugeSVG(spotBook.rating, 144) +
+            createTireGaugeSVG(spotBook.rating, 148) +
             '<div class="rs-copy">' +
               '<p class="eyebrow">Featured Editorial Verdict</p>' +
               '<h3>' + esc(spotBook.title) + '</h3>' +
               '<p class="rc-author">By ' + esc(spotBook.author) + ' · ' + esc(spotBook.series || "Royal Sisters") + '</p>' +
-              '<span class="tier-badge" style="color:' + st.accent + '; background:' + st.bg + '; box-shadow:0 0 12px ' + st.glow + ';">' + esc(st.label) + '</span>' +
+              '<span class="tier-badge" style="color:' + st.accent + '; background:' + st.bg + '; box-shadow:0 0 14px ' + st.glow + ';">' + esc(st.label) + '</span>' +
               '<p class="rc-note">“' + esc(spotBook.review) + '”</p>' +
-              '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+              '<div style="display:flex; gap:10px; flex-wrap:wrap;">' +
                 '<button class="btn-primary" data-open-id="' + spotBook.id + '" data-mode="open" type="button">Open Book</button>' +
                 '<button class="btn-outline" data-open-id="' + spotBook.id + '" data-mode="closed" type="button">Details</button>' +
               '</div>' +
@@ -1713,7 +1829,7 @@
         document.getElementById("reviews-grid").innerHTML = books.map(function (b) {
           var tier = getRatingTier(b.rating);
           return (
-            '<article class="review-card ' + (b.id === spotlightBookId ? "selected" : "") + '" data-spot-id="' + b.id + '">' +
+            '<article class="review-card glass-panel ' + (b.id === spotlightBookId ? "selected" : "") + '" data-spot-id="' + b.id + '">' +
               createTireGaugeSVG(b.rating, 76) +
               '<div class="rc-body">' +
                 '<h3 class="rc-title">' + esc(b.title) + '</h3>' +
@@ -1740,7 +1856,7 @@
             '<div class="admin-book-item">' +
               '<div class="abi-top">' +
                 '<div>' +
-                  '<strong style="font-family:\'Cormorant Garamond\',serif; font-size:21px;">' + esc(b.title) + '</strong>' +
+                  '<strong style="font-family:\'Playfair Display\',serif; font-size:20px;">' + esc(b.title) + '</strong>' +
                   '<span style="font-size:12.5px; color:var(--muted); margin-left:6px;">by ' + esc(b.author) + '</span>' +
                 '</div>' +
                 '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
@@ -1808,8 +1924,8 @@
             '<tr>' +
               '<td><strong>' + esc(b.title) + '</strong></td>' +
               '<td>' + esc(b.author) + '</td>' +
-              '<td><span class="tier-badge" style="color:' + tier.accent + '; background:' + tier.bg + ';">' + Number(b.rating).toFixed(1) + ' · ' + esc(tier.short) + '</span></td>' +
-              '<td><strong>' + Number(b.sales || 0).toLocaleString() + '</strong></td>' +
+              '<td><span class="tier-badge" style="color:' + tier.accent + '; background:' + tier.bg + '; box-shadow:0 0 8px ' + tier.glow + ';">' + Number(b.rating).toFixed(1) + ' · ' + esc(tier.short) + '</span></td>' +
+              '<td><strong style="font-variant-numeric:tabular-nums;">' + Number(b.sales || 0).toLocaleString() + '</strong></td>' +
               '<td>' + (b.channels || []).map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join("") + '</td>' +
               '<td><span class="chip">' + esc(b.status || "Published") + '</span></td>' +
             '</tr>'
@@ -1818,16 +1934,24 @@
       }
       document.getElementById("dash-author-select").addEventListener("change", renderDashboard);
 
-      /* === 8. FILTER, SEARCH & CARD DELEGATION === */
+      /* === 9. FILTER, SEARCH & SPOTLIGHT INTERACTIONS === */
       document.getElementById("book-search").addEventListener("input", function (e) {
         searchQuery = e.target.value;
         renderAll();
       });
 
-      document.getElementById("author-filter-bar").addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-author]");
+      document.getElementById("category-filter-bar").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-cat]");
         if (!btn) return;
-        activeAuthorFilter = btn.dataset.author;
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll("#category-filter-bar .filter-pill").forEach(function (p) {
+          p.classList.toggle("active", p.dataset.cat === activeCat);
+        });
+        renderAll();
+      });
+
+      document.getElementById("review-book-select").addEventListener("change", function (e) {
+        spotlightBookId = Number(e.target.value);
         renderAll();
       });
 
@@ -1846,7 +1970,7 @@
         renderAll();
       });
 
-      /* === 9. 3D BOOK INSPECTOR MODAL (DRAG, AUTO-SPIN & 3D OPEN BOOK) === */
+      /* === 10. 3D BOOK INSPECTOR MODAL (DRAG, AUTO-SPIN & 3D OPEN BOOK) === */
       var viewerModal = document.getElementById("viewer-modal");
       var viewerStage = document.getElementById("viewer-stage");
       var toggleOpenBtn = document.getElementById("toggle-open-btn");
@@ -1958,7 +2082,7 @@
       });
       viewerStage.addEventListener("pointerup", function () { dragging = false; });
 
-      /* === 10. PUBLISH YOUR BOOK FORM (WEB3FORMS + ORDER ID RECEIPT) === */
+      /* === 11. PUBLISH YOUR BOOK FORM (WEB3FORMS + ORDER ID RECEIPT) === */
       function generateOrderId() {
         var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
         var code = "";
@@ -2016,7 +2140,7 @@
           authorName: document.getElementById("pf-author").value.trim(),
           bookName: document.getElementById("pf-book").value.trim(),
           bookType: document.getElementById("pf-type").value,
-          hardCover: hcChecked ? hcChecked.value : "Paperback Only",
+          hardCover: hcChecked ? hcChecked.value : "No - Paperback or Digital",
           pdfInfo: pdfInfo,
           bookDetails: document.getElementById("pf-details").value.trim(),
           status: "New"
@@ -2055,7 +2179,7 @@
         lastReceiptText = formatOrderCredentials(orderObj);
         document.getElementById("rcpt-order-id").textContent = "ORDER ID: " + orderObj.orderId;
         document.getElementById("rcpt-summary").innerHTML = [
-          ["Name", orderObj.name],
+          ["Your Name", orderObj.name],
           ["Author Name", orderObj.authorName],
           ["Book Name", orderObj.bookName],
           ["Book Type", orderObj.bookType],
@@ -2072,7 +2196,7 @@
       });
 
       document.getElementById("copy-creds-btn").addEventListener("click", function () {
-        if (lastReceiptText) copyText(lastReceiptText);
+        if (lastReceiptText) copyText(lastReceiptText, this);
       });
 
       document.getElementById("submit-another-btn").addEventListener("click", function () {
@@ -2082,7 +2206,7 @@
         document.getElementById("pub-form-card").classList.remove("hidden");
       });
 
-      /* === 11. ADMIN PANEL ACTIONS & AUTH === */
+      /* === 12. ADMIN PANEL ACTIONS & AUTH === */
       document.getElementById("admin-book-list").addEventListener("click", function (e) {
         var btn = e.target.closest("button[data-action]");
         if (!btn) return;
@@ -2134,7 +2258,7 @@
           sub.status = flow[(flow.indexOf(sub.status) + 1) % flow.length];
           saveState();
         } else if (btn.dataset.action === "order-copy") {
-          copyText(formatOrderCredentials(sub));
+          copyText(formatOrderCredentials(sub), btn);
         }
       });
 
@@ -2146,6 +2270,7 @@
           author: document.getElementById("f-author").value.trim(),
           handle: "@treasure.in.books",
           series: "Royal Sisters Edition",
+          category: "Romance",
           sales: Number(document.getElementById("f-sales").value) || 0,
           channels: document.getElementById("f-channels").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean),
           rating: Math.max(0, Math.min(10, Number(document.getElementById("f-rating").value) || 8.5)),
