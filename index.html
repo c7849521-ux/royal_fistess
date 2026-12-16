@@ -4,9 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Royal Sisters — Books Treasury</title>
+
+  <!-- Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial & Calligraphic Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --bg: #FAF8F4;
@@ -14,247 +20,407 @@
       --ink: #1C1917;
       --muted: #6E655E;
       --bronze: #9A6332;
-      --burgundy: #752B2B;
+      --bronze-soft: #C79A6B;
+      --burgundy: #7A2626;
       --line: #E6DFD5;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
       color: var(--ink);
       min-height: 100dvh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 1. Editorial Intro Screen */
-    #intro {
+    .font-serif-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-script { font-family: 'Great Vibes', cursive; }
+    .font-playfair { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Subtle warm ivory paper grain texture */
+    .paper-grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* =========================================
+       CINEMATIC BRAND INTRO (3.2s CHOREOGRAPHY)
+       ========================================= */
+    #intro-stage {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 50% 46%, rgba(199, 154, 107, 0.14) 0%, rgba(250, 248, 244, 0) 58%),
+        var(--bg);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.75s ease;
     }
-    #intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .intro-logo {
-      width: min(260px, 68vw);
-      height: auto;
-      mix-blend-mode: multiply;
+
+    #intro-stage.exit {
       opacity: 0;
-      transform: translateY(10px) scale(0.97);
-      animation: logoReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform: translateY(-14px);
+      visibility: hidden;
+      pointer-events: none;
     }
-    .intro-bar {
-      width: 110px;
+
+    /* Editorial corner hairlines */
+    .corner-frame {
+      position: fixed;
+      inset: clamp(14px, 3vw, 28px);
+      pointer-events: none;
+    }
+    .corner {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      opacity: 0;
+      animation: cornerIn 0.7s ease 0.1s forwards;
+    }
+    .corner.tl { top: 0; left: 0; border-top: 1px solid var(--bronze-soft); border-left: 1px solid var(--bronze-soft); }
+    .corner.tr { top: 0; right: 0; border-top: 1px solid var(--bronze-soft); border-right: 1px solid var(--bronze-soft); }
+    .corner.bl { bottom: 0; left: 0; border-bottom: 1px solid var(--bronze-soft); border-left: 1px solid var(--bronze-soft); }
+    .corner.br { bottom: 0; right: 0; border-bottom: 1px solid var(--bronze-soft); border-right: 1px solid var(--bronze-soft); }
+
+    @keyframes cornerIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 0.75; transform: scale(1); }
+    }
+
+    /* Intro SVG staged animations */
+    .intro-crest {
+      width: min(360px, 88vw);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .anim-monogram {
+      opacity: 0;
+      transform-origin: center;
+      transform: scale(0.9);
+      animation: monogramSettle 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+    @keyframes monogramSettle {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Metallic diagonal bronze/gold sheen sweeping across monogram */
+    .sheen-sweep {
+      transform: translateX(-260px);
+      animation: sheenMove 1.15s cubic-bezier(0.4, 0, 0.2, 1) 0.75s forwards;
+    }
+    @keyframes sheenMove {
+      to { transform: translateX(320px); }
+    }
+
+    .anim-heart {
+      opacity: 0;
+      transform-origin: 200px 142px;
+      transform: scale(0.3);
+      animation: heartPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 1.05s forwards;
+    }
+    @keyframes heartPop {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .anim-script {
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(10px);
+      animation: scriptGlide 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+    }
+    @keyframes scriptGlide {
+      to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+    }
+
+    .anim-sub {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeUp 0.65s ease 1.75s forwards;
+    }
+
+    .anim-tagline {
+      opacity: 0;
+      letter-spacing: 0.24em;
+      animation: taglineExpand 0.8s cubic-bezier(0.22, 1, 0.36, 1) 2.0s forwards;
+    }
+    @keyframes taglineExpand {
+      to { opacity: 1; letter-spacing: 0.11em; }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hairline progress bar */
+    .intro-progress {
+      width: 112px;
       height: 1.5px;
       background: var(--line);
-      margin-top: 28px;
+      margin-top: 24px;
       overflow: hidden;
       opacity: 0;
-      animation: fadeOnly 0.5s ease 0.5s forwards;
+      animation: fadeUp 0.4s ease 0.4s forwards;
     }
-    .intro-bar span {
+    .intro-progress span {
       display: block;
       height: 100%;
-      width: 0;
+      width: 0%;
       background: var(--bronze);
-      animation: loadBar 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
+      animation: barFill 2.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
     }
-    @keyframes logoReveal { to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes fadeOnly { to { opacity: 1; } }
-    @keyframes loadBar { to { width: 100%; } }
+    @keyframes barFill {
+      to { width: 100%; }
+    }
 
-    /* 2. Login View */
-    .view {
+    /* =========================================
+       VIEWS & EDITORIAL CARD TRANSITIONS
+       ========================================= */
+    .app-view {
+      position: relative;
+      z-index: 10;
       min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
       opacity: 0;
-      transition: opacity 0.6s ease;
+      transform: translateY(8px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
-    .view.active { opacity: 1; }
-    .hidden { display: none !important; }
+    .app-view.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hidden-view {
+      display: none !important;
+    }
 
-    .auth-card {
-      width: 100%;
-      max-width: 410px;
+    .editorial-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 40px 32px;
-      text-align: center;
-      box-shadow: 0 12px 36px rgba(28, 25, 23, 0.04);
+      box-shadow: 0 14px 40px rgba(28, 25, 23, 0.045);
     }
-    .card-logo {
-      width: 150px;
-      height: auto;
-      mix-blend-mode: multiply;
-      margin: 0 auto 20px;
-      display: block;
-    }
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--bronze);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(28px, 5vw, 34px);
-      font-weight: 600;
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
-    .sub {
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
+
     .google-btn {
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 13px 18px;
       background: var(--surface);
-      color: var(--ink);
       border: 1px solid #D8CFC4;
-      border-radius: 10px;
-      font: 500 14.5px 'Plus Jakarta Sans', sans-serif;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      color: var(--ink);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
     }
-    .google-btn:hover { background: #FAF7F2; border-color: var(--bronze); }
-    .google-btn:active { transform: scale(0.99); }
-    .google-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .divider {
-      height: 1px;
-      background: var(--line);
-      margin: 26px 0 18px;
+    .google-btn:hover:not(:disabled) {
+      background: #FCFBF9;
+      border-color: var(--bronze);
+      box-shadow: 0 4px 14px rgba(154, 99, 50, 0.09);
     }
-    .tags {
-      font-size: 11.5px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      line-height: 1.6;
+    .google-btn:active:not(:disabled) {
+      transform: scale(0.99);
     }
-    .error-msg {
-      margin-top: 14px;
-      font-size: 12.5px;
-      color: var(--burgundy);
-      min-height: 18px;
-    }
-
-    /* 3. Signed-In Shell (Ready for Dashboard / Portal) */
-    #app-view { flex-direction: column; justify-content: flex-start; padding: 0; }
-    .topbar {
-      width: 100%;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      padding: 12px clamp(16px, 4vw, 40px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand-mini { display: flex; align-items: center; gap: 10px; }
-    .brand-mini img { height: 42px; width: auto; mix-blend-mode: multiply; }
-    .user-box { display: flex; align-items: center; gap: 12px; }
-    .avatar {
-      width: 34px; height: 34px; border-radius: 50%;
-      object-fit: cover; border: 1px solid var(--line);
-    }
-    .user-name { font-size: 13.5px; font-weight: 500; }
-    .out-btn {
-      padding: 7px 13px; border-radius: 8px;
-      border: 1px solid var(--line); background: transparent;
-      font: 500 12.5px inherit; color: var(--muted); cursor: pointer;
-    }
-    .out-btn:hover { border-color: var(--burgundy); color: var(--burgundy); }
-    .welcome-wrap {
-      width: 100%; max-width: 960px; margin: 56px auto; padding: 0 20px; text-align: center;
-    }
-    .welcome-wrap h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(30px, 5vw, 42px); font-weight: 600; margin-bottom: 10px;
-    }
-    .welcome-wrap p { color: var(--muted); font-size: 15px; }
-
-    @media (max-width: 480px) {
-      .auth-card { padding: 32px 22px; }
-      .user-name { display: none; }
+    .google-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
   </style>
 </head>
-<body>
+<body class="paper-grain">
 
-  <!-- Intro Splash -->
-  <section id="intro" aria-label="Loading Royal Sisters">
-    <img src="logo.jpg" alt="Royal Sisters Books Treasury" class="intro-logo" />
-    <div class="intro-bar"><span></span></div>
+  <!-- =========================================================
+       1. CINEMATIC BRAND INTRO OVERLAY
+       ========================================================= -->
+  <section id="intro-stage" aria-label="Royal Sisters Brand Introduction">
+    <div class="corner-frame" aria-hidden="true">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+    </div>
+
+    <!-- Animated Brand Crest Container (populated via JS for clean replayability) -->
+    <div id="intro-logo-mount" class="intro-crest"></div>
+
+    <div class="intro-progress" aria-hidden="true"><span></span></div>
+
+    <button id="skip-intro-btn" type="button"
+      class="fixed bottom-6 right-6 text-xs tracking-widest uppercase text-[#6E655E] hover:text-[#9A6332] px-3 py-2 transition-colors">
+      Skip &rarr;
+    </button>
   </section>
 
-  <!-- Google Login Screen -->
-  <main id="login-view" class="view hidden">
-    <div class="auth-card">
-      <img src="logo.jpg" alt="Royal Sisters Logo" class="card-logo" />
-      <p class="eyebrow">Author &amp; Publishing Portal</p>
-      <h1>Welcome Back</h1>
-      <p class="sub">Sign in to access your Royal Sisters publishing workspace, services, and author dashboard.</p>
+  <!-- =========================================================
+       2. GOOGLE LOGIN SCREEN
+       ========================================================= -->
+  <main id="login-view" class="app-view hidden-view flex items-center justify-center px-5 py-10">
+    <div class="w-full max-w-[430px]">
+      <div class="editorial-card rounded-2xl px-6 py-9 sm:px-9 sm:py-10 text-center">
 
-      <button id="google-login-btn" class="google-btn" type="button">
-        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-          <path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.01 24.01 0 0 0 0 21.56l7.98-6.19z"/>
-          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-        </svg>
-        <span id="btn-text">Continue with Google</span>
-      </button>
+        <!-- Embedded Crisp Inline Logo -->
+        <div id="login-logo-mount" class="w-full max-w-[260px] mx-auto mb-5"></div>
 
-      <p id="auth-error" class="error-msg"></p>
-      <div class="divider"></div>
-      <p class="tags">Publishing &middot; Editing &middot; Printables &middot; PR &amp; ARC Management</p>
+        <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#9A6332] mb-2">
+          Author &amp; Publishing Portal
+        </p>
+
+        <h1 class="font-serif-editorial text-[32px] sm:text-[36px] font-semibold leading-tight text-[#1C1917] mb-2">
+          Welcome Back
+        </h1>
+
+        <p class="text-[14px] leading-relaxed text-[#6E655E] mb-7 max-w-[320px] mx-auto">
+          Sign in to access your Royal Sisters publishing workspace, services, and author dashboard.
+        </p>
+
+        <!-- Official Google Sign-In Button -->
+        <button id="google-login-btn" type="button"
+          class="google-btn w-full rounded-xl py-3.5 px-5 flex items-center justify-center gap-3 text-[14.5px] font-medium">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.01 24.01 0 0 0 0 21.56l7.98-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <span id="login-btn-text">Continue with Google</span>
+        </button>
+
+        <!-- Auth Status / Error + Smart Preview Mode Fallback -->
+        <div id="auth-feedback" class="mt-4 min-h-[20px]">
+          <p id="auth-error" class="text-[12.5px] leading-snug text-[#7A2626] hidden"></p>
+          <button id="preview-mode-btn" type="button"
+            class="hidden mt-3 text-[12.5px] font-medium text-[#9A6332] hover:text-[#7A2626] underline underline-offset-4 transition-colors">
+            Enter Preview Mode &rarr;
+          </button>
+        </div>
+
+        <div class="h-px bg-[#E6DFD5] my-6"></div>
+
+        <p class="text-[11.5px] text-[#6E655E] leading-relaxed tracking-wide">
+          Publishing &middot; Book Editing &middot; Cover Design &middot; Printables &middot; PR &amp; ARC Management
+        </p>
+      </div>
+
+      <!-- Subtle Replay Intro Control -->
+      <div class="mt-4 text-center">
+        <button id="replay-intro-btn" type="button"
+          class="inline-flex items-center gap-1.5 text-[12px] text-[#6E655E] hover:text-[#9A6332] transition-colors py-1 px-2">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          Replay Intro
+        </button>
+      </div>
     </div>
   </main>
 
-  <!-- Authenticated Portal Shell -->
-  <section id="app-view" class="view hidden">
-    <header class="topbar">
-      <div class="brand-mini">
-        <img src="logo.jpg" alt="Royal Sisters" />
-      </div>
-      <div class="user-box">
-        <img id="user-avatar" class="avatar" src="" alt="User" />
-        <span id="user-name" class="user-name"></span>
-        <button id="logout-btn" class="out-btn" type="button">Sign out</button>
+  <!-- =========================================================
+       3. SIGNED-IN PORTAL SHELL
+       ========================================================= -->
+  <section id="portal-view" class="app-view hidden-view flex flex-col">
+    <!-- Clean Light Top Navigation Bar -->
+    <header class="w-full bg-white/95 backdrop-blur-sm border-b border-[#E6DFD5] sticky top-0 z-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <!-- Compact RS Monogram + Brand Name -->
+        <div class="flex items-center gap-2.5">
+          <div id="nav-logo-mount" class="w-9 h-9 flex items-center justify-center shrink-0"></div>
+          <div class="leading-tight">
+            <span class="font-script text-[22px] text-[#7A2626] block -mb-1">Royal Sisters</span>
+            <span class="text-[10px] tracking-[0.16em] uppercase text-[#6E655E]">Books Treasury</span>
+          </div>
+        </div>
+
+        <!-- User Identity & Sign Out -->
+        <div class="flex items-center gap-3">
+          <span id="preview-badge"
+            class="hidden text-[10.5px] font-medium uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FAF4EC] text-[#9A6332] border border-[#E6DFD5]">
+            Preview
+          </span>
+          <div class="flex items-center gap-2.5">
+            <div id="user-avatar-wrap"
+              class="w-8 h-8 rounded-full border border-[#E6DFD5] bg-[#FAF8F4] overflow-hidden flex items-center justify-center text-xs font-semibold text-[#9A6332]">
+            </div>
+            <span id="user-name" class="hidden sm:inline text-[13.5px] font-medium text-[#1C1917] max-w-[160px] truncate"></span>
+          </div>
+          <button id="logout-btn" type="button"
+            class="text-[12.5px] font-medium text-[#6E655E] hover:text-[#7A2626] border border-[#E6DFD5] hover:border-[#7A2626] rounded-lg px-3 py-1.5 transition-colors">
+            Sign out
+          </button>
+        </div>
       </div>
     </header>
-    <div class="welcome-wrap">
-      <p class="eyebrow">Signed In Successfully</p>
-      <h2 id="welcome-title">Welcome to Royal Sisters</h2>
-      <p>Your publishing hub &amp; author dashboard will load here next.</p>
-    </div>
+
+    <!-- Welcome Hero & Understated Portal Placeholder -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-5 py-12 sm:py-16">
+      <div class="text-center mb-10">
+        <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#9A6332] mb-2">
+          Signed In Successfully
+        </p>
+        <h2 id="welcome-heading" class="font-serif-editorial text-[34px] sm:text-[44px] font-semibold text-[#1C1917] leading-tight mb-2">
+          Welcome, Author
+        </h2>
+        <p class="text-[14.5px] text-[#6E655E] max-w-lg mx-auto">
+          Your Royal Sisters publishing workspace is active and ready for your books, campaigns, and author analytics.
+        </p>
+      </div>
+
+      <!-- Understated Dashboard Readiness Card -->
+      <div class="editorial-card rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-[#E6DFD5]">
+          <div>
+            <h3 class="font-serif-editorial text-[24px] font-semibold text-[#1C1917]">
+              Author Dashboard &amp; Publishing Hub Ready
+            </h3>
+            <p class="text-[13px] text-[#6E655E]">
+              Core modules prepared for live data integration
+            </p>
+          </div>
+          <span class="self-start sm:self-center text-[11px] font-medium tracking-wider uppercase px-3 py-1 rounded-full bg-[#FAF8F4] text-[#9A6332] border border-[#E6DFD5]">
+            Workspace Connected
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-[#E6DFD5] bg-[#FAF8F4]/70 p-4">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#9A6332] font-semibold mb-1">Catalog</p>
+            <p class="font-serif-editorial text-[20px] font-semibold text-[#1C1917] mb-1">Books Published</p>
+            <p class="text-[12.5px] text-[#6E655E]">Titles, formats, print editions, and release status.</p>
+          </div>
+          <div class="rounded-xl border border-[#E6DFD5] bg-[#FAF8F4]/70 p-4">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#9A6332] font-semibold mb-1">Performance</p>
+            <p class="font-serif-editorial text-[20px] font-semibold text-[#1C1917] mb-1">Sales Overview</p>
+            <p class="text-[12.5px] text-[#6E655E]">Unit sales, book-wise totals, and periodic tracking.</p>
+          </div>
+          <div class="rounded-xl border border-[#E6DFD5] bg-[#FAF8F4]/70 p-4">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#9A6332] font-semibold mb-1">Distribution</p>
+            <p class="font-serif-editorial text-[20px] font-semibold text-[#1C1917] mb-1">Availability &amp; Campaigns</p>
+            <p class="text-[12.5px] text-[#6E655E]">Storefronts, ARC teams, PR boxes, and promotions.</p>
+          </div>
+        </div>
+      </div>
+    </main>
   </section>
 
+  <!-- =========================================================
+       4. APP LOGIC & FIREBASE v11 MODULAR AUTH
+       ========================================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
     import {
-      getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      onAuthStateChanged,
+      signOut
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
+    // Exact Firebase Configuration
     const firebaseConfig = {
       apiKey: "AIzaSyA0VQwVVH02-oC1KnzIxMvWHGJEVQJe2to",
       authDomain: "royal-fitness-ce778.firebaseapp.com",
@@ -267,56 +433,259 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    getAnalytics(app);
+    try { getAnalytics(app); } catch (_) { /* Analytics optional in sandboxed preview */ }
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
 
-    const intro = document.getElementById("intro");
-    const loginView = document.getElementById("login-view");
-    const appView = document.getElementById("app-view");
-    const loginBtn = document.getElementById("google-login-btn");
-    const btnText = document.getElementById("btn-text");
-    const errEl = document.getElementById("auth-error");
+    /* ---------------------------------------------------------
+       EMBEDDED CRISP INLINE SVG LOGO TEMPLATES
+       (Never breaks on any host or device)
+       --------------------------------------------------------- */
+    function getFullLogoSVG(animated = false) {
+      const uid = animated ? "intro" : "card";
+      return `
+        <svg viewBox="0 0 400 280" class="w-full h-auto block select-none" role="img" aria-label="Royal Sisters — Books Treasury">
+          <defs>
+            <linearGradient id="bronzeGrad-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#AE7642"/>
+              <stop offset="50%" stop-color="#9A6332"/>
+              <stop offset="100%" stop-color="#7D4D23"/>
+            </linearGradient>
+            <linearGradient id="sheenGrad-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#FFF5E4" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="rsClip-${uid}">
+              <rect x="115" y="10" width="175" height="122"/>
+            </clipPath>
+          </defs>
 
-    const showView = (target) => {
-      [loginView, appView].forEach(v => {
-        v.classList.toggle("hidden", v !== target);
-        v.classList.remove("active");
+          <!-- Interlocked Serif Monogram "RS" -->
+          <g class="${animated ? 'anim-monogram' : ''}">
+            <!-- Elegant Serif S positioned behind/intertwined -->
+            <text x="218" y="108" text-anchor="middle"
+              font-family="'Cormorant Garamond', Georgia, serif"
+              font-size="112" font-weight="600"
+              fill="url(#bronzeGrad-${uid})">S</text>
+
+            <!-- High-contrast Serif R slightly overlapping S -->
+            <text x="172" y="106" text-anchor="middle"
+              font-family="'Cormorant Garamond', Georgia, serif"
+              font-size="112" font-weight="600"
+              fill="url(#bronzeGrad-${uid})">R</text>
+
+            <!-- Sweeping calligraphic tail extending from R's leg across S -->
+            <path d="M 190 83 C 204 98, 222 114, 245 117 C 232 121, 211 112, 186 87 Z"
+              fill="url(#bronzeGrad-${uid})"/>
+
+            ${animated ? `
+              <!-- Metallic diagonal sheen sweep -->
+              <g clip-path="url(#rsClip-${uid})">
+                <rect class="sheen-sweep" x="90" y="5" width="75" height="135"
+                  transform="skewX(-22)" fill="url(#sheenGrad-${uid})"/>
+              </g>
+            ` : ""}
+          </g>
+
+          <!-- Small Bronze Heart centered beneath RS -->
+          <path class="${animated ? 'anim-heart' : ''}"
+            d="M200 148.5 C200 148.5 192.5 143.6 192.5 138.8 C192.5 136.3 194.5 134.5 196.8 134.5 C198.3 134.5 199.4 135.3 200 136.4 C200.6 135.3 201.7 134.5 203.2 134.5 C205.5 134.5 207.5 136.3 207.5 138.8 C207.5 143.6 200 148.5 200 148.5 Z"
+            fill="#9A6332"/>
+
+          <!-- Deep Burgundy Calligraphic "Royal Sisters" -->
+          <g class="${animated ? 'anim-script' : ''}">
+            <text x="200" y="198" text-anchor="middle"
+              font-family="'Great Vibes', cursive"
+              font-size="58" fill="#7A2626">Royal Sisters</text>
+          </g>
+
+          <!-- Refined "Books Treasury" -->
+          <g class="${animated ? 'anim-sub' : ''}">
+            <text x="200" y="232" text-anchor="middle"
+              font-family="'Playfair Display', Georgia, serif"
+              font-style="italic" font-size="22" font-weight="500"
+              fill="#1C1917" letter-spacing="0.03em">Books Treasury</text>
+          </g>
+
+          <!-- Crisp Uppercase Serif Tagline -->
+          <text class="${animated ? 'anim-tagline' : ''}" x="200" y="262" text-anchor="middle"
+            font-family="'Cormorant Garamond', Georgia, serif"
+            font-size="9.5" font-weight="600" fill="#1C1917" letter-spacing="0.11em">
+            AESTHETIC PRINTABLES  |  DESIGNED STICKERS  |  CURATED GIFT HAMPERS
+          </text>
+        </svg>
+      `;
+    }
+
+    function getCompactMonogramSVG() {
+      return `
+        <svg viewBox="0 0 64 64" class="w-full h-full block" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="12" fill="#FAF8F4" stroke="#E6DFD5" stroke-width="1.5"/>
+          <text x="38" y="43" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="32" font-weight="600" fill="#9A6332">S</text>
+          <text x="25" y="42" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="32" font-weight="600" fill="#9A6332">R</text>
+          <path d="M32 53 C32 53 29.2 51.1 29.2 49.4 C29.2 48.4 30 47.8 30.8 47.8 C31.4 47.8 31.8 48.1 32 48.5 C32.2 48.1 32.6 47.8 33.2 47.8 C34 47.8 34.8 48.4 34.8 49.4 C34.8 51.1 32 53 32 53 Z" fill="#7A2626"/>
+        </svg>
+      `;
+    }
+
+    // Mount static logos
+    document.getElementById("login-logo-mount").innerHTML = getFullLogoSVG(false);
+    document.getElementById("nav-logo-mount").innerHTML = getCompactMonogramSVG();
+
+    /* ---------------------------------------------------------
+       INTRO SEQUENCE CONTROLLER (NON-FREEZING + REPLAYABLE)
+       --------------------------------------------------------- */
+    const introStage = document.getElementById("intro-stage");
+    const introMount = document.getElementById("intro-logo-mount");
+    const skipBtn = document.getElementById("skip-intro-btn");
+    const replayBtn = document.getElementById("replay-intro-btn");
+    let introTimer = null;
+
+    function playIntro() {
+      clearTimeout(introTimer);
+      // Re-inject SVG & reset progress bar so replay is crisp every time
+      introMount.innerHTML = getFullLogoSVG(true);
+      const bar = introStage.querySelector(".intro-progress");
+      const freshBar = bar.cloneNode(true);
+      bar.parentNode.replaceChild(freshBar, bar);
+
+      introStage.classList.remove("exit");
+      introTimer = setTimeout(() => {
+        introStage.classList.add("exit");
+      }, 3200);
+    }
+
+    skipBtn.addEventListener("click", () => {
+      clearTimeout(introTimer);
+      introStage.classList.add("exit");
+    });
+
+    replayBtn.addEventListener("click", playIntro);
+
+    // Start intro on load
+    playIntro();
+
+    /* ---------------------------------------------------------
+       VIEW SWITCHING & PORTAL RENDERING
+       --------------------------------------------------------- */
+    const loginView = document.getElementById("login-view");
+    const portalView = document.getElementById("portal-view");
+    const loginBtn = document.getElementById("google-login-btn");
+    const loginBtnText = document.getElementById("login-btn-text");
+    const authError = document.getElementById("auth-error");
+    const previewModeBtn = document.getElementById("preview-mode-btn");
+    const previewBadge = document.getElementById("preview-badge");
+
+    let isPreviewSession = false;
+
+    function switchView(target) {
+      [loginView, portalView].forEach((view) => {
+        const isTarget = view === target;
+        view.classList.toggle("hidden-view", !isTarget);
+        if (!isTarget) view.classList.remove("active");
       });
       requestAnimationFrame(() => target.classList.add("active"));
-    };
+    }
 
-    // Smooth 2.3s brand intro before revealing active screen
-    setTimeout(() => intro.classList.add("hide"), 2300);
+    function renderPortalUser({ name, email, photoURL, preview = false }) {
+      const displayName = name || email || "Author";
+      const firstName = displayName.split(" ")[0];
+      const initials = displayName
+        .split(" ")
+        .map((n) => n[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
 
+      document.getElementById("user-name").textContent = displayName;
+      document.getElementById("welcome-heading").textContent = `Welcome, ${firstName}`;
+      previewBadge.classList.toggle("hidden", !preview);
+
+      const avatarWrap = document.getElementById("user-avatar-wrap");
+      if (photoURL) {
+        avatarWrap.innerHTML = `<img src="${photoURL}" alt="${displayName}" class="w-full h-full object-cover" />`;
+      } else {
+        avatarWrap.textContent = initials;
+      }
+
+      switchView(portalView);
+    }
+
+    /* ---------------------------------------------------------
+       FIREBASE AUTH STATE & GOOGLE SIGN-IN
+       --------------------------------------------------------- */
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        document.getElementById("user-avatar").src = user.photoURL || "";
-        document.getElementById("user-name").textContent = user.displayName || user.email;
-        document.getElementById("welcome-title").textContent = `Welcome, ${user.displayName?.split(" ")[0] || "Author"}`;
-        showView(appView);
-      } else {
-        showView(loginView);
+        isPreviewSession = false;
+        renderPortalUser({
+          name: user.displayName,
+          email: user.email,
+          photoURL: user.photoURL,
+          preview: false
+        });
+      } else if (!isPreviewSession) {
+        switchView(loginView);
       }
     });
 
     loginBtn.addEventListener("click", async () => {
-      errEl.textContent = "";
+      authError.classList.add("hidden");
+      authError.textContent = "";
+      previewModeBtn.classList.add("hidden");
       loginBtn.disabled = true;
-      btnText.textContent = "Signing in...";
+      loginBtnText.textContent = "Signing in...";
+
       try {
         await signInWithPopup(auth, provider);
       } catch (err) {
-        errEl.textContent = err.code === "auth/unauthorized-domain"
-          ? "Add this site's domain in Firebase Console → Auth → Settings → Authorized domains."
-          : "Sign-in cancelled or failed. Please try again.";
+        const code = err?.code || "";
+        const isDomainOrPreviewIssue =
+          code === "auth/unauthorized-domain" ||
+          code === "auth/operation-not-supported-in-this-environment" ||
+          code === "auth/popup-blocked";
+
+        if (isDomainOrPreviewIssue) {
+          authError.textContent =
+            "Google Sign-In requires this domain to be authorized in Firebase Console. You can preview the portal below right now.";
+          previewModeBtn.classList.remove("hidden");
+        } else if (code === "auth/popup-closed-by-user") {
+          authError.textContent = "Sign-in window was closed. Please try again.";
+        } else {
+          authError.textContent = "Unable to complete Google Sign-In right now. You can test the portal in Preview Mode.";
+          previewModeBtn.classList.remove("hidden");
+        }
+        authError.classList.remove("hidden");
       } finally {
         loginBtn.disabled = false;
-        btnText.textContent = "Continue with Google";
+        loginBtnText.textContent = "Continue with Google";
       }
     });
 
-    document.getElementById("logout-btn").addEventListener("click", () => signOut(auth));
+    // Smart Preview Mode for sandboxed/iframe testing
+    previewModeBtn.addEventListener("click", () => {
+      isPreviewSession = true;
+      renderPortalUser({
+        name: "Z A (Author)",
+        email: "author@royalsisters.preview",
+        photoURL: "",
+        preview: true
+      });
+    });
+
+    // Sign Out (works for both real Firebase & Preview Mode)
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      if (isPreviewSession) {
+        isPreviewSession = false;
+        switchView(loginView);
+        return;
+      }
+      try {
+        await signOut(auth);
+      } catch (_) {
+        switchView(loginView);
+      }
+    });
   </script>
 </body>
 </html>
