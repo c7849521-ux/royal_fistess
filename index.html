@@ -1,351 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Royal Sisters — Books Treasury</title>
-
-  <!-- Tailwind CSS for responsive layout utilities -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Editorial & Calligraphic Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --bg: #FAF8F4;
-      --surface: #FFFFFF;
-      --ink: #1C1917;
-      --muted: #6E655E;
-      --bronze: #9A6332;
-      --bronze-soft: #C79A6B;
-      --burgundy: #7A2626;
-      --line: #E6DFD5;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--ink);
-      min-height: 100dvh;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .font-serif-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .font-script { font-family: 'Great Vibes', cursive; }
-    .font-playfair { font-family: 'Playfair Display', Georgia, serif; }
-
-    /* Subtle warm ivory paper grain texture */
-    .paper-grain::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    /* =========================================
-       CINEMATIC BRAND INTRO (3.2s CHOREOGRAPHY)
-       ========================================= */
-    #intro-stage {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background:
-        radial-gradient(circle at 50% 46%, rgba(199, 154, 107, 0.14) 0%, rgba(250, 248, 244, 0) 58%),
-        var(--bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                  visibility 0.75s ease;
-    }
-
-    #intro-stage.exit {
-      opacity: 0;
-      transform: translateY(-14px);
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    /* Editorial corner hairlines */
-    .corner-frame {
-      position: fixed;
-      inset: clamp(14px, 3vw, 28px);
-      pointer-events: none;
-    }
-    .corner {
-      position: absolute;
-      width: 26px;
-      height: 26px;
-      opacity: 0;
-      animation: cornerIn 0.7s ease 0.1s forwards;
-    }
-    .corner.tl { top: 0; left: 0; border-top: 1px solid var(--bronze-soft); border-left: 1px solid var(--bronze-soft); }
-    .corner.tr { top: 0; right: 0; border-top: 1px solid var(--bronze-soft); border-right: 1px solid var(--bronze-soft); }
-    .corner.bl { bottom: 0; left: 0; border-bottom: 1px solid var(--bronze-soft); border-left: 1px solid var(--bronze-soft); }
-    .corner.br { bottom: 0; right: 0; border-bottom: 1px solid var(--bronze-soft); border-right: 1px solid var(--bronze-soft); }
-
-    @keyframes cornerIn {
-      from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 0.75; transform: scale(1); }
-    }
-
-    /* Intro SVG staged animations */
-    .intro-crest {
-      width: min(360px, 88vw);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .anim-monogram {
-      opacity: 0;
-      transform-origin: center;
-      transform: scale(0.9);
-      animation: monogramSettle 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
-    }
-    @keyframes monogramSettle {
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    /* Metallic diagonal bronze/gold sheen sweeping across monogram */
-    .sheen-sweep {
-      transform: translateX(-260px);
-      animation: sheenMove 1.15s cubic-bezier(0.4, 0, 0.2, 1) 0.75s forwards;
-    }
-    @keyframes sheenMove {
-      to { transform: translateX(320px); }
-    }
-
-    .anim-heart {
-      opacity: 0;
-      transform-origin: 200px 142px;
-      transform: scale(0.3);
-      animation: heartPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 1.05s forwards;
-    }
-    @keyframes heartPop {
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .anim-script {
-      opacity: 0;
-      clip-path: inset(0 0 100% 0);
-      transform: translateY(10px);
-      animation: scriptGlide 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
-    }
-    @keyframes scriptGlide {
-      to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
-    }
-
-    .anim-sub {
-      opacity: 0;
-      transform: translateY(8px);
-      animation: fadeUp 0.65s ease 1.75s forwards;
-    }
-
-    .anim-tagline {
-      opacity: 0;
-      letter-spacing: 0.24em;
-      animation: taglineExpand 0.8s cubic-bezier(0.22, 1, 0.36, 1) 2.0s forwards;
-    }
-    @keyframes taglineExpand {
-      to { opacity: 1; letter-spacing: 0.11em; }
-    }
-
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Hairline progress bar */
-    .intro-progress {
-      width: 112px;
-      height: 1.5px;
-      background: var(--line);
-      margin-top: 24px;
-      overflow: hidden;
-      opacity: 0;
-      animation: fadeUp 0.4s ease 0.4s forwards;
-    }
-    .intro-progress span {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: var(--bronze);
-      animation: barFill 2.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
-    }
-    @keyframes barFill {
-      to { width: 100%; }
-    }
-
-    /* =========================================
-       VIEWS & EDITORIAL CARD TRANSITIONS
-       ========================================= */
-    .app-view {
-      position: relative;
-      z-index: 10;
-      min-height: 100dvh;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-    .app-view.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .hidden-view {
-      display: none !important;
-    }
-
-    .editorial-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: 0 14px 40px rgba(28, 25, 23, 0.045);
-    }
-
-    .google-btn {
-      background: var(--surface);
-      border: 1px solid #D8CFC4;
-      color: var(--ink);
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-    }
-    .google-btn:hover:not(:disabled) {
-      background: #FCFBF9;
-      border-color: var(--bronze);
-      box-shadow: 0 4px 14px rgba(154, 99, 50, 0.09);
-    }
-    .google-btn:active:not(:disabled) {
-      transform: scale(0.99);
-    }
-    .google-btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-  </style>
-</head>
-<body class="paper-grain">
-
-  <!-- =========================================================
-       1. CINEMATIC BRAND INTRO OVERLAY
-       ========================================================= -->
-  <section id="intro-stage" aria-label="Royal Sisters Brand Introduction">
-    <div class="corner-frame" aria-hidden="true">
-      <span class="corner tl"></span>
-      <span class="corner tr"></span>
-      <span class="corner bl"></span>
-      <span class="corner br"></span>
-    </div>
-
-    <!-- Animated Brand Crest Container (populated via JS for clean replayability) -->
-    <div id="intro-logo-mount" class="intro-crest"></div>
-
-    <div class="intro-progress" aria-hidden="true"><span></span></div>
-
-    <button id="skip-intro-btn" type="button"
-      class="fixed bottom-6 right-6 text-xs tracking-widest uppercase text-[#6E655E] hover:text-[#9A6332] px-3 py-2 transition-colors">
-      Skip &rarr;
-    </button>
-  </section>
-
-  <!-- =========================================================
-       2. GOOGLE LOGIN SCREEN
-       ========================================================= -->
-  <main id="login-view" class="app-view hidden-view flex items-center justify-center px-5 py-10">
-    <div class="w-full max-w-[430px]">
-      <div class="editorial-card rounded-2xl px-6 py-9 sm:px-9 sm:py-10 text-center">
-
-        <!-- Embedded Crisp Inline Logo -->
-        <div id="login-logo-mount" class="w-full max-w-[260px] mx-auto mb-5"></div>
-
-        <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#9A6332] mb-2">
-          Author &amp; Publishing Portal
-        </p>
-
-        <h1 class="font-serif-editorial text-[32px] sm:text-[36px] font-semibold leading-tight text-[#1C1917] mb-2">
-          Welcome Back
-        </h1>
-
-        <p class="text-[14px] leading-relaxed text-[#6E655E] mb-7 max-w-[320px] mx-auto">
-          Sign in to access your Royal Sisters publishing workspace, services, and author dashboard.
-        </p>
-
-        <!-- Official Google Sign-In Button -->
-        <button id="google-login-btn" type="button"
-          class="google-btn w-full rounded-xl py-3.5 px-5 flex items-center justify-center gap-3 text-[14.5px] font-medium">
-          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-            <path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.01 24.01 0 0 0 0 21.56l7.98-6.19z"/>
-            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-          </svg>
-          <span id="login-btn-text">Continue with Google</span>
-        </button>
-
-        <!-- Auth Status / Error + Smart Preview Mode Fallback -->
-        <div id="auth-feedback" class="mt-4 min-h-[20px]">
-          <p id="auth-error" class="text-[12.5px] leading-snug text-[#7A2626] hidden"></p>
-          <button id="preview-mode-btn" type="button"
-            class="hidden mt-3 text-[12.5px] font-medium text-[#9A6332] hover:text-[#7A2626] underline underline-offset-4 transition-colors">
-            Enter Preview Mode &rarr;
-          </button>
-        </div>
-
-        <div class="h-px bg-[#E6DFD5] my-6"></div>
-
-        <p class="text-[11.5px] text-[#6E655E] leading-relaxed tracking-wide">
-          Publishing &middot; Book Editing &middot; Cover Design &middot; Printables &middot; PR &amp; ARC Management
-        </p>
-      </div>
-
-      <!-- Subtle Replay Intro Control -->
-      <div class="mt-4 text-center">
-        <button id="replay-intro-btn" type="button"
-          class="inline-flex items-center gap-1.5 text-[12px] text-[#6E655E] hover:text-[#9A6332] transition-colors py-1 px-2">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
-          </svg>
-          Replay Intro
-        </button>
-      </div>
-    </div>
-  </main>
-
-  <!-- =========================================================
-       3. SIGNED-IN PORTAL SHELL
-       ========================================================= -->
-  <section id="portal-view" class="app-view hidden-view flex flex-col">
-    <!-- Clean Light Top Navigation Bar -->
-    <header class="w-full bg-white/95 backdrop-blur-sm border-b border-[#E6DFD5] sticky top-0 z-20">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <!-- Compact RS Monogram + Brand Name -->
-        <div class="flex items-center gap-2.5">
-          <div id="nav-logo-mount" class="w-9 h-9 flex items-center justify-center shrink-0"></div>
-          <div class="leading-tight">
-            <span class="font-script text-[22px] text-[#7A2626] block -mb-1">Royal Sisters</span>
-            <span class="text-[10px] tracking-[0.16em] uppercase text-[#6E655E]">Books Treasury</span>
-          </div>
-        </div>
-
+<!-- ... existing code ... -->
         <!-- User Identity & Sign Out -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3">
           <span id="preview-badge"
             class="hidden text-[10.5px] font-medium uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FAF4EC] text-[#9A6332] border border-[#E6DFD5]">
             Preview
           </span>
-          <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2">
             <div id="user-avatar-wrap"
               class="w-8 h-8 rounded-full border border-[#E6DFD5] bg-[#FAF8F4] overflow-hidden flex items-center justify-center text-xs font-semibold text-[#9A6332]">
             </div>
-            <span id="user-name" class="hidden sm:inline text-[13.5px] font-medium text-[#1C1917] max-w-[160px] truncate"></span>
+            <span id="user-name" class="hidden sm:inline text-[13.5px] font-medium text-[#1C1917] max-w-[140px] truncate"></span>
+            <!-- Subtle 32x32 Admin Panel Icon right beside Google Profile -->
+            <button id="open-admin-btn" type="button" title="Admin Panel" aria-label="Open Admin Panel"
+              class="w-8 h-8 rounded-lg border border-[#E6DFD5] bg-[#FAF8F4] hover:border-[#9A6332] hover:text-[#9A6332] text-[#6E655E] flex items-center justify-center transition-colors shrink-0">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <circle cx="12" cy="11" r="2"/>
+              </svg>
+            </button>
           </div>
           <button id="logout-btn" type="button"
             class="text-[12.5px] font-medium text-[#6E655E] hover:text-[#7A2626] border border-[#E6DFD5] hover:border-[#7A2626] rounded-lg px-3 py-1.5 transition-colors">
@@ -355,52 +27,296 @@
       </div>
     </header>
 
-    <!-- Welcome Hero & Understated Portal Placeholder -->
-    <main class="flex-1 w-full max-w-4xl mx-auto px-5 py-12 sm:py-16">
-      <div class="text-center mb-10">
-        <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#9A6332] mb-2">
-          Signed In Successfully
-        </p>
-        <h2 id="welcome-heading" class="font-serif-editorial text-[34px] sm:text-[44px] font-semibold text-[#1C1917] leading-tight mb-2">
-          Welcome, Author
-        </h2>
-        <p class="text-[14.5px] text-[#6E655E] max-w-lg mx-auto">
-          Your Royal Sisters publishing workspace is active and ready for your books, campaigns, and author analytics.
-        </p>
+    <!-- Live Author Dashboard & Royal Sisters Services -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+      <!-- Greeting & Author Filter -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E6DFD5] pb-6">
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#9A6332] mb-1">
+            Author Dashboard
+          </p>
+          <h2 id="welcome-heading" class="font-serif-editorial text-[32px] sm:text-[40px] font-semibold text-[#1C1917] leading-tight">
+            Welcome, Author
+          </h2>
+          <p class="text-[13.5px] text-[#6E655E] mt-1">
+            Live overview of published titles, unit sales, and storefront availability.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="portal-author-filter" class="text-[11.5px] uppercase tracking-wider text-[#6E655E] font-medium">Author:</label>
+          <select id="portal-author-filter"
+            class="text-[13px] font-medium text-[#1C1917] bg-white border border-[#E6DFD5] rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#9A6332]">
+          </select>
+        </div>
       </div>
 
-      <!-- Understated Dashboard Readiness Card -->
-      <div class="editorial-card rounded-2xl p-6 sm:p-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-[#E6DFD5]">
-          <div>
-            <h3 class="font-serif-editorial text-[24px] font-semibold text-[#1C1917]">
-              Author Dashboard &amp; Publishing Hub Ready
-            </h3>
-            <p class="text-[13px] text-[#6E655E]">
-              Core modules prepared for live data integration
-            </p>
+      <!-- Live Author KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="editorial-card rounded-2xl p-5">
+          <p class="text-[11px] uppercase tracking-[0.15em] text-[#9A6332] font-semibold mb-1">Books Published</p>
+          <p id="stat-published" class="font-serif-editorial text-[36px] font-semibold text-[#1C1917] leading-none">0</p>
+          <p class="text-[12px] text-[#6E655E] mt-1.5">Active catalog titles</p>
+        </div>
+        <div class="editorial-card rounded-2xl p-5">
+          <p class="text-[11px] uppercase tracking-[0.15em] text-[#9A6332] font-semibold mb-1">Total Units Sold</p>
+          <p id="stat-sales" class="font-serif-editorial text-[36px] font-semibold text-[#1C1917] leading-none">0</p>
+          <p class="text-[12px] text-[#6E655E] mt-1.5">Across all channels</p>
+        </div>
+        <div class="editorial-card rounded-2xl p-5">
+          <p class="text-[11px] uppercase tracking-[0.15em] text-[#9A6332] font-semibold mb-1">Availability Channels</p>
+          <p id="stat-channels" class="font-serif-editorial text-[36px] font-semibold text-[#1C1917] leading-none">0</p>
+          <p class="text-[12px] text-[#6E655E] mt-1.5">Verified storefronts</p>
+        </div>
+      </div>
+
+      <!-- Author Catalog List -->
+      <div class="editorial-card rounded-2xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-serif-editorial text-[24px] font-semibold text-[#1C1917]">Published Titles &amp; Availability</h3>
+          <span class="text-[11px] uppercase tracking-wider text-[#9A6332] font-medium">Synced Live</span>
+        </div>
+        <div id="portal-books-list" class="divide-y divide-[#E6DFD5]"></div>
+      </div>
+
+      <!-- Royal Sisters Agency Services Strip -->
+      <div>
+        <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#9A6332] mb-3">
+          Royal Sisters Publishing &amp; Marketing Services
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="bg-white border border-[#E6DFD5] rounded-xl p-4">
+            <p class="font-serif-editorial text-[19px] font-semibold text-[#1C1917]">Printing &amp; Printables</p>
+            <p class="text-[12px] text-[#6E655E] mt-1">Paperbacks, aesthetic stickers &amp; bookmarks.</p>
           </div>
-          <span class="self-start sm:self-center text-[11px] font-medium tracking-wider uppercase px-3 py-1 rounded-full bg-[#FAF8F4] text-[#9A6332] border border-[#E6DFD5]">
-            Workspace Connected
+          <div class="bg-white border border-[#E6DFD5] rounded-xl p-4">
+            <p class="font-serif-editorial text-[19px] font-semibold text-[#1C1917]">Cover &amp; Editing</p>
+            <p class="text-[12px] text-[#6E655E] mt-1">Bespoke covers, formatting &amp; proofreading.</p>
+          </div>
+          <div class="bg-white border border-[#E6DFD5] rounded-xl p-4">
+            <p class="font-serif-editorial text-[19px] font-semibold text-[#1C1917]">Publishing</p>
+            <p class="text-[12px] text-[#6E655E] mt-1">End-to-end launch &amp; store distribution.</p>
+          </div>
+          <div class="bg-white border border-[#E6DFD5] rounded-xl p-4">
+            <p class="font-serif-editorial text-[19px] font-semibold text-[#1C1917]">PR &amp; Swag Boxes</p>
+            <p class="text-[12px] text-[#6E655E] mt-1">Book tours, promos, reviews &amp; hampers.</p>
+          </div>
+          <div class="bg-white border border-[#E6DFD5] rounded-xl p-4">
+            <p class="font-serif-editorial text-[19px] font-semibold text-[#1C1917]">ARC &amp; Street Team</p>
+            <p class="text-[12px] text-[#6E655E] mt-1">ARC readers, teams &amp; content pull-ups.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- =========================================================
+       3B. ADMIN AUTH & RESET PASSWORD MODAL
+       ========================================================= -->
+  <div id="admin-auth-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-[#1C1917]/40 backdrop-blur-[2px] p-4">
+    <div class="editorial-card w-full max-w-[390px] rounded-2xl p-6 sm:p-7 relative">
+      <button id="close-admin-modal" type="button" aria-label="Close modal"
+        class="absolute top-4 right-4 w-8 h-8 rounded-lg text-[#6E655E] hover:text-[#1C1917] hover:bg-[#FAF8F4] flex items-center justify-center">
+        &times;
+      </button>
+
+      <p class="text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#9A6332] mb-1">Restricted Access</p>
+      <h3 id="admin-modal-title" class="font-serif-editorial text-[28px] font-semibold text-[#1C1917] leading-tight mb-4">
+        Admin Sign In
+      </h3>
+
+      <!-- Admin Login Form -->
+      <form id="admin-login-form" class="space-y-3.5">
+        <div>
+          <label class="block text-[11.5px] font-medium text-[#6E655E] mb-1">Admin Username</label>
+          <input id="admin-user-input" type="text" required autocomplete="off" placeholder="ROYAL"
+            class="w-full rounded-xl border border-[#E6DFD5] bg-[#FAF8F4]/50 px-3.5 py-2.5 text-[14px] text-[#1C1917] focus:outline-none focus:border-[#9A6332] bg-white" />
+        </div>
+        <div>
+          <label class="block text-[11.5px] font-medium text-[#6E655E] mb-1">Admin Password</label>
+          <input id="admin-pass-input" type="password" required placeholder="••••••••••••"
+            class="w-full rounded-xl border border-[#E6DFD5] bg-[#FAF8F4]/50 px-3.5 py-2.5 text-[14px] text-[#1C1917] focus:outline-none focus:border-[#9A6332] bg-white" />
+        </div>
+        <p id="admin-login-msg" class="text-[12px] min-h-[16px] text-[#7A2626]"></p>
+        <button type="submit"
+          class="w-full rounded-xl bg-[#1C1917] hover:bg-[#9A6332] text-white text-[13.5px] font-medium py-2.5 transition-colors">
+          Unlock Admin Panel
+        </button>
+        <div class="text-center pt-1">
+          <button id="show-reset-btn" type="button" class="text-[12px] text-[#9A6332] hover:text-[#7A2626] underline underline-offset-4">
+            Reset Password?
+          </button>
+        </div>
+      </form>
+
+      <!-- Admin Reset Password Form -->
+      <form id="admin-reset-form" class="space-y-3 hidden">
+        <div>
+          <label class="block text-[11.5px] font-medium text-[#6E655E] mb-1">Master Reset Code</label>
+          <input id="reset-code-input" type="password" required placeholder="Enter master reset code"
+            class="w-full rounded-xl border border-[#E6DFD5] px-3.5 py-2.5 text-[14px] text-[#1C1917] focus:outline-none focus:border-[#9A6332]" />
+        </div>
+        <div>
+          <label class="block text-[11.5px] font-medium text-[#6E655E] mb-1">New Password (min 4 chars)</label>
+          <input id="reset-new-pass" type="password" required minlength="4" placeholder="New password"
+            class="w-full rounded-xl border border-[#E6DFD5] px-3.5 py-2.5 text-[14px] text-[#1C1917] focus:outline-none focus:border-[#9A6332]" />
+        </div>
+        <div>
+          <label class="block text-[11.5px] font-medium text-[#6E655E] mb-1">Confirm New Password</label>
+          <input id="reset-confirm-pass" type="password" required minlength="4" placeholder="Confirm password"
+            class="w-full rounded-xl border border-[#E6DFD5] px-3.5 py-2.5 text-[14px] text-[#1C1917] focus:outline-none focus:border-[#9A6332]" />
+        </div>
+        <p id="admin-reset-msg" class="text-[12px] min-h-[16px]"></p>
+        <button type="submit"
+          class="w-full rounded-xl bg-[#9A6332] hover:bg-[#7A2626] text-white text-[13.5px] font-medium py-2.5 transition-colors">
+          Update Admin Password
+        </button>
+        <div class="text-center pt-1">
+          <button id="back-to-login-btn" type="button" class="text-[12px] text-[#6E655E] hover:text-[#1C1917] underline underline-offset-4">
+            &larr; Back to Admin Sign In
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       3C. FULL SLEEK ADMIN PANEL VIEW
+       ========================================================= -->
+  <section id="admin-view" class="app-view hidden-view flex flex-col">
+    <header class="w-full bg-white/95 backdrop-blur-sm border-b border-[#E6DFD5] sticky top-0 z-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-md bg-[#1C1917] text-[#FAF8F4] text-[10.5px] font-semibold tracking-[0.14em] uppercase">
+            Admin Panel &mdash; ROYAL
           </span>
         </div>
+        <div class="flex items-center gap-2">
+          <button id="admin-back-portal" type="button"
+            class="text-[12.5px] font-medium text-[#1C1917] hover:border-[#9A6332] border border-[#E6DFD5] rounded-lg px-3 py-1.5 transition-colors">
+            Back to Portal
+          </button>
+          <button id="admin-lock-btn" type="button"
+            class="text-[12.5px] font-medium text-[#7A2626] hover:bg-[#7A2626] hover:text-white border border-[#7A2626]/40 rounded-lg px-3 py-1.5 transition-colors">
+            Lock Admin
+          </button>
+        </div>
+      </div>
+    </header>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="rounded-xl border border-[#E6DFD5] bg-[#FAF8F4]/70 p-4">
-            <p class="text-[11px] uppercase tracking-[0.14em] text-[#9A6332] font-semibold mb-1">Catalog</p>
-            <p class="font-serif-editorial text-[20px] font-semibold text-[#1C1917] mb-1">Books Published</p>
-            <p class="text-[12.5px] text-[#6E655E]">Titles, formats, print editions, and release status.</p>
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-7 space-y-6">
+      <!-- Compact Admin KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="editorial-card rounded-xl p-4">
+          <p class="text-[10.5px] uppercase tracking-[0.14em] text-[#9A6332] font-semibold">Total Authors</p>
+          <p id="kpi-authors" class="font-serif-editorial text-[30px] font-semibold text-[#1C1917] leading-tight mt-0.5">0</p>
+        </div>
+        <div class="editorial-card rounded-xl p-4">
+          <p class="text-[10.5px] uppercase tracking-[0.14em] text-[#9A6332] font-semibold">Books Published</p>
+          <p id="kpi-books" class="font-serif-editorial text-[30px] font-semibold text-[#1C1917] leading-tight mt-0.5">0</p>
+        </div>
+        <div class="editorial-card rounded-xl p-4">
+          <p class="text-[10.5px] uppercase tracking-[0.14em] text-[#9A6332] font-semibold">Total Units Sold</p>
+          <p id="kpi-sales" class="font-serif-editorial text-[30px] font-semibold text-[#1C1917] leading-tight mt-0.5">0</p>
+        </div>
+        <div class="editorial-card rounded-xl p-4">
+          <p class="text-[10.5px] uppercase tracking-[0.14em] text-[#9A6332] font-semibold">Active Campaigns</p>
+          <p id="kpi-campaigns" class="font-serif-editorial text-[30px] font-semibold text-[#1C1917] leading-tight mt-0.5">0</p>
+        </div>
+      </div>
+
+      <!-- Admin Tab Navigation -->
+      <div class="flex items-center gap-2 border-b border-[#E6DFD5] pb-2 overflow-x-auto">
+        <button data-admin-tab="books" type="button"
+          class="admin-tab-btn px-3.5 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap bg-[#1C1917] text-white">
+          Authors &amp; Books
+        </button>
+        <button data-admin-tab="queue" type="button"
+          class="admin-tab-btn px-3.5 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap text-[#6E655E] hover:text-[#1C1917]">
+          Services &amp; ARC Queue
+        </button>
+        <button data-admin-tab="security" type="button"
+          class="admin-tab-btn px-3.5 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap text-[#6E655E] hover:text-[#1C1917]">
+          Security
+        </button>
+      </div>
+
+      <!-- TAB 1: Authors & Books -->
+      <div id="tab-books" class="admin-tab-panel space-y-5">
+        <form id="add-book-form" class="editorial-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+          <div>
+            <label class="block text-[11px] font-medium text-[#6E655E] mb-1">Author Name</label>
+            <input id="book-author" type="text" required placeholder="Z A"
+              class="w-full rounded-lg border border-[#E6DFD5] px-3 py-2 text-[13px] focus:outline-none focus:border-[#9A6332]" />
           </div>
-          <div class="rounded-xl border border-[#E6DFD5] bg-[#FAF8F4]/70 p-4">
-            <p class="text-[11px] uppercase tracking-[0.14em] text-[#9A6332] font-semibold mb-1">Performance</p>
-            <p class="font-serif-editorial text-[20px] font-semibold text-[#1C1917] mb-1">Sales Overview</p>
-            <p class="text-[12.5px] text-[#6E655E]">Unit sales, book-wise totals, and periodic tracking.</p>
+          <div class="lg:col-span-2">
+            <label class="block text-[11px] font-medium text-[#6E655E] mb-1">Book Title</label>
+            <input id="book-title" type="text" required placeholder="Book title"
+              class="w-full rounded-lg border border-[#E6DFD5] px-3 py-2 text-[13px] focus:outline-none focus:border-[#9A6332]" />
           </div>
-          <div class="rounded-xl border border-[#E6DFD5] bg-[#FAF8F4]/70 p-4">
-            <p class="text-[11px] uppercase tracking-[0.14em] text-[#9A6332] font-semibold mb-1">Distribution</p>
-            <p class="font-serif-editorial text-[20px] font-semibold text-[#1C1917] mb-1">Availability &amp; Campaigns</p>
-            <p class="text-[12.5px] text-[#6E655E]">Storefronts, ARC teams, PR boxes, and promotions.</p>
+          <div>
+            <label class="block text-[11px] font-medium text-[#6E655E] mb-1">Status</label>
+            <select id="book-status"
+              class="w-full rounded-lg border border-[#E6DFD5] px-3 py-2 text-[13px] bg-white focus:outline-none focus:border-[#9A6332]">
+              <option value="Published">Published</option>
+              <option value="In Editing">In Editing</option>
+              <option value="Pre-Order">Pre-Order</option>
+            </select>
           </div>
+          <div>
+            <label class="block text-[11px] font-medium text-[#6E655E] mb-1">Units Sold</label>
+            <input id="book-sales" type="number" min="0" value="0" required
+              class="w-full rounded-lg border border-[#E6DFD5] px-3 py-2 text-[13px] focus:outline-none focus:border-[#9A6332]" />
+          </div>
+          <div class="sm:col-span-2 lg:col-span-4">
+            <label class="block text-[11px] font-medium text-[#6E655E] mb-1">Available On (comma-separated)</label>
+            <input id="book-channels" type="text" required placeholder="Amazon, Flipkart, Direct Store"
+              class="w-full rounded-lg border border-[#E6DFD5] px-3 py-2 text-[13px] focus:outline-none focus:border-[#9A6332]" />
+          </div>
+          <div class="sm:col-span-2 lg:col-span-2">
+            <button type="submit"
+              class="w-full rounded-lg bg-[#9A6332] hover:bg-[#7A2626] text-white text-[13px] font-medium py-2 transition-colors">
+              + Add Book Record
+            </button>
+          </div>
+        </form>
+
+        <div class="editorial-card rounded-2xl p-4 sm:p-5">
+          <div id="admin-books-list" class="divide-y divide-[#E6DFD5]"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Services & ARC Queue -->
+      <div id="tab-queue" class="admin-tab-panel hidden">
+        <div class="editorial-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-serif-editorial text-[22px] font-semibold text-[#1C1917]">Service &amp; ARC Requests</h3>
+            <span class="text-[11.5px] text-[#6E655E]">Tap status to cycle</span>
+          </div>
+          <div id="admin-queue-list" class="divide-y divide-[#E6DFD5]"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Security -->
+      <div id="tab-security" class="admin-tab-panel hidden">
+        <div class="editorial-card rounded-2xl p-5 sm:p-6 max-w-md space-y-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#9A6332] font-semibold">Admin Account</p>
+            <p class="font-serif-editorial text-[24px] font-semibold text-[#1C1917]">Username: ROYAL</p>
+          </div>
+          <form id="security-reset-form" class="space-y-3 pt-2 border-t border-[#E6DFD5]">
+            <p class="text-[12.5px] text-[#6E655E]">Change admin password using the Master Reset Code.</p>
+            <input id="sec-reset-code" type="password" required placeholder="Master Reset Code"
+              class="w-full rounded-lg border border-[#E6DFD5] px-3 py-2 text-[13px] focus:outline-none focus:border-[#9A6332]" />
+            <input id="sec-new-pass" type="password" required minlength="4" placeholder="New Password (min 4 chars)"
+              class="w-full rounded-lg border border-[#E6DFD5] px-3 py-2 text-[13px] focus:outline-none focus:border-[#9A6332]" />
+            <input id="sec-confirm-pass" type="password" required minlength="4" placeholder="Confirm New Password"
+              class="w-full rounded-lg border border-[#E6DFD5] px-3 py-2 text-[13px] focus:outline-none focus:border-[#9A6332]" />
+            <p id="sec-msg" class="text-[12px] min-h-[16px]"></p>
+            <button type="submit"
+              class="w-full rounded-lg bg-[#1C1917] hover:bg-[#9A6332] text-white text-[13px] font-medium py-2 transition-colors">
+              Save New Password
+            </button>
+          </form>
         </div>
       </div>
     </main>
@@ -419,158 +335,17 @@
       onAuthStateChanged,
       signOut
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
-    // Exact Firebase Configuration
-    const firebaseConfig = {
-      apiKey: "AIzaSyA0VQwVVH02-oC1KnzIxMvWHGJEVQJe2to",
-      authDomain: "royal-fitness-ce778.firebaseapp.com",
-      databaseURL: "https://royal-fitness-ce778-default-rtdb.firebaseio.com",
-      projectId: "royal-fitness-ce778",
-      storageBucket: "royal-fitness-ce778.firebasestorage.app",
-      messagingSenderId: "746112641999",
-      appId: "1:746112641999:web:8035fccd8bf8e1a3e3c0ba",
-      measurementId: "G-YCG2SLDYZE"
-    };
-
+    import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+// ... existing code ...
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (_) { /* Analytics optional in sandboxed preview */ }
     const auth = getAuth(app);
+    const db = getDatabase(app);
     const provider = new GoogleAuthProvider();
-
-    /* ---------------------------------------------------------
-       EMBEDDED CRISP INLINE SVG LOGO TEMPLATES
-       (Never breaks on any host or device)
-       --------------------------------------------------------- */
-    function getFullLogoSVG(animated = false) {
-      const uid = animated ? "intro" : "card";
-      return `
-        <svg viewBox="0 0 400 280" class="w-full h-auto block select-none" role="img" aria-label="Royal Sisters — Books Treasury">
-          <defs>
-            <linearGradient id="bronzeGrad-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#AE7642"/>
-              <stop offset="50%" stop-color="#9A6332"/>
-              <stop offset="100%" stop-color="#7D4D23"/>
-            </linearGradient>
-            <linearGradient id="sheenGrad-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-              <stop offset="50%" stop-color="#FFF5E4" stop-opacity="0.7"/>
-              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-            </linearGradient>
-            <clipPath id="rsClip-${uid}">
-              <rect x="115" y="10" width="175" height="122"/>
-            </clipPath>
-          </defs>
-
-          <!-- Interlocked Serif Monogram "RS" -->
-          <g class="${animated ? 'anim-monogram' : ''}">
-            <!-- Elegant Serif S positioned behind/intertwined -->
-            <text x="218" y="108" text-anchor="middle"
-              font-family="'Cormorant Garamond', Georgia, serif"
-              font-size="112" font-weight="600"
-              fill="url(#bronzeGrad-${uid})">S</text>
-
-            <!-- High-contrast Serif R slightly overlapping S -->
-            <text x="172" y="106" text-anchor="middle"
-              font-family="'Cormorant Garamond', Georgia, serif"
-              font-size="112" font-weight="600"
-              fill="url(#bronzeGrad-${uid})">R</text>
-
-            <!-- Sweeping calligraphic tail extending from R's leg across S -->
-            <path d="M 190 83 C 204 98, 222 114, 245 117 C 232 121, 211 112, 186 87 Z"
-              fill="url(#bronzeGrad-${uid})"/>
-
-            ${animated ? `
-              <!-- Metallic diagonal sheen sweep -->
-              <g clip-path="url(#rsClip-${uid})">
-                <rect class="sheen-sweep" x="90" y="5" width="75" height="135"
-                  transform="skewX(-22)" fill="url(#sheenGrad-${uid})"/>
-              </g>
-            ` : ""}
-          </g>
-
-          <!-- Small Bronze Heart centered beneath RS -->
-          <path class="${animated ? 'anim-heart' : ''}"
-            d="M200 148.5 C200 148.5 192.5 143.6 192.5 138.8 C192.5 136.3 194.5 134.5 196.8 134.5 C198.3 134.5 199.4 135.3 200 136.4 C200.6 135.3 201.7 134.5 203.2 134.5 C205.5 134.5 207.5 136.3 207.5 138.8 C207.5 143.6 200 148.5 200 148.5 Z"
-            fill="#9A6332"/>
-
-          <!-- Deep Burgundy Calligraphic "Royal Sisters" -->
-          <g class="${animated ? 'anim-script' : ''}">
-            <text x="200" y="198" text-anchor="middle"
-              font-family="'Great Vibes', cursive"
-              font-size="58" fill="#7A2626">Royal Sisters</text>
-          </g>
-
-          <!-- Refined "Books Treasury" -->
-          <g class="${animated ? 'anim-sub' : ''}">
-            <text x="200" y="232" text-anchor="middle"
-              font-family="'Playfair Display', Georgia, serif"
-              font-style="italic" font-size="22" font-weight="500"
-              fill="#1C1917" letter-spacing="0.03em">Books Treasury</text>
-          </g>
-
-          <!-- Crisp Uppercase Serif Tagline -->
-          <text class="${animated ? 'anim-tagline' : ''}" x="200" y="262" text-anchor="middle"
-            font-family="'Cormorant Garamond', Georgia, serif"
-            font-size="9.5" font-weight="600" fill="#1C1917" letter-spacing="0.11em">
-            AESTHETIC PRINTABLES  |  DESIGNED STICKERS  |  CURATED GIFT HAMPERS
-          </text>
-        </svg>
-      `;
-    }
-
-    function getCompactMonogramSVG() {
-      return `
-        <svg viewBox="0 0 64 64" class="w-full h-full block" aria-hidden="true">
-          <rect x="2" y="2" width="60" height="60" rx="12" fill="#FAF8F4" stroke="#E6DFD5" stroke-width="1.5"/>
-          <text x="38" y="43" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="32" font-weight="600" fill="#9A6332">S</text>
-          <text x="25" y="42" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="32" font-weight="600" fill="#9A6332">R</text>
-          <path d="M32 53 C32 53 29.2 51.1 29.2 49.4 C29.2 48.4 30 47.8 30.8 47.8 C31.4 47.8 31.8 48.1 32 48.5 C32.2 48.1 32.6 47.8 33.2 47.8 C34 47.8 34.8 48.4 34.8 49.4 C34.8 51.1 32 53 32 53 Z" fill="#7A2626"/>
-        </svg>
-      `;
-    }
-
-    // Mount static logos
-    document.getElementById("login-logo-mount").innerHTML = getFullLogoSVG(false);
-    document.getElementById("nav-logo-mount").innerHTML = getCompactMonogramSVG();
-
-    /* ---------------------------------------------------------
-       INTRO SEQUENCE CONTROLLER (NON-FREEZING + REPLAYABLE)
-       --------------------------------------------------------- */
-    const introStage = document.getElementById("intro-stage");
-    const introMount = document.getElementById("intro-logo-mount");
-    const skipBtn = document.getElementById("skip-intro-btn");
-    const replayBtn = document.getElementById("replay-intro-btn");
-    let introTimer = null;
-
-    function playIntro() {
-      clearTimeout(introTimer);
-      // Re-inject SVG & reset progress bar so replay is crisp every time
-      introMount.innerHTML = getFullLogoSVG(true);
-      const bar = introStage.querySelector(".intro-progress");
-      const freshBar = bar.cloneNode(true);
-      bar.parentNode.replaceChild(freshBar, bar);
-
-      introStage.classList.remove("exit");
-      introTimer = setTimeout(() => {
-        introStage.classList.add("exit");
-      }, 3200);
-    }
-
-    skipBtn.addEventListener("click", () => {
-      clearTimeout(introTimer);
-      introStage.classList.add("exit");
-    });
-
-    replayBtn.addEventListener("click", playIntro);
-
-    // Start intro on load
-    playIntro();
-
-    /* ---------------------------------------------------------
-       VIEW SWITCHING & PORTAL RENDERING
-       --------------------------------------------------------- */
+// ... existing code ...
     const loginView = document.getElementById("login-view");
     const portalView = document.getElementById("portal-view");
+    const adminView = document.getElementById("admin-view");
     const loginBtn = document.getElementById("google-login-btn");
     const loginBtnText = document.getElementById("login-btn-text");
     const authError = document.getElementById("auth-error");
@@ -578,103 +353,286 @@
     const previewBadge = document.getElementById("preview-badge");
 
     let isPreviewSession = false;
+    let isAdminUnlocked = false;
 
     function switchView(target) {
-      [loginView, portalView].forEach((view) => {
+      [loginView, portalView, adminView].forEach((view) => {
         const isTarget = view === target;
         view.classList.toggle("hidden-view", !isTarget);
         if (!isTarget) view.classList.remove("active");
       });
       requestAnimationFrame(() => target.classList.add("active"));
     }
-
-    function renderPortalUser({ name, email, photoURL, preview = false }) {
-      const displayName = name || email || "Author";
-      const firstName = displayName.split(" ")[0];
-      const initials = displayName
-        .split(" ")
-        .map((n) => n[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase();
-
-      document.getElementById("user-name").textContent = displayName;
-      document.getElementById("welcome-heading").textContent = `Welcome, ${firstName}`;
-      previewBadge.classList.toggle("hidden", !preview);
-
-      const avatarWrap = document.getElementById("user-avatar-wrap");
-      if (photoURL) {
-        avatarWrap.innerHTML = `<img src="${photoURL}" alt="${displayName}" class="w-full h-full object-cover" />`;
-      } else {
-        avatarWrap.textContent = initials;
-      }
-
+// ... existing code ...
       switchView(portalView);
+      renderPortalDashboard();
     }
 
     /* ---------------------------------------------------------
-       FIREBASE AUTH STATE & GOOGLE SIGN-IN
+       LOCAL DATA STORE (BOOKS, SERVICE QUEUE, ADMIN AUTH)
        --------------------------------------------------------- */
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        isPreviewSession = false;
-        renderPortalUser({
-          name: user.displayName,
-          email: user.email,
-          photoURL: user.photoURL,
-          preview: false
+    const ADMIN_USER = "ROYAL";
+    const DEFAULT_ADMIN_PASS = "ROYAL_SIS786";
+    const MASTER_RESET_CODE = "SISTERSROYAL786";
+
+    const DEFAULT_BOOKS = [
+      { id: "b1", author: "Z A", title: "Whispers of the Crimson Ink", status: "Published", sales: 420, channels: ["Amazon", "Flipkart", "Direct Store"] },
+      { id: "b2", author: "Z A", title: "Letters Beneath the Ivory Moon", status: "Published", sales: 285, channels: ["Amazon", "Scrollstack", "Direct Store"] },
+      { id: "b3", author: "Z A", title: "The Velvet Anthology", status: "Pre-Order", sales: 64, channels: ["Direct Store", "Amazon"] }
+    ];
+
+    const DEFAULT_QUEUE = [
+      { id: "q1", client: "Z A", service: "PR & Swag Box Campaign", status: "In Progress" },
+      { id: "q2", client: "Meera K.", service: "Cover Design & Editing", status: "Pending" },
+      { id: "q3", client: "Aarav S.", service: "ARC & Street Team", status: "In Progress" },
+      { id: "q4", client: "Naina R.", service: "Book Printing & Stickers", status: "Completed" }
+    ];
+
+    const loadJSON = (key, fallback) => {
+      try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
+    };
+
+    let books = loadJSON("rs_books_v1", DEFAULT_BOOKS);
+    let queue = loadJSON("rs_queue_v1", DEFAULT_QUEUE);
+    const getAdminPass = () => localStorage.getItem("rs_admin_pass") || DEFAULT_ADMIN_PASS;
+
+    function saveData() {
+      localStorage.setItem("rs_books_v1", JSON.stringify(books));
+      localStorage.setItem("rs_queue_v1", JSON.stringify(queue));
+      renderPortalDashboard();
+      renderAdminPanel();
+    }
+
+    async function updateAdminPassword(code, newPass, confirmPass) {
+      if (code.trim() !== MASTER_RESET_CODE) return { ok: false, msg: "Invalid Master Reset Code." };
+      if (newPass.length < 4) return { ok: false, msg: "Password must be at least 4 characters." };
+      if (newPass !== confirmPass) return { ok: false, msg: "Passwords do not match." };
+      localStorage.setItem("rs_admin_pass", newPass);
+      try { await set(ref(db, "royalSisters/adminConfig/updatedAt"), Date.now()); } catch (_) {}
+      return { ok: true, msg: "Admin password updated successfully." };
+    }
+
+    /* ---------------------------------------------------------
+       PORTAL AUTHOR DASHBOARD RENDERER
+       --------------------------------------------------------- */
+    const authorFilter = document.getElementById("portal-author-filter");
+
+    function renderPortalDashboard() {
+      const authors = [...new Set(books.map((b) => b.author))];
+      const current = authorFilter.value && authors.includes(authorFilter.value) ? authorFilter.value : (authors[0] || "All");
+      authorFilter.innerHTML = [`<option value="All">All Authors</option>`, ...authors.map((a) => `<option value="${a}">${a}</option>`)].join("");
+      authorFilter.value = current;
+
+      const filtered = current === "All" ? books : books.filter((b) => b.author === current);
+      const publishedCount = filtered.filter((b) => b.status === "Published").length;
+      const totalSales = filtered.reduce((sum, b) => sum + Number(b.sales || 0), 0);
+      const uniqueChannels = new Set(filtered.flatMap((b) => b.channels || [])).size;
+
+      document.getElementById("stat-published").textContent = publishedCount;
+      document.getElementById("stat-sales").textContent = totalSales.toLocaleString();
+      document.getElementById("stat-channels").textContent = uniqueChannels;
+
+      const list = document.getElementById("portal-books-list");
+      list.innerHTML = filtered.length ? filtered.map((b) => `
+        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <p class="font-medium text-[14.5px] text-[#1C1917]">${b.title}</p>
+              <span class="text-[10.5px] px-2 py-0.5 rounded-full border border-[#E6DFD5] bg-[#FAF8F4] text-[#9A6332] font-medium">${b.status}</span>
+            </div>
+            <p class="text-[12px] text-[#6E655E] mt-0.5">Author: ${b.author} &middot; Available on: ${(b.channels || []).join(", ")}</p>
+          </div>
+          <div class="text-left sm:text-right shrink-0">
+            <p class="font-serif-editorial text-[22px] font-semibold text-[#1C1917] leading-none">${Number(b.sales).toLocaleString()}</p>
+            <p class="text-[10.5px] uppercase tracking-wider text-[#6E655E]">Units Sold</p>
+          </div>
+        </div>
+      `).join("") : `<p class="py-6 text-center text-[13px] text-[#6E655E]">No books recorded yet.</p>`;
+    }
+
+    authorFilter.addEventListener("change", renderPortalDashboard);
+
+    /* ---------------------------------------------------------
+       ADMIN AUTH MODAL & PANEL CONTROLLER
+       --------------------------------------------------------- */
+    const adminModal = document.getElementById("admin-auth-modal");
+    const adminLoginForm = document.getElementById("admin-login-form");
+    const adminResetForm = document.getElementById("admin-reset-form");
+    const adminLoginMsg = document.getElementById("admin-login-msg");
+    const adminResetMsg = document.getElementById("admin-reset-msg");
+    const adminModalTitle = document.getElementById("admin-modal-title");
+
+    function openAdminModal(resetMode = false) {
+      adminLoginMsg.textContent = "";
+      adminResetMsg.textContent = "";
+      adminLoginForm.classList.toggle("hidden", resetMode);
+      adminResetForm.classList.toggle("hidden", !resetMode);
+      adminModalTitle.textContent = resetMode ? "Reset Admin Password" : "Admin Sign In";
+      adminModal.classList.remove("hidden");
+      adminModal.classList.add("flex");
+    }
+
+    function closeAdminModal() {
+      adminModal.classList.add("hidden");
+      adminModal.classList.remove("flex");
+      adminLoginForm.reset();
+      adminResetForm.reset();
+    }
+
+    document.getElementById("open-admin-btn").addEventListener("click", () => {
+      if (isAdminUnlocked) {
+        renderAdminPanel();
+        switchView(adminView);
+      } else {
+        openAdminModal(false);
+      }
+    });
+
+    document.getElementById("close-admin-modal").addEventListener("click", closeAdminModal);
+    document.getElementById("show-reset-btn").addEventListener("click", () => openAdminModal(true));
+    document.getElementById("back-to-login-btn").addEventListener("click", () => openAdminModal(false));
+
+    adminLoginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("admin-user-input").value.trim();
+      const p = document.getElementById("admin-pass-input").value;
+      if (u === ADMIN_USER && p === getAdminPass()) {
+        isAdminUnlocked = true;
+        closeAdminModal();
+        renderAdminPanel();
+        switchView(adminView);
+      } else {
+        adminLoginMsg.textContent = "Invalid admin username or password.";
+      }
+    });
+
+    adminResetForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const res = await updateAdminPassword(
+        document.getElementById("reset-code-input").value,
+        document.getElementById("reset-new-pass").value,
+        document.getElementById("reset-confirm-pass").value
+      );
+      adminResetMsg.className = `text-[12px] min-h-[16px] ${res.ok ? "text-emerald-700" : "text-[#7A2626]"}`;
+      adminResetMsg.textContent = res.msg;
+      if (res.ok) setTimeout(() => openAdminModal(false), 1100);
+    });
+
+    document.getElementById("admin-back-portal").addEventListener("click", () => switchView(portalView));
+    document.getElementById("admin-lock-btn").addEventListener("click", () => {
+      isAdminUnlocked = false;
+      switchView(portalView);
+    });
+
+    // Admin Tabs
+    document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.adminTab;
+        document.querySelectorAll(".admin-tab-btn").forEach((b) => {
+          const active = b.dataset.adminTab === tab;
+          b.className = `admin-tab-btn px-3.5 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap ${
+            active ? "bg-[#1C1917] text-white" : "text-[#6E655E] hover:text-[#1C1917]"
+          }`;
         });
-      } else if (!isPreviewSession) {
-        switchView(loginView);
-      }
-    });
-
-    loginBtn.addEventListener("click", async () => {
-      authError.classList.add("hidden");
-      authError.textContent = "";
-      previewModeBtn.classList.add("hidden");
-      loginBtn.disabled = true;
-      loginBtnText.textContent = "Signing in...";
-
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (err) {
-        const code = err?.code || "";
-        const isDomainOrPreviewIssue =
-          code === "auth/unauthorized-domain" ||
-          code === "auth/operation-not-supported-in-this-environment" ||
-          code === "auth/popup-blocked";
-
-        if (isDomainOrPreviewIssue) {
-          authError.textContent =
-            "Google Sign-In requires this domain to be authorized in Firebase Console. You can preview the portal below right now.";
-          previewModeBtn.classList.remove("hidden");
-        } else if (code === "auth/popup-closed-by-user") {
-          authError.textContent = "Sign-in window was closed. Please try again.";
-        } else {
-          authError.textContent = "Unable to complete Google Sign-In right now. You can test the portal in Preview Mode.";
-          previewModeBtn.classList.remove("hidden");
-        }
-        authError.classList.remove("hidden");
-      } finally {
-        loginBtn.disabled = false;
-        loginBtnText.textContent = "Continue with Google";
-      }
-    });
-
-    // Smart Preview Mode for sandboxed/iframe testing
-    previewModeBtn.addEventListener("click", () => {
-      isPreviewSession = true;
-      renderPortalUser({
-        name: "Z A (Author)",
-        email: "author@royalsisters.preview",
-        photoURL: "",
-        preview: true
+        document.querySelectorAll(".admin-tab-panel").forEach((p) => {
+          p.classList.toggle("hidden", p.id !== `tab-${tab}`);
+        });
       });
     });
 
+    // Render Admin Panel KPIs, Books & Queue
+    function renderAdminPanel() {
+      document.getElementById("kpi-authors").textContent = new Set(books.map((b) => b.author)).size;
+      document.getElementById("kpi-books").textContent = books.filter((b) => b.status === "Published").length;
+      document.getElementById("kpi-sales").textContent = books.reduce((s, b) => s + Number(b.sales || 0), 0).toLocaleString();
+      document.getElementById("kpi-campaigns").textContent = queue.filter((q) => q.status !== "Completed").length;
+
+      document.getElementById("admin-books-list").innerHTML = books.map((b) => `
+        <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div>
+            <p class="text-[14px] font-medium text-[#1C1917]">${b.title} <span class="text-[11px] text-[#9A6332] font-normal">(${b.status})</span></p>
+            <p class="text-[12px] text-[#6E655E]">Author: ${b.author} &middot; ${(b.channels || []).join(", ")}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button data-delta="-1" data-id="${b.id}" class="sales-btn w-7 h-7 rounded-md border border-[#E6DFD5] text-[#6E655E] hover:border-[#9A6332]">-</button>
+            <span class="text-[13px] font-semibold w-12 text-center">${b.sales}</span>
+            <button data-delta="1" data-id="${b.id}" class="sales-btn w-7 h-7 rounded-md border border-[#E6DFD5] text-[#6E655E] hover:border-[#9A6332]">+</button>
+            <button data-del="${b.id}" class="del-book-btn ml-2 text-[11.5px] text-[#7A2626] hover:underline">Delete</button>
+          </div>
+        </div>
+      `).join("");
+
+      const statusOrder = ["Pending", "In Progress", "Completed"];
+      document.getElementById("admin-queue-list").innerHTML = queue.map((q) => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[14px] font-medium text-[#1C1917]">${q.service}</p>
+            <p class="text-[12px] text-[#6E655E]">Client: ${q.client}</p>
+          </div>
+          <button data-qid="${q.id}" class="queue-status-btn text-[11.5px] font-medium px-3 py-1 rounded-full border border-[#E6DFD5] bg-[#FAF8F4] hover:border-[#9A6332] text-[#9A6332]">
+            ${q.status}
+          </button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".sales-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = books.find((b) => b.id === btn.dataset.id);
+          if (item) {
+            item.sales = Math.max(0, Number(item.sales) + Number(btn.dataset.delta));
+            saveData();
+          }
+        });
+      });
+
+      document.querySelectorAll(".del-book-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          books = books.filter((b) => b.id !== btn.dataset.del);
+          saveData();
+        });
+      });
+
+      document.querySelectorAll(".queue-status-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = queue.find((q) => q.id === btn.dataset.qid);
+          if (item) {
+            item.status = statusOrder[(statusOrder.indexOf(item.status) + 1) % statusOrder.length];
+            saveData();
+          }
+        });
+      });
+    }
+
+    document.getElementById("add-book-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      books.unshift({
+        id: "b" + Date.now(),
+        author: document.getElementById("book-author").value.trim(),
+        title: document.getElementById("book-title").value.trim(),
+        status: document.getElementById("book-status").value,
+        sales: Math.max(0, Number(document.getElementById("book-sales").value) || 0),
+        channels: document.getElementById("book-channels").value.split(",").map((s) => s.trim()).filter(Boolean)
+      });
+      e.target.reset();
+      saveData();
+    });
+
+    document.getElementById("security-reset-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const res = await updateAdminPassword(
+        document.getElementById("sec-reset-code").value,
+        document.getElementById("sec-new-pass").value,
+        document.getElementById("sec-confirm-pass").value
+      );
+      const msgEl = document.getElementById("sec-msg");
+      msgEl.className = `text-[12px] min-h-[16px] ${res.ok ? "text-emerald-700" : "text-[#7A2626]"}`;
+      msgEl.textContent = res.msg;
+      if (res.ok) e.target.reset();
+    });
+// ... existing code ...
     // Sign Out (works for both real Firebase & Preview Mode)
     document.getElementById("logout-btn").addEventListener("click", async () => {
+      isAdminUnlocked = false;
       if (isPreviewSession) {
         isPreviewSession = false;
         switchView(loginView);
