@@ -8,27 +8,54 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <style>
-    /* 1. CRITICAL RESETS & BRAND TOKENS */
+    /* 1. CRITICAL RESETS & LOGO-MATCHED LUXURY PALETTE */
     .hidden { display: none !important; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { width: 100%; max-width: 100%; overflow-x: clip; }
     :root {
-      --bg: #FAF7F2; --bg-soft: #F3EDE4; --surface: rgba(255, 255, 255, 0.9); --surface-solid: #FFFFFF;
-      --ink: #171311; --muted: #665B53; --bronze: #9A6332; --bronze-soft: rgba(154, 99, 50, 0.12);
-      --burgundy: #7A2426; --burgundy-soft: rgba(122, 36, 38, 0.12); --blue: #2563EB;
-      --border: rgba(154, 99, 50, 0.22); --shadow: 0 12px 32px rgba(23, 19, 17, 0.06);
-      --radius: 16px; --mb-w: 146px; --mb-h: 212px; --mb-d: 26px;
+      --bg: #FDFBF7;
+      --bg-soft: #F7F1EB;
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-solid: #FFFFFF;
+      --ink: #1A1213;
+      --muted: #6A5557;
+      --copper: #9E6230;
+      --copper-hi: #C88A4B;
+      --copper-soft: rgba(158, 98, 48, 0.12);
+      --burgundy: #7C2329;
+      --burgundy-soft: rgba(124, 35, 41, 0.11);
+      --border: rgba(158, 98, 48, 0.22);
+      --glass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      --shadow: 0 12px 34px rgba(26, 18, 19, 0.06);
+      --glow-copper: 0 10px 28px rgba(158, 98, 48, 0.26);
+      --glow-wine: 0 10px 28px rgba(124, 35, 41, 0.24);
+      --radius: 16px;
+      --mb-w: 146px; --mb-h: 212px; --mb-d: 26px;
     }
     [data-theme="dark"] {
-      --bg: #110F0E; --bg-soft: #1B1715; --surface: rgba(27, 23, 21, 0.9); --surface-solid: #1E1917;
-      --ink: #F5EFE6; --muted: #B0A498; --bronze: #D49B63; --bronze-soft: rgba(212, 155, 99, 0.16);
-      --burgundy: #D46A6A; --burgundy-soft: rgba(212, 106, 106, 0.16); --blue: #3B82F6;
-      --border: rgba(212, 155, 99, 0.24); --shadow: 0 16px 40px rgba(0, 0, 0, 0.44);
+      --bg: #0D0809;
+      --bg-soft: #170E10;
+      --surface: rgba(26, 16, 18, 0.82);
+      --surface-solid: #1B1012;
+      --ink: #FBF6F0;
+      --muted: #B8A2A4;
+      --copper: #E3A463;
+      --copper-hi: #F2BE82;
+      --copper-soft: rgba(227, 164, 99, 0.16);
+      --burgundy: #D9535E;
+      --burgundy-soft: rgba(217, 83, 94, 0.16);
+      --border: rgba(227, 164, 99, 0.24);
+      --glass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      --shadow: 0 16px 42px rgba(0, 0, 0, 0.52);
+      --glow-copper: 0 10px 30px rgba(227, 164, 99, 0.22);
+      --glow-wine: 0 10px 30px rgba(217, 83, 94, 0.24);
     }
     body {
-      font-family: 'Outfit', -apple-system, sans-serif; background: var(--bg); color: var(--ink);
+      font-family: 'Outfit', -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink);
       min-height: 100dvh; line-height: 1.5; -webkit-font-smoothing: antialiased;
-      padding-bottom: env(safe-area-inset-bottom); transition: background 0.25s ease, color 0.25s ease;
+      padding-bottom: env(safe-area-inset-bottom);
+      transition: background 0.25s ease, color 0.25s ease;
     }
     body.modal-open { overflow: hidden; }
     body.modal-open .book-3d { animation-play-state: paused !important; }
@@ -38,156 +65,196 @@
     input, select, textarea {
       width: 100%; padding: 11px 13px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--surface-solid);
-      color: var(--ink); font: 400 14px 'Outfit', sans-serif;
+      color: var(--ink); font: 400 14px 'Outfit', sans-serif; transition: 0.2s;
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--bronze); box-shadow: 0 0 0 3px var(--bronze-soft); }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--copper);
+      box-shadow: 0 0 0 3px var(--copper-soft), 0 0 14px rgba(158, 98, 48, 0.15);
+    }
     input[readonly], input:disabled { opacity: 0.65; cursor: not-allowed; background: var(--bg-soft); }
 
-    /* LIVING AMBIENT BACKGROUND */
+    /* LIVING AMBIENT BACKGROUND + RISING GOLD SHIMMER MOTES */
     .ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
     .ambient-grid {
-      position: absolute; inset: 0; opacity: 0.48;
-      background-image: linear-gradient(rgba(154,99,50,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(154,99,50,0.05) 1px, transparent 1px);
+      position: absolute; inset: 0; opacity: 0.42;
+      background-image: linear-gradient(rgba(158,98,48,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(158,98,48,0.05) 1px, transparent 1px);
       background-size: 56px 56px;
     }
-    [data-theme="dark"] .ambient-grid { opacity: 0.22; }
-    .amb-orb { position: absolute; border-radius: 50%; filter: blur(88px); will-change: transform; }
-    .ao1 { width: 420px; height: 420px; top: -110px; left: -100px; background: radial-gradient(circle, rgba(154,99,50,0.3), transparent 70%); animation: od1 22s ease-in-out infinite alternate; }
-    .ao2 { width: 380px; height: 380px; bottom: -110px; right: -90px; background: radial-gradient(circle, rgba(122,36,38,0.24), transparent 70%); animation: od2 26s ease-in-out infinite alternate; }
-    .ao3 { width: 320px; height: 320px; top: 38%; left: 48%; background: radial-gradient(circle, rgba(212,155,99,0.22), transparent 70%); animation: od3 30s ease-in-out infinite alternate; }
-    @keyframes od1 { to { transform: translate3d(55px,40px,0) scale(1.1); } }
-    @keyframes od2 { to { transform: translate3d(-50px,-35px,0) scale(1.08); } }
-    @keyframes od3 { to { transform: translate3d(40px,-30px,0) scale(1.06); } }
+    [data-theme="dark"] .ambient-grid { opacity: 0.2; }
+    .amb-orb { position: absolute; border-radius: 50%; filter: blur(92px); will-change: transform; }
+    .ao1 { width: 440px; height: 440px; top: -120px; left: -100px; background: radial-gradient(circle, rgba(200,138,75,0.3), transparent 70%); animation: od1 22s ease-in-out infinite alternate; }
+    .ao2 { width: 400px; height: 400px; bottom: -120px; right: -90px; background: radial-gradient(circle, rgba(124,35,41,0.24), transparent 70%); animation: od2 26s ease-in-out infinite alternate; }
+    .ao3 { width: 320px; height: 320px; top: 36%; left: 50%; background: radial-gradient(circle, rgba(227,164,99,0.2), transparent 70%); animation: od3 30s ease-in-out infinite alternate; }
+    .mote { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--copper-hi); opacity: 0; box-shadow: 0 0 10px var(--copper-hi); animation: moteRise 14s linear infinite; }
+    .m1 { left: 14%; bottom: -10px; animation-delay: 0s; } .m2 { left: 38%; bottom: -10px; animation-delay: 3.5s; }
+    .m3 { left: 66%; bottom: -10px; animation-delay: 7s; } .m4 { left: 86%; bottom: -10px; animation-delay: 10.5s; }
+    @keyframes od1 { to { transform: translate3d(55px,42px,0) scale(1.1); } }
+    @keyframes od2 { to { transform: translate3d(-52px,-38px,0) scale(1.08); } }
+    @keyframes od3 { to { transform: translate3d(40px,-32px,0) scale(1.06); } }
+    @keyframes moteRise { 0% { transform: translateY(0) scale(0.6); opacity: 0; } 18% { opacity: 0.65; } 82% { opacity: 0.35; } 100% { transform: translateY(-95vh) scale(1.1); opacity: 0; } }
 
     /* 2. CHOREOGRAPHED 3.0s PURE-CSS INTRO */
     #intro {
       position: fixed; inset: 0; z-index: 5000;
-      background: radial-gradient(circle at 50% 42%, var(--surface-solid) 0%, var(--bg) 75%);
+      background: radial-gradient(circle at 50% 42%, var(--surface-solid) 0%, var(--bg) 76%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 24px; transition: opacity 0.65s ease, visibility 0.65s ease;
     }
     #intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .i-corner { position: absolute; width: 32px; height: 32px; border-color: var(--bronze); border-style: solid; opacity: 0; animation: cIn 0.7s ease 0.1s forwards; }
+    .i-corner { position: absolute; width: 32px; height: 32px; border-color: var(--copper); border-style: solid; opacity: 0; animation: cIn 0.7s ease 0.1s forwards; }
     .ic-tl { top: 20px; left: 20px; border-width: 1.5px 0 0 1.5px; } .ic-tr { top: 20px; right: 20px; border-width: 1.5px 1.5px 0 0; }
     .ic-bl { bottom: 20px; left: 20px; border-width: 0 0 1.5px 1.5px; } .ic-br { bottom: 20px; right: 20px; border-width: 0 1.5px 1.5px 0; }
-    .i-halo { position: absolute; width: 248px; height: 248px; border-radius: 50%; border: 1px solid var(--border); opacity: 0; animation: hPulse 2.3s ease 0.2s forwards; }
+    .i-halo { position: absolute; width: 252px; height: 252px; border-radius: 50%; border: 1px solid var(--border); box-shadow: 0 0 40px var(--copper-soft); opacity: 0; animation: hPulse 2.3s ease 0.2s forwards; }
     .i-stage { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 92vw; }
     .i-mono { position: relative; overflow: hidden; opacity: 0; transform: translate3d(0,16px,0) scale(0.92); animation: rIn 0.85s ease 0.2s forwards; }
-    .i-mono::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.78) 50%, transparent 68%); transform: translateX(-135%); animation: sheen 1.2s ease 0.8s forwards; }
+    .i-mono::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.82) 50%, transparent 68%); transform: translateX(-135%); animation: sheen 1.2s ease 0.8s forwards; }
     .i-heart { margin: -4px 0 6px; opacity: 0; transform: scale(0.3); animation: hPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.85s forwards; }
     .i-script { font-family: 'Great Vibes', cursive; font-size: clamp(42px,10vw,58px); color: var(--burgundy); line-height: 1.05; opacity: 0; transform: translate3d(0,12px,0); animation: rIn 0.8s ease 1s forwards; }
     .i-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; font-weight: 600; opacity: 0; transform: translate3d(0,8px,0); animation: rIn 0.65s ease 1.25s forwards; }
-    .i-tag { margin-top: 8px; font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bronze); font-weight: 600; opacity: 0; animation: fIn 0.6s ease 1.45s forwards; }
+    .i-tag { margin-top: 8px; font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--copper); font-weight: 600; opacity: 0; animation: fIn 0.6s ease 1.45s forwards; }
     .i-bar { width: 148px; height: 2px; background: var(--border); border-radius: 99px; margin-top: 20px; overflow: hidden; opacity: 0; animation: fIn 0.35s ease 0.4s forwards; }
-    .i-bar span { display: block; height: 100%; width: 100%; background: var(--bronze); transform-origin: left; transform: scaleX(0); animation: bFill 2.35s cubic-bezier(0.4,0,0.2,1) 0.45s forwards; }
-    .skip-btn { position: absolute; bottom: calc(22px + env(safe-area-inset-bottom)); right: 22px; min-height: 40px; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--muted); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
-    @keyframes cIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 0.6; transform: scale(1); } }
-    @keyframes hPulse { 0% { opacity: 0; transform: scale(0.82); } 50% { opacity: 0.5; transform: scale(1.04); } 100% { opacity: 0.2; transform: scale(1.1); } }
+    .i-bar span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--copper), var(--burgundy)); transform-origin: left; transform: scaleX(0); animation: bFill 2.35s cubic-bezier(0.4,0,0.2,1) 0.45s forwards; }
+    .skip-btn { position: absolute; bottom: calc(22px + env(safe-area-inset-bottom)); right: 22px; min-height: 40px; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); backdrop-filter: blur(12px); color: var(--muted); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    @keyframes cIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 0.65; transform: scale(1); } }
+    @keyframes hPulse { 0% { opacity: 0; transform: scale(0.82); } 50% { opacity: 0.55; transform: scale(1.04); } 100% { opacity: 0.22; transform: scale(1.1); } }
     @keyframes rIn { to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
     @keyframes sheen { to { transform: translateX(135%); } }
     @keyframes hPop { to { opacity: 1; transform: scale(1); } }
     @keyframes fIn { to { opacity: 1; } }
     @keyframes bFill { to { transform: scaleX(1); } }
 
-    /* 3. SHARED CONTROLS & OFFICIAL CHANNELS */
+    /* 3. SHARED GLASSMORPHISM, LUMINOUS BUTTONS & CHANNELS */
     .view { min-height: 100dvh; display: flex; flex-direction: column; }
-    .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bronze); margin-bottom: 6px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; min-height: 42px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: 0.2s; }
+    .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--copper); margin-bottom: 6px; }
+    .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 16px; min-height: 42px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: 0.22s ease; }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--ink); color: var(--bg); } .btn-primary:hover { background: var(--bronze); color: #FFF; }
-    .btn-bronze { background: var(--bronze); color: #FFF; } .btn-bronze:hover { background: var(--burgundy); }
-    .btn-outline { border: 1px solid var(--border); background: var(--surface-solid); color: var(--ink); } .btn-outline:hover { border-color: var(--bronze); color: var(--bronze); }
+    .btn-primary { background: var(--ink); color: var(--bg); box-shadow: var(--glass-hi); }
+    .btn-primary:hover { background: var(--burgundy); color: #FFF; box-shadow: var(--glow-wine); }
+    .btn-bronze { background: linear-gradient(135deg, var(--copper), var(--copper-hi)); color: #FFF; box-shadow: var(--glow-copper); }
+    .btn-bronze:hover { filter: brightness(1.07); box-shadow: 0 12px 32px rgba(158, 98, 48, 0.36); }
+    .btn-outline { border: 1px solid var(--border); background: var(--surface); backdrop-filter: blur(10px); color: var(--ink); box-shadow: var(--glass-hi); }
+    .btn-outline:hover { border-color: var(--copper); color: var(--copper); box-shadow: var(--glow-copper); }
     .btn-soft { background: var(--bg-soft); color: var(--ink); border: 1px solid transparent; } .btn-soft:hover { border-color: var(--border); }
     .btn-sm { padding: 8px 12px; min-height: 40px; font-size: 12px; border-radius: 9px; }
-    .btn-danger { color: var(--burgundy); border: 1px solid rgba(122,36,38,0.35); } .btn-danger:hover { background: var(--burgundy-soft); }
+    .btn-danger { color: var(--burgundy); border: 1px solid rgba(124,35,41,0.35); } .btn-danger:hover { background: var(--burgundy-soft); }
     .w-full { width: 100%; }
     .err-msg { margin-top: 10px; font-size: 12.5px; color: var(--burgundy); min-height: 18px; }
-    .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; padding: 4px 10px; border-radius: 6px; background: var(--bg-soft); color: var(--ink); border: 1px solid var(--border); margin: 2px 4px 2px 0; }
-    .channels-bar { width: 100%; background: var(--surface); border-bottom: 1px solid var(--border); padding: 9px clamp(12px,3vw,28px); }
+    .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; padding: 4px 10px; border-radius: 99px; background: var(--bg-soft); color: var(--ink); border: 1px solid var(--border); margin: 2px 4px 2px 0; }
+    .store-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; padding: 5px 11px; border-radius: 99px; background: var(--copper-soft); color: var(--copper); border: 1px solid var(--border); margin: 2px 4px 2px 0; transition: 0.2s; }
+    .store-pill:hover { background: var(--copper); color: #FFF; box-shadow: var(--glow-copper); }
+    .channels-bar { width: 100%; background: var(--surface); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 9px clamp(12px,3vw,28px); }
     .channels-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; }
     .channels-inner::-webkit-scrollbar { display: none; }
-    .ch-label { flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bronze); display: inline-flex; align-items: center; gap: 6px; }
-    .ch-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--bronze); }
-    .ch-pill { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; min-height: 36px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-solid); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
-    .ch-pill:hover { border-color: var(--bronze); }
+    .ch-label { flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--copper); display: inline-flex; align-items: center; gap: 6px; }
+    .ch-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--copper); box-shadow: 0 0 8px var(--copper-hi); }
+    .ch-pill { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; min-height: 36px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-solid); font-size: 11.5px; font-weight: 500; white-space: nowrap; transition: 0.2s; }
+    .ch-pill:hover { border-color: var(--copper); box-shadow: var(--glow-copper); }
 
     /* 4. BOUTIQUE ENTRY SCREEN & DOCGO ABOUT US */
-    .entry-topbar { position: sticky; top: 0; z-index: 50; background: #171311; color: #FAF7F2; border-bottom: 1px solid rgba(212,155,99,0.22); padding: 10px clamp(14px,3.5vw,32px); }
+    .entry-topbar { position: sticky; top: 0; z-index: 50; background: rgba(16, 10, 11, 0.92); backdrop-filter: blur(16px); color: #FBF6F0; border-bottom: 1px solid rgba(227,164,99,0.22); padding: 10px clamp(14px,3.5vw,32px); }
     .entry-topbar-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .entry-logo-box { border: 1px solid #D49B63; padding: 6px 13px; border-radius: 4px; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05; }
-    .entry-logo-box strong { font-family: 'Playfair Display', serif; font-size: 13px; letter-spacing: 0.14em; color: #FAF7F2; }
-    .entry-logo-box span { font-size: 8px; letter-spacing: 0.22em; color: #D49B63; margin-top: 2px; }
+    .entry-logo-box { border: 1px solid #E3A463; padding: 6px 13px; border-radius: 5px; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05; box-shadow: 0 0 18px rgba(227,164,99,0.14); }
+    .entry-logo-box strong { font-family: 'Playfair Display', serif; font-size: 13px; letter-spacing: 0.14em; color: #FBF6F0; }
+    .entry-logo-box span { font-size: 8px; letter-spacing: 0.22em; color: #E3A463; margin-top: 2px; }
     .entry-nav { display: flex; align-items: center; gap: 14px; }
-    .entry-nav button { font-size: 12.5px; font-weight: 500; color: rgba(250,247,242,0.82); padding: 6px 2px; }
-    .entry-nav button:hover { color: #D49B63; }
+    .entry-nav button { font-size: 12.5px; font-weight: 500; color: rgba(251,246,240,0.82); padding: 6px 2px; }
+    .entry-nav button:hover { color: #E3A463; }
     .entry-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .entry-icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(212,155,99,0.35); color: #D49B63; display: inline-flex; align-items: center; justify-content: center; }
-    .entry-user-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 4px; min-height: 36px; border-radius: 99px; border: 1px solid rgba(212,155,99,0.35); background: rgba(255,255,255,0.06); font-size: 12px; color: #FAF7F2; }
+    .entry-icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(227,164,99,0.35); color: #E3A463; display: inline-flex; align-items: center; justify-content: center; }
+    .entry-user-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 4px; min-height: 36px; border-radius: 99px; border: 1px solid rgba(227,164,99,0.35); background: rgba(255,255,255,0.06); font-size: 12px; color: #FBF6F0; }
     .entry-hero {
       position: relative; width: 100%; min-height: clamp(440px, 68dvh, 600px);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 44px 20px; color: #FAF7F2; overflow: hidden;
-      background: radial-gradient(circle at 22% 24%, rgba(154,99,50,0.34), transparent 52%), radial-gradient(circle at 80% 78%, rgba(122,36,38,0.42), transparent 54%), linear-gradient(155deg, #1A1411 0%, #120E0D 55%, #1E1212 100%);
+      text-align: center; padding: 46px 20px; color: #FBF6F0; overflow: hidden;
+      background: radial-gradient(circle at 22% 24%, rgba(158,98,48,0.34), transparent 52%), radial-gradient(circle at 80% 78%, rgba(124,35,41,0.46), transparent 54%), linear-gradient(155deg, #160C0E 0%, #0D0809 55%, #1D0D10 100%);
     }
-    .entry-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(212,155,99,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(212,155,99,0.07) 1px, transparent 1px); background-size: 46px 46px; }
+    .entry-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(227,164,99,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(227,164,99,0.07) 1px, transparent 1px); background-size: 46px 46px; }
     .entry-hero-content { position: relative; z-index: 2; max-width: 780px; }
-    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #D49B63; margin-bottom: 12px; }
-    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(36px,9vw,72px); font-weight: 700; letter-spacing: 0.06em; line-height: 1.02; color: #FAF7F2; }
-    .hero-script { font-family: 'Great Vibes', cursive; font-size: clamp(34px,7vw,50px); color: #D49B63; line-height: 1.15; margin-top: 4px; }
-    .hero-tagline { margin: 14px auto 26px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(250,247,242,0.72); max-width: 600px; }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #E3A463; margin-bottom: 12px; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(36px,9vw,72px); font-weight: 700; letter-spacing: 0.06em; line-height: 1.02; color: #FBF6F0; text-shadow: 0 8px 28px rgba(0,0,0,0.45); }
+    .hero-script { font-family: 'Great Vibes', cursive; font-size: clamp(34px,7vw,50px); color: #E3A463; line-height: 1.15; margin-top: 4px; }
+    .hero-tagline { margin: 14px auto 26px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(251,246,240,0.74); max-width: 600px; }
     .hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
-    .hero-btn-primary { background: #9A6332; color: #FFF; padding: 13px 24px; min-height: 46px; border-radius: 9px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; box-shadow: 0 10px 26px rgba(154,99,50,0.4); display: inline-flex; align-items: center; gap: 8px; }
-    .hero-btn-outline { background: rgba(255,255,255,0.06); color: #FAF7F2; padding: 13px 22px; min-height: 46px; border-radius: 9px; border: 1px solid rgba(212,155,99,0.45); font-size: 12.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; }
+    .hero-btn-primary { background: linear-gradient(135deg, #9E6230, #C88A4B); color: #FFF; padding: 13px 24px; min-height: 46px; border-radius: 10px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; box-shadow: 0 10px 28px rgba(158,98,48,0.45); display: inline-flex; align-items: center; gap: 8px; }
+    .hero-btn-outline { background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); color: #FBF6F0; padding: 13px 22px; min-height: 46px; border-radius: 10px; border: 1px solid rgba(227,164,99,0.45); font-size: 12.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; }
 
-    .docgo-section { background: #141110; color: #FAF7F2; padding: 40px clamp(14px,3.5vw,32px) 30px; border-top: 1px solid rgba(212,155,99,0.2); }
+    .docgo-section { background: #120A0C; color: #FBF6F0; padding: 40px clamp(14px,3.5vw,32px) 30px; border-top: 1px solid rgba(227,164,99,0.22); }
     .docgo-inner { max-width: 1180px; margin: 0 auto; }
     .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 34px; }
     .bento-card { border-radius: 16px; padding: 22px 20px; min-height: 204px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-    .bento-ivory { background: #FAF7F2; color: #171311; }
-    .bento-cream { background: #EFE6D8; color: #171311; }
-    .bento-map { background: linear-gradient(rgba(154,99,50,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(154,99,50,0.15) 1px, transparent 1px), #E8DFD1; background-size: 24px 24px; color: #171311; }
+    .bento-ivory { background: #FDFBF7; color: #1A1213; }
+    .bento-cream { background: #F4EAE2; color: #1A1213; }
+    .bento-map { background: linear-gradient(rgba(158,98,48,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(158,98,48,0.14) 1px, transparent 1px), #EFE3D9; background-size: 24px 24px; color: #1A1213; }
     .bento-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; line-height: 1.15; text-transform: uppercase; margin-bottom: 8px; }
     .bento-social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .bento-soc-btn { width: 42px; height: 42px; border-radius: 10px; background: #FFF; color: #171311; border: 1px solid rgba(23,19,17,0.12); display: inline-flex; align-items: center; justify-content: center; }
-    .bento-soc-btn:hover { background: #9A6332; color: #FFF; }
-    .map-overlay-box { background: #FFF; border-radius: 12px; padding: 14px; box-shadow: 0 10px 24px rgba(23,19,17,0.12); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .founders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 32px; }
+    .bento-soc-btn { width: 42px; height: 42px; border-radius: 10px; background: #FFF; color: #1A1213; border: 1px solid rgba(26,18,19,0.12); display: inline-flex; align-items: center; justify-content: center; transition: 0.2s; }
+    .bento-soc-btn:hover { background: var(--copper); color: #FFF; }
+    .map-overlay-box { background: #FFF; border-radius: 12px; padding: 14px; box-shadow: 0 10px 24px rgba(26,18,19,0.12); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    /* CLICKABLE 3D FOUNDERS CARDS */
+    .founders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 18px; margin-bottom: 32px; }
     .founder-wrap { perspective: 1000px; }
-    .founder-card { position: relative; border-radius: 18px; padding: 24px 22px; background: rgba(255,255,255,0.04); border: 1px solid rgba(212,155,99,0.24); border-top: 3px solid #D49B63; color: #FAF7F2; transform-style: preserve-3d; transition: transform 0.25s ease; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+    .founder-card { position: relative; border-radius: 18px; padding: 24px 22px; background: rgba(255,255,255,0.04); border: 1px solid rgba(227,164,99,0.28); border-top: 3px solid #E3A463; color: #FBF6F0; transform-style: preserve-3d; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; overflow: hidden; height: 100%; display: flex; flex-direction: column; cursor: pointer; }
+    .founder-card:hover { border-color: #F2BE82; box-shadow: 0 18px 40px rgba(227,164,99,0.18); }
     .founder-glare { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s; background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.22), transparent 60%); }
     .founder-card:hover .founder-glare { opacity: 1; }
-    .f-medal { width: 52px; height: 52px; border-radius: 50%; margin-bottom: 12px; border: 1.5px solid #D49B63; padding: 4px; display: grid; place-items: center; }
-    .f-medal span { width: 100%; height: 100%; border-radius: 50%; background: rgba(212,155,99,0.16); display: grid; place-items: center; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: #D49B63; }
-    .f-role { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #D49B63; font-weight: 700; }
+    .f-medal { width: 52px; height: 52px; border-radius: 50%; margin-bottom: 12px; border: 1.5px solid #E3A463; padding: 4px; display: grid; place-items: center; box-shadow: 0 0 16px rgba(227,164,99,0.24); }
+    .f-medal span { width: 100%; height: 100%; border-radius: 50%; background: rgba(227,164,99,0.18); display: grid; place-items: center; font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: #E3A463; }
+    .f-role { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #E3A463; font-weight: 700; }
     .f-name { font-family: 'Playfair Display', serif; font-size: 23px; font-weight: 700; margin: 4px 0 8px; }
-    .f-bio { font-size: 13px; color: rgba(250,247,242,0.78); margin-bottom: 16px; line-height: 1.55; flex: 1; }
-    .dir-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding: 24px 0; border-top: 1px solid rgba(212,155,99,0.16); border-bottom: 1px solid rgba(212,155,99,0.16); }
-    .dir-col h4 { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #D49B63; margin-bottom: 10px; }
-    .dir-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: rgba(250,247,242,0.75); }
-    .dir-col a:hover, .dir-col button:hover { color: #D49B63; }
-    .docgo-bottom { padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; color: rgba(250,247,242,0.62); }
-    .verified-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px; border: 1px solid rgba(212,155,99,0.35); color: #D49B63; font-size: 11px; font-weight: 600; }
+    .f-bio { font-size: 13px; color: rgba(251,246,240,0.78); margin-bottom: 16px; line-height: 1.55; flex: 1; }
+    .f-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* 3D BRUSHED-METAL FOUNDER BIO CARD MODAL */
+    .metal-modal { width: 100%; max-width: 760px; max-height: 92dvh; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 28px 80px rgba(0,0,0,0.65); }
+    .metal-body { overflow-y: auto; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; gap: 18px; background: radial-gradient(circle at 50% 0%, rgba(158,98,48,0.16), transparent 60%), var(--bg-soft); }
+    .metal-stage { width: 100%; max-width: 440px; height: 272px; perspective: 1200px; touch-action: none; }
+    .metal-slab { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.22,1,0.36,1); cursor: pointer; }
+    .metal-slab.flipped { transform: rotateY(180deg) !important; }
+    .metal-face {
+      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 22px 24px;
+      background: linear-gradient(135deg, #241618 0%, #140B0D 48%, #2B171A 100%);
+      border: 1.5px solid rgba(227,164,99,0.62); color: #FBF6F0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 0 28px rgba(227,164,99,0.12), 0 22px 48px rgba(0,0,0,0.48);
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    }
+    .metal-face::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.25;
+      background: repeating-linear-gradient(115deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 4px);
+    }
+    .metal-sheen { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(242,190,130,0.34), transparent 58%); }
+    .metal-back { transform: rotateY(180deg); background: linear-gradient(135deg, #1B0E11 0%, #11080A 55%, #261416 100%); }
+    .metal-engraved-frame { position: absolute; inset: 8px; border: 1px solid rgba(227,164,99,0.26); border-radius: 12px; pointer-events: none; }
+    .metal-crest { width: 58px; height: 58px; border-radius: 50%; border: 1.5px solid #E3A463; background: radial-gradient(circle, rgba(227,164,99,0.26), rgba(124,35,41,0.3)); display: grid; place-items: center; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #F2BE82; box-shadow: 0 0 22px rgba(227,164,99,0.32); }
+    .metal-info-panel { width: 100%; max-width: 560px; text-align: center; background: var(--surface); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; box-shadow: var(--glass-hi); }
+
+    .dir-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding: 24px 0; border-top: 1px solid rgba(227,164,99,0.16); border-bottom: 1px solid rgba(227,164,99,0.16); }
+    .dir-col h4 { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #E3A463; margin-bottom: 10px; }
+    .dir-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: rgba(251,246,240,0.75); }
+    .dir-col a:hover, .dir-col button:hover { color: #E3A463; }
+    .docgo-bottom { padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; color: rgba(251,246,240,0.62); }
+    .verified-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px; border: 1px solid rgba(227,164,99,0.35); color: #E3A463; font-size: 11px; font-weight: 600; }
 
     /* 5. PORTAL TOPBAR & CONTAINERS */
-    .topbar-wrap { position: sticky; top: 0; z-index: 40; background: var(--surface); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .topbar-wrap { position: sticky; top: 0; z-index: 40; background: var(--surface); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); box-shadow: var(--glass-hi); }
     .topbar { max-width: 1180px; margin: 0 auto; padding: 10px clamp(12px,3vw,28px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .brand-mini { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand-crest { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-solid); display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700; color: var(--bronze); }
+    .brand-crest { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-solid); display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700; color: var(--copper); box-shadow: var(--glass-hi); }
     .brand-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; line-height: 1.05; }
-    .brand-sub { font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bronze); font-weight: 600; }
+    .brand-sub { font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--copper); font-weight: 600; }
     .user-area { display: flex; align-items: center; gap: 7px; }
-    .icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .icon-btn:hover, .icon-btn.on { border-color: var(--bronze); color: var(--bronze); background: var(--bronze-soft); }
+    .icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: 0.2s; }
+    .icon-btn:hover, .icon-btn.on { border-color: var(--copper); color: var(--copper); background: var(--copper-soft); box-shadow: var(--glow-copper); }
     .profile-pill { display: flex; align-items: center; gap: 7px; padding: 4px 10px 4px 4px; min-height: 40px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-solid); }
-    .avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; background: var(--bronze); color: #FFF; font-size: 12px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; }
+    .avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; background: linear-gradient(135deg, var(--copper), var(--burgundy)); color: #FFF; font-size: 12px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; }
     .user-name { font-size: 12px; font-weight: 600; max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .out-btn { min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-solid); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .out-btn:hover { border-color: var(--burgundy); color: var(--burgundy); }
     .nav-strip { max-width: 1180px; margin: 0 auto; padding: 0 clamp(12px,3vw,28px) 10px; }
     .nav-seg { display: flex; align-items: center; gap: 6px; padding: 4px; border-radius: 13px; background: var(--bg-soft); border: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
     .nav-seg::-webkit-scrollbar { display: none; }
-    .nav-tab { flex: 0 0 auto; padding: 9px 14px; min-height: 38px; border-radius: 9px; font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-    .nav-tab.active { background: var(--surface-solid); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .nav-tab { flex: 0 0 auto; padding: 9px 14px; min-height: 38px; border-radius: 9px; font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; transition: 0.2s; }
+    .nav-tab.active { background: var(--surface-solid); color: var(--ink); box-shadow: 0 2px 10px rgba(158,98,48,0.14); }
     .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 24px clamp(14px,3.5vw,28px) 48px; min-width: 0; }
     .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
     .sec-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px,4.5vw,35px); font-weight: 600; line-height: 1.15; }
@@ -195,12 +262,12 @@
     .search-wrap .search-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
     .search-wrap input { padding-left: 36px; }
     .back-bar { margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(16px,3vw,24px); box-shadow: var(--shadow); margin-bottom: 22px; min-width: 0; }
+    .card { background: var(--surface); backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(16px,3vw,24px); box-shadow: var(--shadow), var(--glass-hi); margin-bottom: 22px; min-width: 0; }
 
-    /* 6. 15 ZERO-GLITCH 6-FACE 3D BOOKS & TIRE-RING METER */
+    /* 6. 15 ZERO-GLITCH 6-FACE 3D BOOKS (NO backdrop-filter ON 3D CONTAINERS) */
     .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(252px, 1fr)); gap: 18px; margin-bottom: 30px; }
-    .book-card { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; padding: 18px 16px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0; }
-    .book-card:hover { border-color: var(--bronze); }
+    .book-card { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; padding: 18px 16px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0; transition: border-color 0.25s, box-shadow 0.25s; }
+    .book-card:hover { border-color: var(--copper); box-shadow: var(--glow-copper); }
     .book-stage { height: 218px; display: grid; place-items: center; perspective: 960px; pointer-events: none; position: relative; z-index: 1; margin-bottom: 10px; }
     .book-3d { width: 124px; height: 182px; position: relative; transform-style: preserve-3d; animation: spinBook 15s linear infinite; animation-play-state: paused; will-change: transform; }
     .book-3d.in-view { animation-play-state: running; }
@@ -221,42 +288,43 @@
     .book-author { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tier-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; display: inline-block; }
     .book-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; position: relative; z-index: 10; pointer-events: auto; }
-    .tire-ring { position: relative; border-radius: 50%; background: #141210; display: grid; place-items: center; flex-shrink: 0; box-shadow: inset 0 2px 6px rgba(0,0,0,0.85), 0 4px 12px rgba(0,0,0,0.2); }
+    .tire-ring { position: relative; border-radius: 50%; background: #140D0E; display: grid; place-items: center; flex-shrink: 0; box-shadow: inset 0 2px 6px rgba(0,0,0,0.85), 0 4px 12px rgba(0,0,0,0.2); }
     .tire-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-    .tire-val { position: relative; z-index: 2; color: #FAF7F2; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
-    .tire-sub { font-size: 9px; color: #A99F94; letter-spacing: 0.12em; margin-top: 3px; }
+    .tire-val { position: relative; z-index: 2; color: #FBF6F0; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+    .tire-sub { font-size: 9px; color: #B8A2A4; letter-spacing: 0.12em; margin-top: 3px; }
     .review-shell { display: grid; grid-template-columns: 265px 1fr; gap: 20px; }
     .review-list { max-height: 350px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
     .rev-item { text-align: left; padding: 10px 12px; min-height: 44px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-solid); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .rev-item.active { border-color: var(--bronze); background: var(--bronze-soft); }
+    .rev-item.active { border-color: var(--copper); background: var(--copper-soft); }
     .rev-spotlight { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; padding: 18px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--border); }
     .legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .legend-chip { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-solid); display: inline-flex; align-items: center; gap: 6px; }
     .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
 
-    /* 7. PR & GOODIES PHOTO GALLERY ONLY + LIGHTBOX */
+    /* 7. PR & GOODIES PHOTO GALLERY + LIGHTBOX */
     .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .filter-pill { padding: 8px 15px; min-height: 40px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-solid); font-size: 12px; font-weight: 600; color: var(--muted); }
     .filter-pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
     .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 18px; }
     .photo-card { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: 0.2s; min-width: 0; }
-    .photo-card:hover { border-color: var(--bronze); transform: translateY(-2px); }
+    .photo-card:hover { border-color: var(--copper); transform: translateY(-2px); box-shadow: var(--glow-copper); }
     .photo-img-wrap { width: 100%; aspect-ratio: 4 / 3; background: var(--bg-soft); overflow: hidden; cursor: pointer; }
     .photo-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .photo-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .g-cat { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bronze); }
+    .g-cat { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--copper); }
     .g-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; line-height: 1.25; }
     .g-cap { font-size: 12.5px; color: var(--muted); line-height: 1.55; white-space: pre-line; flex: 1; }
     .empty-state { text-align: center; padding: 44px 20px; border-radius: 16px; border: 1.5px dashed var(--border); background: var(--surface); }
     .lightbox-box { width: 100%; max-width: 880px; max-height: 92dvh; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
-    .lightbox-img-area { background: #110F0E; display: grid; place-items: center; max-height: 56dvh; overflow: hidden; }
+    .lightbox-img-area { background: #0D0809; display: grid; place-items: center; max-height: 56dvh; overflow: hidden; }
     .lightbox-img-area img { max-width: 100%; max-height: 56dvh; object-fit: contain; display: block; }
     .lightbox-meta { padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; overflow-y: auto; }
 
     /* 8. SERVICES, FORMS, DASHBOARD & ADMIN */
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 16px; }
-    .srv-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); }
-    .srv-icon { width: 42px; height: 42px; border-radius: 11px; background: var(--bronze-soft); color: var(--bronze); display: inline-flex; align-items: center; justify-content: center; }
+    .srv-card { background: var(--surface); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow), var(--glass-hi); transition: 0.2s; }
+    .srv-card:hover { border-color: var(--copper); box-shadow: var(--glow-copper); }
+    .srv-icon { width: 42px; height: 42px; border-radius: 11px; background: var(--copper-soft); color: var(--copper); display: inline-flex; align-items: center; justify-content: center; }
     .srv-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; }
     .srv-card p { font-size: 13px; color: var(--muted); flex: 1; }
     .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -265,26 +333,26 @@
     .radio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .radio-card { padding: 11px 10px; min-height: 42px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-solid); text-align: center; font-size: 12.5px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .radio-card input { display: none; }
-    .radio-card.selected { border-color: var(--bronze); background: var(--bronze-soft); color: var(--bronze); }
-    .receipt-box { padding: 18px; border-radius: 14px; background: var(--bg-soft); border: 1px dashed var(--bronze); }
+    .radio-card.selected { border-color: var(--copper); background: var(--copper-soft); color: var(--copper); }
+    .receipt-box { padding: 18px; border-radius: 14px; background: var(--bg-soft); border: 1px dashed var(--copper); }
     .receipt-pre { white-space: pre-wrap; font-family: 'Outfit', sans-serif; font-size: 13px; background: var(--surface-solid); padding: 14px; border-radius: 10px; border: 1px solid var(--border); margin: 12px 0; overflow-x: auto; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .kpi { background: var(--surface); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; box-shadow: var(--glass-hi); }
     .kpi-l { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; }
     .kpi-v { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .kpi-s { font-size: 11.5px; color: var(--bronze); margin-top: 2px; }
+    .kpi-s { font-size: 11.5px; color: var(--copper); margin-top: 2px; }
     .charts-3grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
     .bar-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
     .bar-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 500; }
     .bar-track { height: 8px; border-radius: 99px; background: var(--bg-soft); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--bronze), var(--burgundy)); }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--copper), var(--burgundy)); }
     .pie-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
     .pie-legend { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
     .pie-leg-item { display: flex; align-items: center; gap: 7px; }
     .pie-dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
     .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
     .upload-preview-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 14px; }
     .upload-thumb { width: 82px; height: 64px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); }
@@ -294,7 +362,7 @@
     .adm-photo-info { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 
     /* 9. MODALS, ADMIN BAR & TOAST */
-    .modal-overlay { position: fixed; inset: 0; z-index: 3000; background: rgba(17,15,14,0.78); display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal-overlay { position: fixed; inset: 0; z-index: 3000; background: rgba(13,8,9,0.8); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 14px; }
     .book-modal { width: 100%; max-width: 920px; max-height: 92dvh; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
     .viewer-sticky-bar { position: relative; z-index: 9999; transform: translateZ(300px); pointer-events: auto; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface-solid); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .viewer-body { overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; flex: 1; }
@@ -302,10 +370,10 @@
     .modal-3d-stage { width: 100%; height: 256px; display: grid; place-items: center; perspective: 1100px; touch-action: none; position: relative; z-index: 1; }
     .m-book-pivot { width: var(--mb-w); height: var(--mb-h); position: relative; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.22,1,0.36,1); }
     .m-book-pivot.is-open { transform: translateX(calc(var(--mb-w) * 0.48)) rotateX(-8deg) rotateY(-12deg) !important; }
-    .m-base { position: absolute; inset: 0; border-radius: 2px 6px 6px 2px; background: #FAF4E8; color: #171311; padding: 14px 12px; box-shadow: inset 12px 0 18px rgba(0,0,0,0.12); transform: translateZ(calc(var(--mb-d) * -0.5)); display: flex; flex-direction: column; justify-content: space-between; font-size: 9.5px; line-height: 1.45; }
+    .m-base { position: absolute; inset: 0; border-radius: 2px 6px 6px 2px; background: #FAF4E8; color: #1A1213; padding: 14px 12px; box-shadow: inset 12px 0 18px rgba(0,0,0,0.12); transform: translateZ(calc(var(--mb-d) * -0.5)); display: flex; flex-direction: column; justify-content: space-between; font-size: 9.5px; line-height: 1.45; }
     .m-leaf { position: absolute; inset: 2px; border-radius: 2px 5px 5px 2px; transform-origin: left center; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.22,1,0.36,1); }
     .m-leaf.turned { transform: translateZ(2px) rotateY(-158deg); }
-    .m-leaf-front, .m-leaf-back { position: absolute; inset: 0; backface-visibility: hidden; background: #FCF8F0; color: #171311; padding: 14px 12px; border-radius: 2px 5px 5px 2px; font-size: 9.5px; line-height: 1.5; display: flex; flex-direction: column; justify-content: space-between; }
+    .m-leaf-front, .m-leaf-back { position: absolute; inset: 0; backface-visibility: hidden; background: #FCF8F0; color: #1A1213; padding: 14px 12px; border-radius: 2px 5px 5px 2px; font-size: 9.5px; line-height: 1.5; display: flex; flex-direction: column; justify-content: space-between; }
     .m-leaf-back { transform: rotateY(180deg); }
     .m-cover-hinge { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; transition: transform 0.85s cubic-bezier(0.22,1,0.36,1); transform: translateZ(calc(var(--mb-d) * 0.5)); }
     .m-cover-hinge.open { transform: translateZ(calc(var(--mb-d) * 0.5)) rotateY(-164deg); }
@@ -316,12 +384,12 @@
     .viewer-right { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
     .buy-box { padding: 14px; border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--border); }
     .buy-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .admin-bar { background: #171311; color: #FAF7F2; border-radius: 16px; padding: 16px 20px; margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .admin-bar { background: linear-gradient(135deg, #1A0E10, #11080A); color: #FBF6F0; border: 1px solid rgba(227,164,99,0.28); border-radius: 16px; padding: 16px 20px; margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     .a-tab { padding: 8px 14px; min-height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-solid); font-size: 12.5px; font-weight: 600; color: var(--muted); }
     .a-tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
     .small-modal { width: 100%; max-width: 420px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; padding: 26px 24px; }
-    .toast { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(90px); z-index: 6500; background: #171311; color: #FAF7F2; padding: 10px 18px; border-radius: 99px; font-size: 12.5px; font-weight: 600; border: 1px solid rgba(212,155,99,0.35); transition: transform 0.3s ease; pointer-events: none; }
+    .toast { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(90px); z-index: 6500; background: #1A0E10; color: #FBF6F0; padding: 10px 18px; border-radius: 99px; font-size: 12.5px; font-weight: 600; border: 1px solid rgba(227,164,99,0.4); transition: transform 0.3s ease; pointer-events: none; }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 960px) { .bento-grid, .charts-3grid { grid-template-columns: 1fr; } .dir-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -331,7 +399,7 @@
       .user-name, .out-label { display: none; } .out-btn { width: 40px; padding: 0; }
       .form-2col, .radio-grid { grid-template-columns: 1fr; }
       .books-grid, .photo-grid, .dir-grid { grid-template-columns: 1fr; }
-      .modal-3d-stage { height: 215px; }
+      .modal-3d-stage { height: 215px; } .metal-stage { height: 248px; }
     }
   </style>
 </head>
@@ -340,6 +408,7 @@
   <div class="ambient" aria-hidden="true">
     <div class="ambient-grid"></div>
     <div class="amb-orb ao1"></div><div class="amb-orb ao2"></div><div class="amb-orb ao3"></div>
+    <span class="mote m1"></span><span class="mote m2"></span><span class="mote m3"></span><span class="mote m4"></span>
   </div>
 
   <!-- 1. CHOREOGRAPHED 3.0s PURE-CSS INTRO -->
@@ -350,14 +419,14 @@
     <div class="i-stage">
       <div class="i-mono">
         <svg width="124" height="96" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
-          <text x="58" y="88" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="96" font-weight="600" fill="var(--bronze)">R</text>
-          <text x="102" y="102" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="96" font-weight="600" fill="var(--bronze)">S</text>
+          <text x="58" y="88" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="96" font-weight="600" fill="var(--copper)">R</text>
+          <text x="102" y="102" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="96" font-weight="600" fill="var(--copper)">S</text>
         </svg>
       </div>
-      <svg class="i-heart" width="14" height="14" viewBox="0 0 24 24" fill="var(--bronze)"><path d="M12 21s-7-4.5-9.5-8.5C.5 9.2 2.4 5 6.2 5c2.2 0 3.9 1.2 4.8 2.6C11.9 6.2 13.6 5 15.8 5 19.6 5 21.5 9.2 19.5 12.5 17 16.5 12 21 12 21z"/></svg>
+      <svg class="i-heart" width="14" height="14" viewBox="0 0 24 24" fill="var(--copper)"><path d="M12 21s-7-4.5-9.5-8.5C.5 9.2 2.4 5 6.2 5c2.2 0 3.9 1.2 4.8 2.6C11.9 6.2 13.6 5 15.8 5 19.6 5 21.5 9.2 19.5 12.5 17 16.5 12 21 12 21z"/></svg>
       <div class="i-script">Royal Sisters</div>
       <div class="i-sub">Books Treasury</div>
-      <div class="i-tag">AESTHETIC PRINTABLES &middot; DESIGNED STICKERS &middot; CURATED GIFT HAMPERS</div>
+      <div class="i-tag">AESTHETIC PRINTABLES | DESIGNED STICKERS | CURATED GIFT HAMPERS</div>
       <div class="i-bar"><span></span></div>
     </div>
     <button class="skip-btn" id="skip-intro" type="button">
@@ -394,7 +463,7 @@
         <div class="entry-actions">
           <button class="entry-icon-btn" data-theme-toggle type="button" title="Toggle Theme" aria-label="Toggle Theme"></button>
           <div id="entry-auth-slot"></div>
-          <button class="btn btn-sm" style="background:#FAF7F2;color:#171311;font-weight:700;" type="button" onclick="window.enterPortalAndGo('catalog')">
+          <button class="btn btn-sm" style="background:#FDFBF7;color:#1A1213;font-weight:700;" type="button" onclick="window.enterPortalAndGo('catalog')">
             <span>Enter Portal</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
           </button>
@@ -407,7 +476,7 @@
         <p class="hero-eyebrow">BOOKS TREASURY &amp; PUBLISHING HOUSE</p>
         <h1 class="hero-title">ROYAL SISTERS</h1>
         <div class="hero-script">Books Treasury</div>
-        <p class="hero-tagline">AESTHETIC PRINTABLES &middot; DESIGNED STICKERS &middot; CURATED GIFT HAMPERS</p>
+        <p class="hero-tagline">AESTHETIC PRINTABLES | DESIGNED STICKERS | CURATED GIFT HAMPERS</p>
         <div class="hero-cta-row">
           <button class="hero-btn-primary" type="button" onclick="window.enterPortalAndGo('catalog')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -490,7 +559,7 @@
       </div>
     </main>
 
-    <!-- PAGE 2: PR & GOODIES PHOTO GALLERY ONLY (NO 3D GOODIE MODELS) -->
+    <!-- PAGE 2: PR & GOODIES PHOTO GALLERY ONLY -->
     <main id="page-goodies" class="container hidden">
       <div class="back-bar">
         <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">
@@ -557,7 +626,7 @@
             <div class="field"><label>Drive Link (Optional)</label><input id="pub-link" type="url" placeholder="https://drive.google.com/..." /></div>
           </div>
           <div class="field"><label>Book Details &amp; Synopsis</label><textarea id="pub-details" rows="4" required placeholder="Share your blurb, word count, or release timeline..."></textarea></div>
-          <button id="pub-submit-btn" class="btn btn-primary" type="submit">Generate Order ID &amp; Submit</button>
+          <button id="pub-submit-btn" class="btn btn-bronze" type="submit">Generate Order ID &amp; Submit</button>
         </form>
         <div id="pub-receipt" class="receipt-box hidden" style="margin-top:18px;">
           <p class="eyebrow">Official Publishing Receipt</p>
@@ -571,7 +640,7 @@
       </div>
     </main>
 
-    <!-- PAGE 4: EXECUTIVE AUTHOR DASHBOARD -->
+    <!-- PAGE 4: EXECUTIVE AUTHOR DASHBOARD + ADD BOOK WITH STORE LINKS -->
     <main id="page-dashboard" class="container hidden">
       <div class="back-bar">
         <button class="btn btn-outline btn-sm" type="button" onclick="window.switchPage('catalog')">
@@ -591,19 +660,53 @@
           <div class="field"><label>Author Name</label><input id="as-name" required placeholder="e.g. Z A" /></div>
           <div class="field"><label>Google Account Email</label><input id="as-email" type="email" required placeholder="author@gmail.com" /></div>
           <div class="field"><label>Setup a Password</label><input id="as-pass" type="password" minlength="4" required placeholder="Minimum 4 characters" /></div>
-          <button class="btn btn-primary w-full" type="submit">Create Author Profile</button>
+          <button class="btn btn-bronze w-full" type="submit">Create Author Profile</button>
         </form>
         <form id="author-login-form" class="hidden">
           <div class="field"><label>Google Account Email</label><input id="al-email" type="email" required placeholder="za.author@gmail.com" /></div>
           <div class="field"><label>Password</label><input id="al-pass" type="password" required placeholder="Enter password" /></div>
-          <button class="btn btn-primary w-full" type="submit">Open My Dashboard</button>
+          <button class="btn btn-bronze w-full" type="submit">Open My Dashboard</button>
         </form>
         <p id="ag-err" class="err-msg"></p>
         <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);"><button id="demo-author-btn" class="btn btn-soft btn-sm w-full" type="button">Try Demo Author Profile (Z A)</button></div>
       </div>
 
       <div id="author-workspace" class="hidden">
-        <div class="sec-head"><div><p class="eyebrow">Verified Author Profile</p><h2 id="aw-name">Z A</h2><p id="aw-email" style="font-size:13px;color:var(--muted);"></p></div><span class="ch-pill" style="border-color:var(--bronze);color:var(--bronze);">Live Analytics</span></div>
+        <div class="sec-head">
+          <div><p class="eyebrow">Verified Author Profile</p><h2 id="aw-name">Z A</h2><p id="aw-email" style="font-size:13px;color:var(--muted);"></p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-bronze btn-sm" type="button" onclick="window.toggleAuthorAddDrawer()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add Your Book &amp; Store Links</span>
+            </button>
+            <span class="ch-pill" style="border-color:var(--copper);color:var(--copper);">Live Analytics</span>
+          </div>
+        </div>
+
+        <!-- NEW: AUTHOR ADD BOOK & STORE LINKS DRAWER -->
+        <div id="aw-add-drawer" class="card hidden" style="border-color:var(--copper);box-shadow:var(--glow-copper);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+            <div><p class="eyebrow" style="margin:0;">Author Catalog Manager</p><h3 style="font-family:'Playfair Display',serif;font-size:21px;">Add Your Book &amp; Store Links</h3></div>
+            <button class="icon-btn" type="button" onclick="window.toggleAuthorAddDrawer()" aria-label="Close Drawer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </div>
+          <form id="aw-add-book-form">
+            <div class="form-2col">
+              <div class="field"><label>Book Title *</label><input id="awb-title" required placeholder="Enter your book title" /></div>
+              <div class="field"><label>Release Status</label><select id="awb-status"><option value="Published">Published</option><option value="Pre-Order">Pre-Order</option><option value="Upcoming">Upcoming</option></select></div>
+            </div>
+            <div class="form-2col">
+              <div class="field"><label>Amazon Link (Optional)</label><input id="awb-amazon" type="url" placeholder="https://www.amazon.in/dp/..." /></div>
+              <div class="field"><label>Flipkart Link (Optional)</label><input id="awb-flipkart" type="url" placeholder="https://www.flipkart.com/..." /></div>
+            </div>
+            <div class="form-2col">
+              <div class="field"><label>Kindle Unlimited Link (Optional)</label><input id="awb-ku" type="url" placeholder="https://www.amazon.in/kindle-dbs/..." /></div>
+              <div class="field"><label>Direct / Other Website Link (Optional)</label><input id="awb-direct" type="url" placeholder="https://yourstore.com/..." /></div>
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Note: Sales count and editorial review scores remain Admin-verified and synced automatically.</p>
+            <button class="btn btn-bronze" type="submit">Save Book &amp; Store Links</button>
+          </form>
+        </div>
+
         <div class="kpi-grid">
           <div class="kpi"><div class="kpi-l">Published Books</div><div class="kpi-v" id="aw-k-books">0</div><div class="kpi-s">Active Titles</div></div>
           <div class="kpi"><div class="kpi-l">Total Book Sales</div><div class="kpi-v" id="aw-k-sales">0</div><div class="kpi-s">Managed by Admin</div></div>
@@ -620,9 +723,11 @@
           <div class="card" style="margin-bottom:0;"><p class="eyebrow">6-Month Trend</p><h3 style="font-family:'Playfair Display',serif;font-size:18px;margin-bottom:12px;">Monthly Sales Growth</h3><div id="aw-line-chart"></div></div>
         </div>
         <div class="card">
-          <p class="eyebrow">Distribution &amp; Revenue Share</p>
-          <h3 style="font-family:'Playfair Display',serif;font-size:21px;margin-bottom:12px;">Your Published Books</h3>
-          <div class="table-wrap"><table><thead><tr><th>Book Title</th><th>Sales</th><th>Available On</th><th>Status</th></tr></thead><tbody id="aw-books-tbody"></tbody></table></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div><p class="eyebrow" style="margin:0;">Distribution &amp; Store Links</p><h3 style="font-family:'Playfair Display',serif;font-size:21px;">Your Published Books</h3></div>
+            <button class="btn btn-outline btn-sm" type="button" onclick="window.toggleAuthorAddDrawer()">+ Add Book</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Book Title</th><th>Sales</th><th>Available On (Clickable Links)</th><th>Status</th></tr></thead><tbody id="aw-books-tbody"></tbody></table></div>
         </div>
       </div>
     </main>
@@ -644,7 +749,7 @@
           <div class="srv-card"><div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><h3>Publishing &amp; Distribution</h3><p>Complete publishing setup, ISBN guidance, and distribution across KU, Amazon, Flipkart &amp; direct.</p><button class="btn btn-outline btn-sm w-full" type="button" onclick="window.switchPage('publish')">Request Service</button></div>
           <div class="srv-card"><div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><h3>Marketing &amp; PR/Swag Boxes</h3><p>Paperback &amp; eBook tours, curated PR boxes, custom swag boxes, and verified reader reviews.</p><button class="btn btn-outline btn-sm w-full" type="button" onclick="window.openServiceForm('marketing')">Request Service</button></div>
           <div class="srv-card"><div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div><h3>ARC &amp; Street Team</h3><p>Advance Reader Copy distribution, street team coordination, launch countdowns &amp; buzz.</p><button class="btn btn-outline btn-sm w-full" type="button" onclick="window.openServiceForm('arc')">Request Service</button></div>
-          <div class="srv-card"><div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div><h3>Content Pull-Up</h3><p>Aesthetic reels, tropes reveals, blurb teasers, quote templates &amp; social media pull-ups.</p><button class="btn btn-primary btn-sm w-full" type="button" onclick="window.openContentDirect()">Direct Contact</button></div>
+          <div class="srv-card"><div class="srv-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div><h3>Content Pull-Up</h3><p>Aesthetic reels, tropes reveals, blurb teasers, quote templates &amp; social media pull-ups.</p><button class="btn btn-bronze btn-sm w-full" type="button" onclick="window.openContentDirect()">Direct Contact</button></div>
         </div>
       </div>
 
@@ -662,7 +767,7 @@
             <div class="field"><label id="sf-opt-label">Package Option</label><select id="sf-opt"></select></div>
           </div>
           <div class="field"><label>Quantity / Timeline / Special Brief</label><textarea id="sf-notes" rows="4" required placeholder="Share your exact requirements..."></textarea></div>
-          <button id="sf-submit" class="btn btn-primary" type="submit">Submit Service Request</button>
+          <button id="sf-submit" class="btn btn-bronze" type="submit">Submit Service Request</button>
         </form>
         <div id="sf-receipt" class="receipt-box hidden" style="margin-top:16px;">
           <p class="eyebrow">Request Confirmed</p><h3 id="sf-ref-id" style="font-family:'Playfair Display',serif;font-size:21px;"></h3>
@@ -676,8 +781,8 @@
         <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin-bottom:8px;">Content Pull-Up — Direct Contact</h2>
         <p style="font-size:13.5px;color:var(--muted);margin-bottom:20px;">Reach our creative team directly for reels, tropes reveals, blurb teasers, and quote templates.</p>
         <div class="form-2col">
-          <div class="buy-box"><p class="eyebrow">Official PR Email</p><h3 style="font-family:'Playfair Display',serif;font-size:19px;margin-bottom:10px;">royalsisterpr@gmail.com</h3><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="mailto:royalsisterpr@gmail.com?subject=Content%20Pull-Up%20Inquiry" class="btn btn-primary btn-sm">Send Email</a><button class="btn btn-outline btn-sm" type="button" onclick="window.copyText('royalsisterpr@gmail.com')">Copy Email</button></div></div>
-          <div class="buy-box"><p class="eyebrow">Instagram Direct</p><h3 style="font-family:'Playfair Display',serif;font-size:19px;margin-bottom:10px;">@treasure.in.books</h3><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" class="btn btn-primary btn-sm">DM on Instagram</a><a href="https://www.instagram.com/treasureinbookprinting?fqnt=MWE5eDJyODVmb3Bz" target="_blank" rel="noopener" class="btn btn-outline btn-sm">@treasureinbookprinting</a></div></div>
+          <div class="buy-box"><p class="eyebrow">Official PR Email</p><h3 style="font-family:'Playfair Display',serif;font-size:19px;margin-bottom:10px;">royalsisterpr@gmail.com</h3><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="mailto:royalsisterpr@gmail.com?subject=Content%20Pull-Up%20Inquiry" class="btn btn-bronze btn-sm">Send Email</a><button class="btn btn-outline btn-sm" type="button" onclick="window.copyText('royalsisterpr@gmail.com')">Copy Email</button></div></div>
+          <div class="buy-box"><p class="eyebrow">Instagram Direct</p><h3 style="font-family:'Playfair Display',serif;font-size:19px;margin-bottom:10px;">@treasure.in.books</h3><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" class="btn btn-bronze btn-sm">DM on Instagram</a><a href="https://www.instagram.com/treasureinbookprinting?fqnt=MWE5eDJyODVmb3Bz" target="_blank" rel="noopener" class="btn btn-outline btn-sm">@treasureinbookprinting</a></div></div>
         </div>
       </div>
     </main>
@@ -709,15 +814,15 @@
       <div class="card">
         <p class="eyebrow">Get In Touch</p>
         <h2 style="font-family:'Playfair Display',serif;font-size:28px;margin-bottom:8px;">Contact Royal Sisters</h2>
-        <p style="font-size:13.5px;color:var(--muted);margin-bottom:18px;">Official PR &amp; Inquiries: <strong>royalsisterpr@gmail.com</strong> &middot; <a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" style="color:var(--bronze);font-weight:600;">@treasure.in.books</a></p>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:18px;">Official PR &amp; Inquiries: <strong>royalsisterpr@gmail.com</strong> &middot; <a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" style="color:var(--copper);font-weight:600;">@treasure.in.books</a></p>
         <form id="contact-form">
           <div class="form-2col">
             <div class="field"><label>Your Name</label><input id="ct-name" required placeholder="Full name" /></div>
             <div class="field"><label>Your Email</label><input id="ct-email" type="email" required placeholder="you@email.com" /></div>
           </div>
           <div class="field"><label>Message</label><textarea id="ct-msg" rows="4" required placeholder="How can Royal Sisters help you?"></textarea></div>
-          <button id="ct-btn" class="btn btn-primary" type="submit">Send Message</button>
-          <p id="ct-status" style="font-size:12.5px;color:var(--bronze);margin-top:10px;"></p>
+          <button id="ct-btn" class="btn btn-bronze" type="submit">Send Message</button>
+          <p id="ct-status" style="font-size:12.5px;color:var(--copper);margin-top:10px;"></p>
         </form>
       </div>
     </main>
@@ -725,11 +830,11 @@
     <!-- PAGE 8: 5-TAB ZERO-PASSWORD GOOGLE-VERIFIED ADMIN PANEL -->
     <main id="page-admin" class="container hidden">
       <div class="admin-bar">
-        <div><p class="eyebrow" style="color:#D49B63;margin:0;">Google-Verified Control Room</p><h2 style="font-family:'Playfair Display',serif;font-size:25px;">Admin Panel</h2></div>
+        <div><p class="eyebrow" style="color:#E3A463;margin:0;">Google-Verified Control Room</p><h2 style="font-family:'Playfair Display',serif;font-size:25px;">Admin Panel</h2></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-sm" style="background:#D49B63;color:#110F0E;" type="button" onclick="window.saveAllAdmin()">Save All Changes</button>
+          <button class="btn btn-sm" style="background:#E3A463;color:#120A0C;" type="button" onclick="window.saveAllAdmin()">Save All Changes</button>
           <button class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#FFF;" type="button" onclick="window.switchPage('catalog')">Back</button>
-          <button class="btn btn-sm" style="background:rgba(212,106,106,0.2);color:#FCA5A5;" type="button" onclick="window.switchPage('catalog');window.showToastMsg('Exited Admin Panel')">Exit Admin</button>
+          <button class="btn btn-sm" style="background:rgba(217,83,94,0.22);color:#FCA5A5;" type="button" onclick="window.switchPage('catalog');window.showToastMsg('Exited Admin Panel')">Exit Admin</button>
         </div>
       </div>
 
@@ -750,7 +855,7 @@
           <input id="ab-sales" type="number" min="0" value="100" placeholder="Sales" required />
           <input id="ab-score" type="number" min="0" max="10" step="0.1" value="9.2" placeholder="Score (0-10)" required />
           <input id="ab-avail" placeholder="Kindle Unlimited, Amazon, Direct" required />
-          <button class="btn btn-primary" type="submit">Add Book &amp; Save</button>
+          <button class="btn btn-bronze" type="submit">Add Book &amp; Save</button>
         </form>
         <div class="table-wrap"><table><thead><tr><th>Book &amp; Author</th><th>Review Rating</th><th>Sales</th><th>Actions</th></tr></thead><tbody id="adm-books-tbody"></tbody></table></div>
       </div>
@@ -787,10 +892,10 @@
         </div>
       </div>
 
-      <!-- ADMIN TAB 3: AUTHORS & SALES MANAGER -->
+      <!-- ADMIN TAB 3: AUTHORS & SALES MANAGER (WITH STORE URLS) -->
       <div id="atab-authors" class="card hidden">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
-          <h3 style="font-family:'Playfair Display',serif;font-size:21px;">Manage Author Profile &amp; Sales</h3>
+          <h3 style="font-family:'Playfair Display',serif;font-size:21px;">Manage Author Profile, Sales &amp; Store Links</h3>
           <select id="adm-author-select" style="max-width:250px;"></select>
         </div>
         <div class="form-2col">
@@ -808,7 +913,7 @@
         <div class="field"><label>Admin Editorial Review Note</label><textarea id="aa-note" rows="2"></textarea></div>
         <div class="field"><label>Monthly Sales (Jul–Dec, comma separated)</label><input id="aa-monthly" /></div>
         <div style="margin:14px 0;">
-          <p class="eyebrow">Author's Books &amp; Live Sales</p>
+          <p class="eyebrow">Author's Books, Live Sales &amp; Store URLs</p>
           <div id="aa-books-list"></div>
           <form id="aa-add-book" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
             <input id="aab-title" placeholder="New book title" style="flex:1;min-width:150px;" required />
@@ -816,7 +921,7 @@
             <button class="btn btn-outline btn-sm" type="submit">Add Book</button>
           </form>
         </div>
-        <button class="btn btn-primary" type="button" onclick="window.saveAuthorProfileAdmin()">Save Author Profile Data</button>
+        <button class="btn btn-bronze" type="button" onclick="window.saveAuthorProfileAdmin()">Save Author Profile Data</button>
       </div>
 
       <!-- ADMIN TAB 4: ORDERS & SERVICE REQUESTS -->
@@ -857,6 +962,61 @@
   </section>
 
   <!-- 4. MODALS (ALL START .hidden) -->
+  <!-- 3D BRUSHED-METAL FOUNDER BIO CARD MODAL -->
+  <div id="founder-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" onclick="window.closeFounderModal()">
+    <div class="metal-modal" onclick="event.stopPropagation()">
+      <div class="viewer-sticky-bar">
+        <span class="eyebrow" style="margin:0;">Royal Sisters &middot; Collector Metal Card</span>
+        <strong id="fm-bar-name" style="font-family:'Playfair Display',serif;font-size:15.5px;"></strong>
+        <button class="icon-btn" type="button" onclick="window.closeFounderModal()" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="metal-body">
+        <div class="metal-stage" id="metal-stage">
+          <div class="metal-slab" id="metal-slab" onclick="window.flipFounderCard()">
+            <div class="metal-face">
+              <div class="metal-sheen" id="metal-sheen-f"></div>
+              <div class="metal-engraved-frame"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;">
+                <span style="font-size:9.5px;letter-spacing:0.22em;text-transform:uppercase;color:#E3A463;font-weight:700;">ROYAL SISTERS TREASURY</span>
+                <span style="font-size:9.5px;letter-spacing:0.18em;color:rgba(251,246,240,0.6);">EDITION 2026</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:16px;position:relative;z-index:2;">
+                <div class="metal-crest" id="fm-crest">ZA</div>
+                <div>
+                  <div id="fm-role" style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#E3A463;font-weight:700;"></div>
+                  <div id="fm-name" style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;line-height:1.1;margin:3px 0;"></div>
+                  <div id="fm-handle" style="font-size:12px;color:rgba(251,246,240,0.72);"></div>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(227,164,99,0.85);">
+                <span>Tap Card To Flip Bio</span><span>Verified Leadership</span>
+              </div>
+            </div>
+            <div class="metal-face metal-back">
+              <div class="metal-sheen" id="metal-sheen-b"></div>
+              <div class="metal-engraved-frame"></div>
+              <div style="position:relative;z-index:2;">
+                <div style="font-size:9.5px;letter-spacing:0.2em;text-transform:uppercase;color:#E3A463;font-weight:700;margin-bottom:8px;">OFFICIAL LEADERSHIP BIO</div>
+                <p id="fm-back-bio" style="font-size:13.5px;line-height:1.62;color:#FBF6F0;"></p>
+              </div>
+              <div id="fm-specialties" style="display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:2;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metal-info-panel">
+          <p id="fm-panel-bio" style="font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:14px;"></p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+            <button class="btn btn-outline btn-sm" type="button" onclick="window.flipFounderCard()">Flip Metal Card</button>
+            <a id="fm-ig-link" class="btn btn-bronze btn-sm" href="#" target="_blank" rel="noopener">Connect on Instagram</a>
+            <a class="btn btn-primary btn-sm" href="mailto:royalsisterpr@gmail.com">Email Official PR</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D BOOK INSPECTOR MODAL -->
   <div id="book-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" onclick="window.closeBookModal()">
     <div class="book-modal" onclick="event.stopPropagation()">
       <div class="viewer-sticky-bar">
@@ -871,15 +1031,15 @@
         <div class="viewer-left">
           <div class="modal-3d-stage" id="modal-3d-stage">
             <div class="m-book-pivot" id="m-book-pivot">
-              <div class="m-base"><div><div style="font-size:8px;letter-spacing:0.14em;color:#9A6332;text-transform:uppercase;margin-bottom:6px;">Chapter II &middot; Preview</div><p id="bm-page2-text"></p></div><div style="text-align:right;font-size:8px;color:#888;">Page 02</div></div>
+              <div class="m-base"><div><div style="font-size:8px;letter-spacing:0.14em;color:#9E6230;text-transform:uppercase;margin-bottom:6px;">Chapter II &middot; Preview</div><p id="bm-page2-text"></p></div><div style="text-align:right;font-size:8px;color:#888;">Page 02</div></div>
               <div class="m-leaf" id="m-leaf">
-                <div class="m-leaf-front"><div><div style="font-size:8px;letter-spacing:0.14em;color:#9A6332;text-transform:uppercase;margin-bottom:6px;">Chapter I &middot; Excerpt</div><p id="bm-page1-text"></p></div><div style="text-align:right;font-size:8px;color:#888;">Page 01</div></div>
-                <div class="m-leaf-back"><div style="margin:auto;text-align:center;color:#7A2426;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;">&ldquo;Every story kept in the Treasury leaves a mark forever.&rdquo;</div></div>
+                <div class="m-leaf-front"><div><div style="font-size:8px;letter-spacing:0.14em;color:#9E6230;text-transform:uppercase;margin-bottom:6px;">Chapter I &middot; Excerpt</div><p id="bm-page1-text"></p></div><div style="text-align:right;font-size:8px;color:#888;">Page 01</div></div>
+                <div class="m-leaf-back"><div style="margin:auto;text-align:center;color:#7C2329;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;">&ldquo;Every story kept in the Treasury leaves a mark forever.&rdquo;</div></div>
               </div>
               <div class="m-spine" id="bm-spine"></div>
               <div class="m-cover-hinge" id="m-cover-hinge">
                 <div class="m-cover-front" id="bm-cover-front"><div class="b-front-pub">ROYAL SISTERS</div><div class="b-front-title" id="bm-cover-title" style="font-size:16px;"></div><div class="b-front-author" id="bm-cover-author"></div></div>
-                <div class="m-cover-inside"><div style="font-family:'Great Vibes',cursive;font-size:23px;color:#7A2426;">Royal Sisters</div><div style="font-size:8px;letter-spacing:0.16em;text-transform:uppercase;margin:4px 0 6px;">Ex Libris Edition</div><div id="bm-inside-meta" style="font-size:9px;opacity:0.8;"></div></div>
+                <div class="m-cover-inside"><div style="font-family:'Great Vibes',cursive;font-size:23px;color:#7C2329;">Royal Sisters</div><div style="font-size:8px;letter-spacing:0.16em;text-transform:uppercase;margin:4px 0 6px;">Ex Libris Edition</div><div id="bm-inside-meta" style="font-size:9px;opacity:0.8;"></div></div>
               </div>
             </div>
           </div>
@@ -900,6 +1060,7 @@
     </div>
   </div>
 
+  <!-- PHOTO GALLERY LIGHTBOX -->
   <div id="photo-lightbox" class="modal-overlay hidden" role="dialog" aria-modal="true" onclick="window.closePhotoLightbox()">
     <div class="lightbox-box" onclick="event.stopPropagation()">
       <div class="viewer-sticky-bar">
@@ -909,7 +1070,7 @@
       </div>
       <div class="lightbox-img-area"><img id="lb-img" src="" alt="" /></div>
       <div class="lightbox-meta">
-        <div style="flex:1;min-width:190px;"><p id="lb-cap" style="font-size:13px;color:var(--muted);white-space:pre-line;line-height:1.55;"></p><p id="lb-date" style="font-size:11px;color:var(--bronze);margin-top:4px;"></p></div>
+        <div style="flex:1;min-width:190px;"><p id="lb-cap" style="font-size:13px;color:var(--muted);white-space:pre-line;line-height:1.55;"></p><p id="lb-date" style="font-size:11px;color:var(--copper);margin-top:4px;"></p></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-bronze btn-sm" type="button" id="lb-order-btn">Order This Custom PR / Goodie</button>
           <button class="btn btn-outline btn-sm" type="button" onclick="window.stepPhotoLightbox(-1)">Prev</button>
@@ -919,6 +1080,7 @@
     </div>
   </div>
 
+  <!-- AUTH MODAL -->
   <div id="auth-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" onclick="window.closeAuthModal()">
     <div class="small-modal" onclick="event.stopPropagation()">
       <p class="eyebrow">Royal Sisters Access</p><h3 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px;">Sign In to Treasury</h3>
@@ -930,12 +1092,13 @@
     </div>
   </div>
 
+  <!-- ADMIN RESTRICTED MODAL -->
   <div id="admin-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" onclick="window.closeAdminModal()">
     <div class="small-modal" onclick="event.stopPropagation()">
       <p class="eyebrow">Google-Verified Access</p><h3 style="font-family:'Playfair Display',serif;font-size:23px;margin-bottom:8px;">Admin Access Restricted</h3>
       <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Sign in with an authorized Royal Sisters Google account (<strong>c7849521@gmail.com</strong> or <strong>royalsisterpr@gmail.com</strong>) to unlock the Admin Panel.</p>
       <div class="buy-box" style="margin-bottom:14px;font-size:12px;">Current Session: <strong id="adm-current-session">Preview Mode</strong></div>
-      <button class="btn btn-primary w-full" type="button" onclick="window.adminGoogleSignIn()">Sign In With Google</button>
+      <button class="btn btn-bronze w-full" type="button" onclick="window.adminGoogleSignIn()">Sign In With Google</button>
       <p id="adm-err" class="err-msg"></p>
       <div style="text-align:right;margin-top:10px;"><button class="btn btn-soft btn-sm" type="button" onclick="window.closeAdminModal()">Close</button></div>
     </div>
@@ -949,7 +1112,7 @@
       const WEB3_KEY = "faf7f435-2bbe-4bee-9ac4-290c28072d62";
       const ADMIN_EMAILS = ["c7849521@gmail.com", "royalsisterpr@gmail.com"];
       const FB_DB_PATH = "royalSistersPortalV6";
-      const STORE_KEY = "rs_treasury_v11";
+      const STORE_KEY = "rs_treasury_v12";
       const FIREBASE_RULES_JSON = JSON.stringify({
         rules: { royalSistersPortalV6: { ".read": true, ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'c7849521@gmail.com' || auth.token.email === 'royalsisterpr@gmail.com')" } }
       }, null, 2);
@@ -960,8 +1123,23 @@
         ig: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
         crown: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>',
         mail: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
-        ext: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>',
+        ext: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>',
         shield: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>'
+      };
+
+      const FOUNDERS = {
+        zeenat: {
+          initials: "ZA", name: "Zeenat Ansari", role: "Founder · Royal Sisters",
+          handle: "@jannat__0007", url: "https://www.instagram.com/jannat__0007?jplx=NnhlNGNmcm9qeWg0",
+          bio: "Curating book tours, ARC management, author launches, PR hampers, publisher consultant, and independent book communities at Royal Sisters.",
+          tags: ["Book Tours", "ARC Management", "Author Launches", "PR Hampers", "Publisher Consultant"]
+        },
+        iba: {
+          initials: "IA", name: "Iba", role: "Co-Founder · Royal Sisters",
+          handle: "@author_iba", url: "https://www.instagram.com/author_iba?hvrq=NnZ0bWMzd2RoZmx6",
+          bio: "Guiding editorial strategy, editing books, storytelling excellence for indie authors, editorial consultant, curating aesthetic printables.",
+          tags: ["Editorial Strategy", "Book Editing", "Storytelling", "Editorial Consultant", "Aesthetic Printables"]
+        }
       };
 
       const DEFAULT_BOOKS = [
@@ -978,7 +1156,7 @@
         { id:11, title:"Hey, It's Cupid Calling", author:"IV_Writer", handle:"@iv_writer2015", genre:"Rom-Com", score:8.6, sales:315, color1:"#3E2723", color2:"#8D6E63", status:"Live Now", channels:["Kindle Unlimited","Amazon"], blurb:"Ira Rao was once a diehard romantic, now a pessimist — until Cupid dials her number again.", review:"Witty, light-hearted, and genuinely uplifting." },
         { id:12, title:"The United Nations Conspiracy", author:"Sharath 'Da Saint' Shivani", handle:"@sshivani_dasaint", genre:"Action Thriller", score:9.5, sales:720, color1:"#172554", color2:"#991B1B", status:"Amazon Thriller", channels:["Amazon","Kindle Unlimited","Paperback"], blurb:"Twenty-four hours. One city. One bio-weapon. No second chances in this high-octane thriller.", review:"Relentless pacing and blockbuster-level intrigue." },
         { id:13, title:"Fated Hearts", author:"Hayat Khan", handle:"@hayatkhan_theauthor", genre:"Contemporary Romance", score:9.2, sales:470, color1:"#580C1F", color2:"#9D174D", status:"PR Box Edition", channels:["Kindle Unlimited","Amazon","PR Box"], blurb:"Dublin Sisters, Book 4 — two broken souls bound by fate, learning to heal their hearts.", review:"Poignant healing arc with gorgeous floral aesthetics." },
-        { id:14, title:"The Promise For Forever", author:"Dr. Supriya P.L.", handle:"@author_supriya83", genre:"Romantic Drama", score:9.6, sales:780, color1:"#2C1810", color2:"#9A6332", status:"Kindle Unlimited", channels:["Kindle Unlimited","Amazon","Direct Store"], blurb:"Book 1 of The Silent Bride Duology — where masked truths and timeless promises begin.", review:"A royal, deeply atmospheric opening to the duology." },
+        { id:14, title:"The Promise For Forever", author:"Dr. Supriya P.L.", handle:"@author_supriya83", genre:"Romantic Drama", score:9.6, sales:780, color1:"#2C1810", color2:"#9E6230", status:"Kindle Unlimited", channels:["Kindle Unlimited","Amazon","Direct Store"], blurb:"Book 1 of The Silent Bride Duology — where masked truths and timeless promises begin.", review:"A royal, deeply atmospheric opening to the duology." },
         { id:15, title:"In The Stars", author:"Zaria Khader", handle:"@zk_author", genre:"Destined Romance", score:9.1, sales:445, color1:"#1B1325", color2:"#6B2148", status:"Live Now", channels:["Kindle Unlimited","Amazon"], blurb:"Reunited in a different lifetime — a luminous romance written across starlight and destiny.", review:"Dreamy, heartfelt, and beautifully paced." }
       ];
 
@@ -987,9 +1165,9 @@
         reviewNote:"Consistent reader engagement, strong paperback tour conversion, and standout storytelling craft.",
         monthly:[65,92,118,154,196,240],
         books:[
-          { id:101, title:"Velvet Crown", sales:420, channels:["Amazon","Flipkart","Direct Store"], status:"Published" },
-          { id:102, title:"Letters in Ivory", sales:285, channels:["Kindle Unlimited","Amazon"], status:"Published" },
-          { id:103, title:"Midnight Treasury", sales:160, channels:["Direct Store","PR Box"], status:"Pre-Order" }
+          { id:101, title:"Velvet Crown", sales:420, channels:["Amazon","Flipkart","Direct Store"], links:{ amazon:"https://www.amazon.in", flipkart:"https://www.flipkart.com", direct:"https://www.instagram.com/treasure.in.books" }, status:"Published" },
+          { id:102, title:"Letters in Ivory", sales:285, channels:["Kindle Unlimited","Amazon"], links:{ ku:"https://www.amazon.in/kindle-dbs/hz/subscribe/ku", amazon:"https://www.amazon.in" }, status:"Published" },
+          { id:103, title:"Midnight Treasury", sales:160, channels:["Direct Store","PR Box"], links:{ direct:"https://www.instagram.com/treasure.in.books" }, status:"Pre-Order" }
         ]
       }];
       const DEFAULT_ORDERS = [
@@ -1027,7 +1205,7 @@
         b.onclick = () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
 
-      /* Shared Channels, 3D Founders & DocGo About Us */
+      /* Shared Channels, Clickable 3D Founders & DocGo About Us */
       const channelsHTML = `
         <div class="channels-bar"><div class="channels-inner">
           <span class="ch-label"><span class="ch-dot"></span>Official Channels</span>
@@ -1041,42 +1219,41 @@
       document.getElementById("portal-channels-slot").innerHTML = channelsHTML;
 
       const foundersHTML = `
-        <div style="margin-bottom:14px;"><p class="eyebrow" style="color:#D49B63;">Leadership</p><h2 style="font-family:'Playfair Display',serif;font-size:27px;color:#FAF7F2;">Meet The Founders</h2></div>
+        <div style="margin-bottom:14px;"><p class="eyebrow" style="color:#E3A463;">Leadership &middot; Tap Card For 3D Metal Bio</p><h2 style="font-family:'Playfair Display',serif;font-size:27px;color:#FBF6F0;">Meet The Founders</h2></div>
         <div class="founders-grid">
-          <div class="founder-wrap"><div class="founder-card" data-tilt><div class="founder-glare"></div><div class="f-medal"><span>ZA</span></div><div class="f-role">Founder &middot; Royal Sisters</div><div class="f-name">Zeenat Ansari</div><p class="f-bio">Curating book tours, ARC management, author launches, PR hampers, publisher consultant, and independent book communities at Royal Sisters.</p><a class="btn btn-sm" style="border:1px solid rgba(212,155,99,0.45);color:#FAF7F2;width:fit-content;" href="https://www.instagram.com/jannat__0007?jplx=NnhlNGNmcm9qeWg0" target="_blank" rel="noopener"><span>Connect @jannat__0007</span>${ICO.ext}</a></div></div>
-          <div class="founder-wrap"><div class="founder-card" data-tilt><div class="founder-glare"></div><div class="f-medal"><span>IA</span></div><div class="f-role">Co-Founder &middot; Royal Sisters</div><div class="f-name">Iba</div><p class="f-bio">Guiding editorial strategy, editing books, storytelling excellence for indie authors, editorial consultant, curating aesthetic printables.</p><a class="btn btn-sm" style="border:1px solid rgba(212,155,99,0.45);color:#FAF7F2;width:fit-content;" href="https://www.instagram.com/author_iba?hvrq=NnZ0bWMzd2RoZmx6" target="_blank" rel="noopener"><span>Connect @author_iba</span>${ICO.ext}</a></div></div>
+          <div class="founder-wrap"><div class="founder-card" data-tilt onclick="window.openFounderModal('zeenat')"><div class="founder-glare"></div><div class="f-medal"><span>ZA</span></div><div class="f-role">Founder &middot; Royal Sisters</div><div class="f-name">Zeenat Ansari</div><p class="f-bio">${FOUNDERS.zeenat.bio}</p><div class="f-actions"><button class="btn btn-bronze btn-sm" type="button">View 3D Metal Card</button><a class="btn btn-sm" style="border:1px solid rgba(227,164,99,0.45);color:#FBF6F0;" href="${FOUNDERS.zeenat.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span>@jannat__0007</span>${ICO.ext}</a></div></div></div>
+          <div class="founder-wrap"><div class="founder-card" data-tilt onclick="window.openFounderModal('iba')"><div class="founder-glare"></div><div class="f-medal"><span>IA</span></div><div class="f-role">Co-Founder &middot; Royal Sisters</div><div class="f-name">Iba</div><p class="f-bio">${FOUNDERS.iba.bio}</p><div class="f-actions"><button class="btn btn-bronze btn-sm" type="button">View 3D Metal Card</button><a class="btn btn-sm" style="border:1px solid rgba(227,164,99,0.45);color:#FBF6F0;" href="${FOUNDERS.iba.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span>@author_iba</span>${ICO.ext}</a></div></div></div>
         </div>`;
 
       const bentoHTML = `
         <div class="bento-grid">
           <div class="bento-card bento-ivory">
-            <div><h3>HAVE ANY QUESTIONS?<br/>CONTACT US</h3><p style="font-size:12.5px;color:#5C524A;margin-bottom:6px;">Official PR &amp; Publishing Inquiries</p><p style="font-size:13px;font-weight:700;">royalsisterpr@gmail.com</p><p style="font-size:12px;color:#5C524A;margin-top:2px;">Instagram: @treasure.in.books</p></div>
-            <div style="margin-top:14px;"><button class="btn btn-sm" style="background:#171311;color:#FAF7F2;" type="button" onclick="window.enterPortalAndGo('contact')">Contact Us</button></div>
+            <div><h3>HAVE ANY QUESTIONS?<br/>CONTACT US</h3><p style="font-size:12.5px;color:#6A5557;margin-bottom:6px;">Official PR &amp; Publishing Inquiries</p><p style="font-size:13px;font-weight:700;">royalsisterpr@gmail.com</p><p style="font-size:12px;color:#6A5557;margin-top:2px;">Instagram: @treasure.in.books</p></div>
+            <div style="margin-top:14px;"><button class="btn btn-sm" style="background:#1A1213;color:#FDFBF7;" type="button" onclick="window.enterPortalAndGo('contact')">Contact Us</button></div>
           </div>
           <div class="bento-card bento-cream">
-            <div><h3>CONNECT WITH<br/>ROYAL SISTERS</h3><p style="font-size:12.5px;color:#5C524A;">Follow our publishing house, printing studio, and founders.</p></div>
+            <div><h3>CONNECT WITH<br/>ROYAL SISTERS</h3><p style="font-size:12.5px;color:#6A5557;">Follow our publishing house, printing studio, and founders.</p></div>
             <div class="bento-social-row">
               <a class="bento-soc-btn" href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener" title="@treasure.in.books">${ICO.ig}</a>
               <a class="bento-soc-btn" href="https://www.instagram.com/treasureinbookprinting?fqnt=MWE5eDJyODVmb3Bz" target="_blank" rel="noopener" title="@treasureinbookprinting">${ICO.ig}</a>
-              <a class="bento-soc-btn" href="https://www.instagram.com/jannat__0007?jplx=NnhlNGNmcm9qeWg0" target="_blank" rel="noopener" title="Founder · Zeenat Ansari">${ICO.crown}</a>
-              <a class="bento-soc-btn" href="https://www.instagram.com/author_iba?hvrq=NnZ0bWMzd2RoZmx6" target="_blank" rel="noopener" title="Co-Founder · Iba">${ICO.crown}</a>
+              <a class="bento-soc-btn" href="${FOUNDERS.zeenat.url}" target="_blank" rel="noopener" title="Founder · Zeenat Ansari">${ICO.crown}</a>
+              <a class="bento-soc-btn" href="${FOUNDERS.iba.url}" target="_blank" rel="noopener" title="Co-Founder · Iba">${ICO.crown}</a>
               <a class="bento-soc-btn" href="mailto:royalsisterpr@gmail.com" title="royalsisterpr@gmail.com">${ICO.mail}</a>
             </div>
           </div>
           <div class="bento-card bento-map">
-            <div style="display:flex;justify-content:flex-end;"><span style="width:34px;height:34px;border-radius:50%;background:#9A6332;color:#FFF;display:grid;place-items:center;font-weight:700;font-size:12px;">RS</span></div>
-            <div class="map-overlay-box"><div><strong style="font-family:'Playfair Display',serif;font-size:15px;display:block;">ROYAL SISTERS TREASURY</strong><span style="font-size:11.5px;color:#5C524A;">Indie Publishing &amp; Author PR Hub</span></div><button class="btn btn-bronze btn-sm" type="button" onclick="window.enterPortalAndGo('catalog')" aria-label="Enter Portal">${ICO.ext}</button></div>
+            <div style="display:flex;justify-content:flex-end;"><span style="width:34px;height:34px;border-radius:50%;background:var(--copper);color:#FFF;display:grid;place-items:center;font-weight:700;font-size:12px;">RS</span></div>
+            <div class="map-overlay-box"><div><strong style="font-family:'Playfair Display',serif;font-size:15px;display:block;">ROYAL SISTERS TREASURY</strong><span style="font-size:11.5px;color:#6A5557;">Indie Publishing &amp; Author PR Hub</span></div><button class="btn btn-bronze btn-sm" type="button" onclick="window.enterPortalAndGo('catalog')" aria-label="Enter Portal">${ICO.ext}</button></div>
           </div>
         </div>`;
 
       document.getElementById("entry-about-slot").innerHTML = `
         <section class="docgo-section"><div class="docgo-inner">
-          ${foundersHTML}
-          ${bentoHTML}
+          ${foundersHTML}${bentoHTML}
           <div class="dir-grid">
             <div class="dir-col"><h4>Treasury</h4><ul><li><button type="button" onclick="window.enterPortalAndGo('catalog')">Promoted Books</button></li><li><button type="button" onclick="window.enterPortalAndGo('goodies')">PR &amp; Goodies Gallery</button></li><li><button type="button" onclick="window.enterPortalAndGo('publish')">Publish Your Book</button></li><li><button type="button" onclick="window.enterPortalAndGo('dashboard')">Author Dashboard</button></li></ul></div>
             <div class="dir-col"><h4>Services</h4><ul><li><button type="button" onclick="window.enterPortalAndGo('services')">Printing &amp; Printables</button></li><li><button type="button" onclick="window.enterPortalAndGo('services')">Cover Design &amp; Editing</button></li><li><button type="button" onclick="window.enterPortalAndGo('services')">PR &amp; Swag Boxes</button></li><li><button type="button" onclick="window.enterPortalAndGo('services')">ARC &amp; Street Team</button></li></ul></div>
-            <div class="dir-col"><h4>Leadership</h4><ul><li><a href="https://www.instagram.com/jannat__0007?jplx=NnhlNGNmcm9qeWg0" target="_blank" rel="noopener">Zeenat Ansari (@jannat__0007)</a></li><li><a href="https://www.instagram.com/author_iba?hvrq=NnZ0bWMzd2RoZmx6" target="_blank" rel="noopener">Iba (@author_iba)</a></li><li><a href="https://www.instagram.com/treasureinbookprinting?fqnt=MWE5eDJyODVmb3Bz" target="_blank" rel="noopener">@treasureinbookprinting</a></li></ul></div>
+            <div class="dir-col"><h4>Leadership</h4><ul><li><button type="button" onclick="window.openFounderModal('zeenat')">Zeenat Ansari (@jannat__0007)</button></li><li><button type="button" onclick="window.openFounderModal('iba')">Iba (@author_iba)</button></li><li><a href="https://www.instagram.com/treasureinbookprinting?fqnt=MWE5eDJyODVmb3Bz" target="_blank" rel="noopener">@treasureinbookprinting</a></li></ul></div>
             <div class="dir-col"><h4>Legal &amp; Actions</h4><ul><li><a href="mailto:royalsisterpr@gmail.com">royalsisterpr@gmail.com</a></li><li><a href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener">@treasure.in.books</a></li><li><button type="button" onclick="window.replayIntro()">Replay Brand Intro</button></li></ul></div>
           </div>
           <div class="docgo-bottom">
@@ -1085,8 +1262,8 @@
           </div>
         </div></section>`;
 
-      document.getElementById("portal-about-slot").innerHTML = `<div style="background:#141110;border-radius:18px;padding:24px 20px 8px;">${foundersHTML}${bentoHTML}</div>`;
-      document.getElementById("portal-footer-slot").innerHTML = `<footer style="border-top:1px solid var(--border);background:var(--surface);padding:16px clamp(14px,3vw,28px);margin-top:auto;"><div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);"><span><strong>Royal Sisters — Books Treasury</strong></span><span>&copy; 2026 Royal Sisters &middot; <a href="mailto:royalsisterpr@gmail.com" style="color:var(--bronze);font-weight:600;">royalsisterpr@gmail.com</a></span></div></footer>`;
+      document.getElementById("portal-about-slot").innerHTML = `<div style="background:#120A0C;border-radius:18px;padding:24px 20px 8px;">${foundersHTML}${bentoHTML}</div>`;
+      document.getElementById("portal-footer-slot").innerHTML = `<footer style="border-top:1px solid var(--border);background:var(--surface);padding:16px clamp(14px,3vw,28px);margin-top:auto;"><div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);"><span><strong>Royal Sisters — Books Treasury</strong></span><span>&copy; 2026 Royal Sisters &middot; <a href="mailto:royalsisterpr@gmail.com" style="color:var(--copper);font-weight:600;">royalsisterpr@gmail.com</a></span></div></footer>`;
 
       /* 3D Pointer Tilt on Founder Cards */
       document.querySelectorAll("[data-tilt]").forEach(c => {
@@ -1097,6 +1274,37 @@
         });
         c.addEventListener("pointerleave", () => { c.style.transform = "rotateX(0deg) rotateY(0deg)"; });
       });
+
+      /* 3D BRUSHED-METAL FOUNDER BIO CARD MODAL */
+      let metalFlipped = false;
+      window.openFounderModal = (key) => {
+        const f = FOUNDERS[key] || FOUNDERS.zeenat;
+        metalFlipped = false;
+        const slab = document.getElementById("metal-slab");
+        slab.classList.remove("flipped"); slab.style.transform = "rotateX(0deg) rotateY(0deg)";
+        document.getElementById("fm-bar-name").textContent = f.name;
+        document.getElementById("fm-crest").textContent = f.initials;
+        document.getElementById("fm-role").textContent = f.role;
+        document.getElementById("fm-name").textContent = f.name;
+        document.getElementById("fm-handle").textContent = f.handle;
+        document.getElementById("fm-back-bio").textContent = f.bio;
+        document.getElementById("fm-panel-bio").textContent = f.bio;
+        document.getElementById("fm-specialties").innerHTML = f.tags.map(t => `<span style="font-size:10px;padding:3px 9px;border-radius:99px;border:1px solid rgba(227,164,99,0.45);color:#F2BE82;background:rgba(227,164,99,0.12);">${t}</span>`).join("");
+        document.getElementById("fm-ig-link").href = f.url;
+        document.body.classList.add("modal-open");
+        document.getElementById("founder-modal").classList.remove("hidden");
+      };
+      window.closeFounderModal = () => { document.getElementById("founder-modal").classList.add("hidden"); document.body.classList.remove("modal-open"); };
+      window.flipFounderCard = () => { metalFlipped = !metalFlipped; document.getElementById("metal-slab").classList.toggle("flipped", metalFlipped); };
+      const mStage = document.getElementById("metal-stage"), mSlab = document.getElementById("metal-slab");
+      mStage.addEventListener("pointermove", e => {
+        if (metalFlipped) return;
+        const r = mStage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        mSlab.style.transform = `rotateX(${(0.5 - y) * 14}deg) rotateY(${(x - 0.5) * 18}deg)`;
+        document.getElementById("metal-sheen-f").style.setProperty("--mx", `${x * 100}%`);
+        document.getElementById("metal-sheen-f").style.setProperty("--my", `${y * 100}%`);
+      });
+      mStage.addEventListener("pointerleave", () => { if (!metalFlipped) mSlab.style.transform = "rotateX(0deg) rotateY(0deg)"; });
 
       /* Helpers */
       function showToast(m) {
@@ -1137,10 +1345,10 @@
         if (currentUser && currentUser.isGoogle) {
           const init = (currentUser.name || "A").charAt(0).toUpperCase();
           const av = currentUser.photo ? `<img src="${currentUser.photo}" class="avatar" style="width:24px;height:24px;" alt=""/>` : `<span class="avatar" style="width:24px;height:24px;font-size:11px;">${init}</span>`;
-          slot.innerHTML = `<div class="entry-user-pill">${av}<span style="max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${currentUser.name}</span></div><button class="btn btn-sm" style="border:1px solid rgba(212,155,99,0.35);color:#FAF7F2;" type="button" onclick="window.signOutAll()">Sign Out</button>`;
+          slot.innerHTML = `<div class="entry-user-pill">${av}<span style="max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${currentUser.name}</span></div><button class="btn btn-sm" style="border:1px solid rgba(227,164,99,0.35);color:#FBF6F0;" type="button" onclick="window.signOutAll()">Sign Out</button>`;
           heroLabel.textContent = "Continue as " + currentUser.name;
         } else {
-          slot.innerHTML = `<button class="btn btn-sm" style="border:1px solid rgba(212,155,99,0.35);color:#FAF7F2;" type="button" onclick="window.openAuthModal()">Log In</button>`;
+          slot.innerHTML = `<button class="btn btn-sm" style="border:1px solid rgba(227,164,99,0.35);color:#FBF6F0;" type="button" onclick="window.openAuthModal()">Log In</button>`;
           heroLabel.textContent = "Sign In With Google";
         }
         document.getElementById("photo-admin-jump").classList.toggle("hidden", !isAuthorizedAdmin());
@@ -1229,7 +1437,7 @@
         document.getElementById("bm-review-note").textContent = b.review; document.getElementById("bm-status").textContent = b.status;
         document.getElementById("bm-sales-info").textContent = `${Number(b.sales).toLocaleString()} copies tracked`;
         const qT = encodeURIComponent(`${b.title} ${b.author}`);
-        document.getElementById("bm-buy-links").innerHTML = `<a class="btn btn-primary btn-sm" href="https://www.amazon.in/s?k=${qT}" target="_blank" rel="noopener"><span>Amazon / Kindle</span>${ICO.ext}</a><a class="btn btn-outline btn-sm" href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener"><span>Order Direct DM</span>${ICO.ext}</a>${(b.channels || []).map(c => `<span class="chip">${c}</span>`).join("")}`;
+        document.getElementById("bm-buy-links").innerHTML = `<a class="btn btn-bronze btn-sm" href="https://www.amazon.in/s?k=${qT}" target="_blank" rel="noopener"><span>Amazon / Kindle</span>${ICO.ext}</a><a class="btn btn-outline btn-sm" href="https://www.instagram.com/treasure.in.books" target="_blank" rel="noopener"><span>Order Direct DM</span>${ICO.ext}</a>${(b.channels || []).map(c => `<span class="chip">${c}</span>`).join("")}`;
         syncModalBook(); document.body.classList.add("modal-open"); document.getElementById("book-modal").classList.remove("hidden");
         cancelAnimationFrame(rafId); rafId = requestAnimationFrame(modalLoop);
       };
@@ -1251,7 +1459,7 @@
       bStg.addEventListener("pointermove", e => { if (!dragging || modalOpen) return; rotY += (e.clientX - lastX) * 0.65; rotX = Math.max(-40, Math.min(40, rotX - (e.clientY - lastY) * 0.45)); lastX = e.clientX; lastY = e.clientY; });
       bStg.addEventListener("pointerup", () => { dragging = false; });
 
-      /* PR & GOODIES PHOTO GALLERY ONLY + LIGHTBOX */
+      /* PR & GOODIES PHOTO GALLERY + LIGHTBOX */
       let activePhotoFilter = "All", lbIndex = 0, lbList = [];
       window.orderCustomGoodie = (name, srv) => { window.switchPage("services"); window.openServiceForm(srv || "marketing"); const el = document.getElementById("sf-book"); if (el) el.value = name || "Custom PR Box"; };
       function renderPhotoGallery(f) {
@@ -1271,7 +1479,7 @@
             <div class="photo-img-wrap" onclick="window.openPhotoLightbox(${idx})"><img src="${p.src}" alt="${p.title}" loading="lazy"/></div>
             <div class="photo-body">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-                <span class="g-cat">${p.cat}</span>${p.tag ? `<span class="chip" style="margin:0;font-size:10px;color:var(--bronze);border-color:var(--bronze);">${p.tag}</span>` : ""}
+                <span class="g-cat">${p.cat}</span>${p.tag ? `<span class="chip" style="margin:0;font-size:10px;color:var(--copper);border-color:var(--copper);">${p.tag}</span>` : ""}
               </div>
               <h3 class="g-title">${p.title}</h3>
               <p class="g-cap">${p.cap || ""}</p>
@@ -1284,7 +1492,6 @@
       }
       document.querySelectorAll("#photo-filters .filter-pill").forEach(b => b.onclick = () => renderPhotoGallery(b.dataset.pcat));
       document.getElementById("photo-search").oninput = () => renderPhotoGallery(activePhotoFilter);
-
       window.openPhotoLightbox = (idx) => {
         if (!lbList.length) return;
         lbIndex = idx; const p = lbList[lbIndex];
@@ -1356,7 +1563,7 @@
       };
       window.delGalleryPhoto = (id) => { state.photos = (state.photos || []).filter(p => p.id !== id); persistState(); };
 
-      document.addEventListener("keydown", e => { if (e.key === "Escape") { window.closeBookModal(); window.closePhotoLightbox(); window.closeAuthModal(); window.closeAdminModal(); } });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") { window.closeFounderModal(); window.closeBookModal(); window.closePhotoLightbox(); window.closeAuthModal(); window.closeAdminModal(); } });
 
       /* WEB3FORMS: PUBLISH, SERVICES & CONTACT */
       async function sendWeb3Form(subject, payload) {
@@ -1415,7 +1622,7 @@
         document.getElementById("ct-status").textContent = "Message sent to Royal Sisters (royalsisterpr@gmail.com).";
       };
 
-      /* EXECUTIVE AUTHOR DASHBOARD */
+      /* EXECUTIVE AUTHOR DASHBOARD + ADD BOOK WITH STORE LINKS */
       document.getElementById("ag-tab-setup").onclick = () => { document.getElementById("ag-tab-setup").classList.add("active"); document.getElementById("ag-tab-login").classList.remove("active"); document.getElementById("author-setup-form").classList.remove("hidden"); document.getElementById("author-login-form").classList.add("hidden"); };
       document.getElementById("ag-tab-login").onclick = () => { document.getElementById("ag-tab-login").classList.add("active"); document.getElementById("ag-tab-setup").classList.remove("active"); document.getElementById("author-login-form").classList.remove("hidden"); document.getElementById("author-setup-form").classList.add("hidden"); };
       document.getElementById("author-setup-form").onsubmit = (e) => {
@@ -1432,7 +1639,38 @@
         activeAuthorId = f.id; document.getElementById("ag-err").textContent = ""; renderAuthorDashboard();
       };
       document.getElementById("demo-author-btn").onclick = () => { activeAuthorId = state.authors[0]?.id; renderAuthorDashboard(); };
-      document.getElementById("dash-signout-author").onclick = () => { activeAuthorId = null; renderAuthorDashboard(); };
+      document.getElementById("dash-signout-author").onclick = () => { activeAuthorId = null; document.getElementById("aw-add-drawer").classList.add("hidden"); renderAuthorDashboard(); };
+      window.toggleAuthorAddDrawer = () => { document.getElementById("aw-add-drawer").classList.toggle("hidden"); };
+
+      document.getElementById("aw-add-book-form").onsubmit = (e) => {
+        e.preventDefault();
+        const a = state.authors.find(x => x.id === activeAuthorId); if (!a) return;
+        const links = {
+          amazon: document.getElementById("awb-amazon").value.trim(),
+          flipkart: document.getElementById("awb-flipkart").value.trim(),
+          ku: document.getElementById("awb-ku").value.trim(),
+          direct: document.getElementById("awb-direct").value.trim()
+        };
+        const channels = [];
+        if (links.amazon) channels.push("Amazon");
+        if (links.flipkart) channels.push("Flipkart");
+        if (links.ku) channels.push("Kindle Unlimited");
+        if (links.direct) channels.push("Direct Store");
+        if (!channels.length) channels.push("Direct Store");
+        a.books.unshift({ id:Date.now(), title:document.getElementById("awb-title").value.trim(), sales:0, channels, links, status:document.getElementById("awb-status").value });
+        e.target.reset(); document.getElementById("aw-add-drawer").classList.add("hidden");
+        persistState();
+      };
+
+      function renderBookStorePills(b) {
+        const l = b.links || {}, out = [];
+        if (l.amazon) out.push(`<a class="store-pill" href="${l.amazon}" target="_blank" rel="noopener"><span>Amazon</span>${ICO.ext}</a>`);
+        if (l.flipkart) out.push(`<a class="store-pill" href="${l.flipkart}" target="_blank" rel="noopener"><span>Flipkart</span>${ICO.ext}</a>`);
+        if (l.ku) out.push(`<a class="store-pill" href="${l.ku}" target="_blank" rel="noopener"><span>Kindle Unlimited</span>${ICO.ext}</a>`);
+        if (l.direct) out.push(`<a class="store-pill" href="${l.direct}" target="_blank" rel="noopener"><span>Direct / Web</span>${ICO.ext}</a>`);
+        if (out.length) return out.join("");
+        return (b.channels || []).map(c => `<span class="chip">${c}</span>`).join("");
+      }
 
       function renderAuthorDashboard() {
         const a = state.authors.find(x => x.id === activeAuthorId);
@@ -1446,15 +1684,15 @@
         document.getElementById("aw-k-royalty").innerHTML = "&#8377;" + Number(a.royalties || 0).toLocaleString(); document.getElementById("aw-k-camp").textContent = a.campaigns || 0;
         const t = getTier(a.score);
         document.getElementById("aw-review-box").innerHTML = `${tireRingHTML(a.score, 118)}<div style="flex:1;min-width:180px;"><span class="tier-tag" style="color:${t.color};margin-bottom:4px;">${t.label}</span><p style="font-size:13.5px;line-height:1.6;">&ldquo;${a.reviewNote}&rdquo;</p></div>`;
-        const slices = [{label:"Kindle Unlimited",pct:40,color:"#9A6332"},{label:"Amazon",pct:28,color:"#7A2426"},{label:"Direct Store",pct:20,color:"#2563EB"},{label:"PR Box",pct:12,color:"#D49B63"}];
+        const slices = [{label:"Kindle Unlimited",pct:40,color:"#9E6230"},{label:"Amazon",pct:28,color:"#7C2329"},{label:"Flipkart",pct:20,color:"#C88A4B"},{label:"Direct / PR",pct:12,color:"#4A1D24"}];
         let acc = 0; const r = 36, circ = 2 * Math.PI * r;
         document.getElementById("aw-pie-chart").innerHTML = `<svg width="110" height="110" viewBox="0 0 100 100" style="transform:rotate(-90deg);">${slices.map(s => { const d = (s.pct / 100) * circ; const seg = `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${s.color}" stroke-width="14" stroke-dasharray="${d.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-acc).toFixed(1)}"/>`; acc += d; return seg; }).join("")}</svg><div class="pie-legend">${slices.map(s => `<div class="pie-leg-item"><span class="pie-dot" style="background:${s.color};"></span><span>${s.label} <strong>${s.pct}%</strong></span></div>`).join("")}</div>`;
         const maxS = Math.max(1, ...books.map(b => Number(b.sales || 0)));
-        document.getElementById("aw-bar-chart").innerHTML = books.map(b => `<div class="bar-row"><div class="bar-top"><span>${b.title}</span><strong>${Number(b.sales).toLocaleString()}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.round((b.sales / maxS) * 100)}%;"></div></div></div>`).join("") || '<p style="font-size:12.5px;color:var(--muted);">No books assigned yet.</p>';
+        document.getElementById("aw-bar-chart").innerHTML = books.map(b => `<div class="bar-row"><div class="bar-top"><span>${b.title}</span><strong>${Number(b.sales).toLocaleString()}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.round((b.sales / maxS) * 100)}%;"></div></div></div>`).join("") || '<p style="font-size:12.5px;color:var(--muted);">No books added yet.</p>';
         const m = (a.monthly && a.monthly.length === 6) ? a.monthly : [10,20,30,40,50,60], maxM = Math.max(1, ...m);
         const coords = m.map((v, i) => [20 + i * 52, 108 - (v / maxM) * 82]), pts = coords.map(c => c.join(",")).join(" "), months = ["Jul","Aug","Sep","Oct","Nov","Dec"];
-        document.getElementById("aw-line-chart").innerHTML = `<svg width="100%" height="130" viewBox="0 0 300 130"><polygon points="20,108 ${pts} 280,108" fill="rgba(154,99,50,0.14)"/><polyline fill="none" stroke="var(--bronze)" stroke-width="2.5" points="${pts}"/>${coords.map(([x,y], i) => `<circle cx="${x}" cy="${y}" r="4" fill="var(--burgundy)"/><text x="${x}" y="126" text-anchor="middle" font-size="9" fill="var(--muted)">${months[i]}</text>`).join("")}</svg>`;
-        document.getElementById("aw-books-tbody").innerHTML = books.map(b => `<tr><td><strong>${b.title}</strong></td><td><strong>${Number(b.sales).toLocaleString()}</strong></td><td>${(b.channels || []).map(c => `<span class="chip">${c}</span>`).join("")}</td><td><span class="chip">${b.status}</span></td></tr>`).join("") || '<tr><td colspan="4" style="color:var(--muted);">No books recorded yet.</td></tr>';
+        document.getElementById("aw-line-chart").innerHTML = `<svg width="100%" height="130" viewBox="0 0 300 130"><polygon points="20,108 ${pts} 280,108" fill="rgba(158,98,48,0.16)"/><polyline fill="none" stroke="var(--copper)" stroke-width="2.5" points="${pts}"/>${coords.map(([x,y], i) => `<circle cx="${x}" cy="${y}" r="4" fill="var(--burgundy)"/><text x="${x}" y="126" text-anchor="middle" font-size="9" fill="var(--muted)">${months[i]}</text>`).join("")}</svg>`;
+        document.getElementById("aw-books-tbody").innerHTML = books.map(b => `<tr><td><strong>${b.title}</strong></td><td><strong>${Number(b.sales).toLocaleString()}</strong></td><td>${renderBookStorePills(b)}</td><td><span class="chip">${b.status}</span></td></tr>`).join("") || '<tr><td colspan="4" style="color:var(--muted);">No books added yet. Click "+ Add Book" above.</td></tr>';
       }
 
       /* 5-TAB GOOGLE-VERIFIED ADMIN PANEL */
@@ -1473,7 +1711,7 @@
       });
       document.getElementById("adm-add-book").onsubmit = (e) => {
         e.preventDefault();
-        state.books.unshift({ id:Date.now(), title:document.getElementById("ab-title").value.trim(), author:document.getElementById("ab-author").value.trim(), handle:"@treasure.in.books", genre:"Royal Sisters Edition", sales:Number(document.getElementById("ab-sales").value) || 0, score:Number(document.getElementById("ab-score").value) || 9.0, color1:"#3E2723", color2:"#9A6332", status:"Published", channels:document.getElementById("ab-avail").value.split(",").map(s => s.trim()).filter(Boolean), blurb:"Promoted by Royal Sisters — Books Treasury.", review:"Official Royal Sisters curated release." });
+        state.books.unshift({ id:Date.now(), title:document.getElementById("ab-title").value.trim(), author:document.getElementById("ab-author").value.trim(), handle:"@treasure.in.books", genre:"Royal Sisters Edition", sales:Number(document.getElementById("ab-sales").value) || 0, score:Number(document.getElementById("ab-score").value) || 9.0, color1:"#3E2723", color2:"#9E6230", status:"Published", channels:document.getElementById("ab-avail").value.split(",").map(s => s.trim()).filter(Boolean), blurb:"Promoted by Royal Sisters — Books Treasury.", review:"Official Royal Sisters curated release." });
         e.target.reset(); persistState();
       };
       function renderAdminTables() {
@@ -1496,7 +1734,28 @@
         document.getElementById("aa-royalty").value = a.royalties || 0; document.getElementById("aa-camp").value = a.campaigns || 0;
         document.getElementById("aa-score").value = a.score || 9.0; document.getElementById("aa-note").value = a.reviewNote || "";
         document.getElementById("aa-monthly").value = (a.monthly || [10,20,30,40,50,60]).join(", ");
-        document.getElementById("aa-books-list").innerHTML = (a.books || []).map(b => `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;"><strong>${b.title}</strong><div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><button class="btn btn-outline btn-sm" type="button" onclick="window.adjAuthorBookSale('${a.id}',${b.id},-10)">-10</button><button class="btn btn-outline btn-sm" type="button" onclick="window.adjAuthorBookSale('${a.id}',${b.id},-1)">-1</button><input type="number" min="0" value="${b.sales}" style="width:68px;padding:6px 8px;text-align:center;" onchange="window.setAuthorBookSale('${a.id}',${b.id},this.value)"/><button class="btn btn-outline btn-sm" type="button" onclick="window.adjAuthorBookSale('${a.id}',${b.id},1)">+1</button><button class="btn btn-outline btn-sm" type="button" onclick="window.adjAuthorBookSale('${a.id}',${b.id},10)">+10</button><button class="btn btn-danger btn-sm" type="button" onclick="window.delAuthorBook('${a.id}',${b.id})">Remove</button></div></div>`).join("") || '<p style="font-size:12px;color:var(--muted);">No books assigned.</p>';
+        document.getElementById("aa-books-list").innerHTML = (a.books || []).map(b => {
+          const l = b.links || {};
+          return `<div style="padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--bg-soft);">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <strong>${b.title}</strong>
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" type="button" onclick="window.adjAuthorBookSale('${a.id}',${b.id},-10)">-10</button>
+                <button class="btn btn-outline btn-sm" type="button" onclick="window.adjAuthorBookSale('${a.id}',${b.id},-1)">-1</button>
+                <input type="number" min="0" value="${b.sales}" style="width:68px;padding:6px 8px;text-align:center;" onchange="window.setAuthorBookSale('${a.id}',${b.id},this.value)"/>
+                <button class="btn btn-outline btn-sm" type="button" onclick="window.adjAuthorBookSale('${a.id}',${b.id},1)">+1</button>
+                <button class="btn btn-outline btn-sm" type="button" onclick="window.adjAuthorBookSale('${a.id}',${b.id},10)">+10</button>
+                <button class="btn btn-danger btn-sm" type="button" onclick="window.delAuthorBook('${a.id}',${b.id})">Remove</button>
+              </div>
+            </div>
+            <div class="form-2col" style="gap:8px;">
+              <input type="url" placeholder="Amazon URL" value="${l.amazon || ''}" onchange="window.setAuthorBookLink('${a.id}',${b.id},'amazon',this.value)" style="padding:7px 10px;font-size:12px;"/>
+              <input type="url" placeholder="Flipkart URL" value="${l.flipkart || ''}" onchange="window.setAuthorBookLink('${a.id}',${b.id},'flipkart',this.value)" style="padding:7px 10px;font-size:12px;"/>
+              <input type="url" placeholder="Kindle Unlimited URL" value="${l.ku || ''}" onchange="window.setAuthorBookLink('${a.id}',${b.id},'ku',this.value)" style="padding:7px 10px;font-size:12px;"/>
+              <input type="url" placeholder="Direct / Website URL" value="${l.direct || ''}" onchange="window.setAuthorBookLink('${a.id}',${b.id},'direct',this.value)" style="padding:7px 10px;font-size:12px;"/>
+            </div>
+          </div>`;
+        }).join("") || '<p style="font-size:12px;color:var(--muted);">No books assigned.</p>';
       }
       document.getElementById("adm-author-select").onchange = loadAdminAuthor;
       window.setBookScore = (id, v) => { const b = state.books.find(x => x.id === id); if (b) { b.score = Number(v); persistState(true); } };
@@ -1504,11 +1763,12 @@
       window.delCatalogBook = (id) => { state.books = state.books.filter(x => x.id !== id); persistState(); };
       window.adjAuthorBookSale = (aid, bid, d) => { const b = state.authors.find(x => x.id === aid)?.books.find(x => x.id === bid); if (b) { b.sales = Math.max(0, Number(b.sales) + d); persistState(true); loadAdminAuthor(); } };
       window.setAuthorBookSale = (aid, bid, v) => { const b = state.authors.find(x => x.id === aid)?.books.find(x => x.id === bid); if (b) { b.sales = Math.max(0, Number(v) || 0); persistState(true); } };
+      window.setAuthorBookLink = (aid, bid, key, val) => { const b = state.authors.find(x => x.id === aid)?.books.find(x => x.id === bid); if (b) { if (!b.links) b.links = {}; b.links[key] = val.trim(); persistState(true); } };
       window.delAuthorBook = (aid, bid) => { const a = state.authors.find(x => x.id === aid); if (a) { a.books = a.books.filter(x => x.id !== bid); persistState(); } };
       document.getElementById("aa-add-book").onsubmit = (e) => {
         e.preventDefault();
         const a = state.authors.find(x => x.id === document.getElementById("adm-author-select").value); if (!a) return;
-        a.books.push({ id:Date.now(), title:document.getElementById("aab-title").value.trim(), sales:Number(document.getElementById("aab-sales").value) || 0, channels:["Amazon","Direct Store"], status:"Published" });
+        a.books.push({ id:Date.now(), title:document.getElementById("aab-title").value.trim(), sales:Number(document.getElementById("aab-sales").value) || 0, channels:["Amazon","Direct Store"], links:{}, status:"Published" });
         e.target.reset(); persistState();
       };
       window.saveAuthorProfileAdmin = () => {
